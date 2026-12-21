@@ -7,11 +7,13 @@
 #include <functional>
 
 namespace catalog {
+struct GitHubPortCompanionFile { std::string relative, download, digest; };
 // All changes are staged beside the installed files. A review recipe only
 // permits program/config/shader paths, never player data or extracted assets.
 inline bool applyGitHubPortAsset(const GitHubPortRecipe& recipe, const std::string& download,
                                 const std::string& targetDirectory, std::vector<std::string>& written,
-                                std::string& error, const std::function<bool(const std::vector<std::string>&)>& commit = {}) {
+                                std::string& error, const std::function<bool(const std::vector<std::string>&)>& commit = {},
+                                const std::vector<GitHubPortCompanionFile>& companions = {}) {
     namespace fs = std::filesystem;
     struct Change { fs::path live, stage, backup; bool old = false, placed = false; };
     written.clear();
@@ -30,6 +32,7 @@ inline bool applyGitHubPortAsset(const GitHubPortRecipe& recipe, const std::stri
         return false;
     };
     auto stage = [&](const std::string& relative, auto writer) {
+        if (!githubPortSafeRelative(relative)) { error = "Unsafe update path: " + relative; return false; }
         fs::path target = fs::path(targetDirectory) / relative;
         Change c{target, target.string()+".github-new", target.string()+".github-old"};
         if (fs::exists(c.stage, ec) || fs::exists(c.backup, ec) || ec) {
@@ -69,6 +72,17 @@ inline bool applyGitHubPortAsset(const GitHubPortRecipe& recipe, const std::stri
             error = "Missing precompiled shaders"; return rollback();
         }
     }
+    for (const auto& companion : companions) {
+        std::string hash;
+        if (!util::hashFile(companion.download, &hash, nullptr) || hash != companion.digest) {
+            error = "Companion asset checksum mismatch: " + companion.relative; return rollback();
+        }
+        if (!stage(companion.relative, [&](const std::string& out) {
+            fs::copy_file(companion.download, out, ec);
+            if (ec) error = ec.message();
+            return !ec;
+        })) return rollback();
+    }
     for (auto& c : changes) {
         if (fs::exists(c.live, ec)) {
             fs::rename(c.live, c.backup, ec);
@@ -87,9 +101,12 @@ inline bool applyGitHubPortAsset(const GitHubPortRecipe& recipe, const std::stri
     }
     for (auto& c : changes) {
         if (!c.old) continue;
-        if (c.live.extension() == ".toml") {
-            const auto prior = c.live.string() + ".github-previous";
-            if (!fs::exists(prior, ec)) fs::rename(c.backup, prior, ec);
+        const auto extension = githubPortLower(c.live.extension().string());
+        if (extension == ".toml" || extension == ".ini" || extension == ".cfg") {
+            std::string prior = c.live.string() + ".github-previous";
+            for (unsigned i = 1; fs::exists(prior, ec) && !ec; ++i)
+                prior = c.live.string() + "." + std::to_string(i) + ".github-previous";
+            if (!ec) fs::rename(c.backup, prior, ec);
         } else fs::remove(c.backup, ec);
     }
     return true;

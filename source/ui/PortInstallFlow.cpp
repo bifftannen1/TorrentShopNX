@@ -1,5 +1,7 @@
 #include "PortInstallFlow.hpp"
 #include "../catalog/github_port_apply.hpp"
+#include "../catalog/github_port_generic_app.hpp"
+#include "VirtualKeyboard.hpp"
 #include "../net/http_client.h"
 #include "../utils/app_paths.h"
 
@@ -222,6 +224,7 @@ namespace {
 
 // One analysis at a time: a second press while the list is being fetched does nothing.
 std::atomic<bool> g_probeRunning{false};
+std::atomic<bool> g_uninstallRunning{false};
 
 struct ProbeUi {
     std::atomic<bool> running{true};
@@ -275,23 +278,92 @@ const catalog::GitHubPortRecipe* findGitHubPort(const Game& game, installer::Ins
 }
 }
 
+namespace {
+std::string githubPortReport(const catalog::GitHubPortPreparation& plan) {
+    std::string result = plan.source.repo.empty() ? std::string{} : plan.source.repo + " " + plan.version + "\n";
+    if (!plan.error.empty()) result += plan.error + "\n";
+    auto append = [&](const char* label, const std::vector<std::string>& paths) {
+        if (paths.empty()) return;
+        result += std::string(label) + " (" + std::to_string(paths.size()) + ")\n";
+        for (size_t i = 0; i < std::min<size_t>(paths.size(), 4); ++i) result += paths[i] + "\n";
+    };
+    append("Executable and runtime replacements", plan.diff.replacements);
+    append("Changed or added precompiled shaders", plan.diff.shaders);
+    append("Changed or added game/other assets", plan.diff.assets);
+    append("Configuration changes", plan.diff.configurations);
+    append("Removed release files", plan.diff.removed);
+    append("Files requiring separate migration", plan.diff.unmapped);
+    append("External installed assets needing compatibility review", plan.externalAssets);
+    return result;
+}
+
+void startGenericGitHubPortUpdate(const Game& game, const std::string& repo = {}, const std::string& tag = {}) {
+    installer::InstalledPort port;
+    auto& registry = installer::InstalledPorts::instance();
+    if (!registry.load(registry.keyFor(game.topic_id, game.title), port) ||
+        ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1) || g_uninstallRunning.load() || g_probeRunning.load() || githubUpdateRunning.exchange(true)) return;
+    brls::Application::notify("Comparing upstream GitHub releases...");
+    brls::async([port, repo, tag]() {
+        std::error_code ec;
+        std::filesystem::create_directories(TSNX_CACHE_TMP, ec);
+        const auto oldAsset = std::string(TSNX_CACHE_TMP) + "/github-port-original.bin";
+        const auto newAsset = std::string(TSNX_CACHE_TMP) + "/github-port-update.bin";
+        const auto scratch = std::string(TSNX_CACHE_TMP) + "/github-port-verify.nro";
+        catalog::GitHubPortPreparation plan;
+        if (ec) plan.error = "Cannot create temporary download directory";
+        else plan = catalog::prepareGitHubPortUpdate(port, repo, oldAsset, newAsset, scratch, tag);
+        std::string report = githubPortReport(plan);
+        if (plan.ready) {
+            std::vector<std::string> written;
+            std::string error;
+            if (catalog::applyPreparedGitHubPortUpdate(plan, port, written, error)) report = "GitHub update installed\n" + report;
+            else report = "GitHub update failed: " + error + "\n" + report;
+        }
+        for (const auto& companion : plan.companions) std::filesystem::remove(companion.download, ec);
+        std::filesystem::remove(oldAsset, ec);
+        std::filesystem::remove(newAsset, ec);
+        std::filesystem::remove(scratch, ec);
+        githubUpdateRunning = false;
+        brls::sync([report]() { showMessage(report); });
+    });
+}
+
+void showGenericGitHubPortOptions(const Game& game) {
+    auto* dialog = new brls::Dialog("Check the installed port against its original and latest GitHub releases? Compatible executable, shader and bundled asset updates are installed automatically. Unverified asset migrations are reported for review.");
+    dialog->setCancelable(true);
+    dialog->addButton("Find upstream", [game]() { startGenericGitHubPortUpdate(game); });
+    dialog->addButton("Enter repository", [game]() {
+        installer::InstalledPort port;
+        installer::InstalledPorts::instance().load(installer::InstalledPorts::keyFor(game.topic_id, game.title), port);
+        const auto initialTag = port.github_tag.empty() ? port.version : port.github_tag;
+        openTextInput([game, initialTag](std::string repo) {
+            openTextInput([game, repo](std::string tag) { startGenericGitHubPortUpdate(game, repo, tag); },
+                "Installed GitHub release tag", "Exact original tag, or leave unchanged to use the registered version", 100, initialTag);
+        }, "GitHub repository", "owner/repository or https://github.com/owner/repository", 180);
+    });
+    dialog->addButton("Cancel", []() {});
+    dialog->open();
+}
+}
 bool hasGitHubPortUpdate(const Game& game) {
     installer::InstalledPort port;
-    std::string target;
-    return findGitHubPort(game, port, target) != nullptr;
+    auto& registry = installer::InstalledPorts::instance();
+    return registry.load(registry.keyFor(game.topic_id, game.title), port) &&
+           !catalog::registeredGitHubPortNros(port).empty();
 }
 
 void startGitHubPortUpdate(const Game& game) {
     installer::InstalledPort port;
     std::string target;
     const auto* recipe = findGitHubPort(game, port, target);
-    if (!recipe || githubUpdateRunning.load() || ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1)) return;
+    if (githubUpdateRunning.load() || ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1)) return;
+    if (!recipe) { showGenericGitHubPortOptions(game); return; }
     auto* dialog = new brls::Dialog(std::string("Update from GitHub to ") + recipe->version +
         "? This replaces the executable and the reviewed shader/configuration files." +
         (*recipe->oldNroDigest ? std::string{} : " The original executable identity has not been verified by hash."));
     dialog->setCancelable(true);
     dialog->addButton("Update", [port, target, recipe]() {
-        if (githubUpdateRunning.exchange(true)) return;
+        if (g_uninstallRunning.load() || g_probeRunning.load() || githubUpdateRunning.exchange(true)) return;
         brls::Application::notify("Downloading GitHub port update...");
         brls::async([port, target, recipe]() {
             std::string error;
@@ -312,13 +384,14 @@ void startGitHubPortUpdate(const Game& game) {
                     ok = false;
                     error = "Installed NRO differs from the reviewed upstream build";
                 }
-            }            if (ok && (ec || !http.downloadToFile(url, download, nullptr, 1800))) {
+            }
+            if (ok && (ec || !http.downloadToFile(url, download, nullptr, 1800))) {
                 ok = false;
                 error = "GitHub download failed";
             }
             std::vector<std::string> written;
             if (ok) ok = catalog::applyGitHubPortAsset(*recipe, download, target, written, error,
-                [&](const auto& paths) { return installer::InstalledPorts::instance().recordGitHubUpdate(port, recipe->version, paths); });
+                [&](const auto& paths) { return installer::InstalledPorts::instance().recordGitHubUpdate(port, recipe->version, paths, recipe->repo, recipe->tag); });
             std::filesystem::remove(download, ec);
             githubUpdateRunning = false;
             brls::sync([ok, error]() {
@@ -328,10 +401,12 @@ void startGitHubPortUpdate(const Game& game) {
             });
         });
     });
+    dialog->addButton("Compare releases", [game]() { showGenericGitHubPortOptions(game); });
     dialog->addButton("Cancel", []() {});
     dialog->open();
 }
 void startPortInstallFlow(const Game& game) {
+    if (githubUpdateRunning.load()) { brls::Application::notify("GitHub port update in progress"); return; }
     if (ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1)) {
         brls::Application::notify("app/downloads/already_in_queue"_i18n);
         return;
@@ -497,7 +572,7 @@ bool portUpdateNeedsReview(catalog::PortUpdateStatus status) {
 
 namespace {
 
-std::atomic<bool> g_uninstallRunning{false};
+
 
 std::string formatUninstallStage(const installer::UninstallProgress& p) {
     switch (p.stage) {
@@ -533,7 +608,7 @@ void uninstallPortWithProgress(
     const std::string& key,
     const std::string& displayName,
     std::function<void(bool ok, size_t removedFiles, const std::string& error)> onComplete) {
-    if (g_uninstallRunning.exchange(true)) {
+    if (githubUpdateRunning.load() || g_uninstallRunning.exchange(true)) {
         brls::Application::notify("app/ports/uninstall_busy"_i18n);
         if (onComplete) onComplete(false, 0, "app/ports/uninstall_busy"_i18n);
         return;
@@ -688,6 +763,7 @@ void uninstallPortWithProgress(
 }
 
 void confirmPortUninstall(const Game& game, std::function<void(bool ok)> onFinished) {
+    if (githubUpdateRunning.load()) { if (onFinished) onFinished(false); return; }
     const std::string key = installer::InstalledPorts::keyFor(game.topic_id, game.title);
     installer::InstalledPort port;
     if (!installer::InstalledPorts::instance().load(key, port)) {

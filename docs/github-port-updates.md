@@ -1,45 +1,74 @@
-# GitHub port updates (initial implementation)
+# GitHub port updates
 
-The installed-port detail dialog offers **GitHub update** when its registered
-version and executable match a reviewed migration in `source/catalog/github_port_recipe.hpp`.
-The current GitHub release is checked before downloading. Each recipe pins the
-release tag, filename and SHA-256. A new upstream release requires a review of
-its file and asset compatibility before the recipe can be updated.
+The installed-port detail dialog offers **GitHub update** for registered ports
+with an NRO. Twelve reviewed migrations remain supported, and the generic
+updater can check any registered port using a matching GitHub project.
 
-The existing HTTP downloader and ZIP reader are reused. Only explicitly named
-update files, or `.dksh` files under the reviewed `shaders/` directory, are
-staged and committed. Other archive entries are ignored. Game data, saves and
-forwarders are not selected. Updated TOML files retain a previous copy. Releases
-are recorded in the existing installed-port manifest; the torrent hash is cleared
-because it does not identify the new GitHub release. When the original NRO hash
-is available it must match. Otherwise the button explicitly reports the weaker
-identity evidence before asking the user to start the update.
+## Generic release comparison
 
-This initial implementation has twelve migration recipes. It does not generate
-new game packs for the older Sonic Adventure 2 or Ridge Racer 6 versions. An
-interrupted process can leave `.github-old` or `.github-new` files that must be
-recovered before retrying. It rolls back an ordinary extraction, rename or
-registry-write failure; abrupt power-loss recovery is not implemented.
+- Discover GitHub repositories through PortZone's public Sphaira catalog, using
+  the registered executable path (with its basename as a discovery fallback).
+  The user can enter a repository and exact installed release tag when the
+  source is missing or ambiguous. A discovered match is not proof of identity.
+- Fetch the original and latest stable GitHub release metadata, select a unique
+  Switch NRO or ZIP asset and verify GitHub's published SHA-256 digest.
+- Compare the original release executable to the installed NRO by SHA-256.
+  Compare both complete archive inventories by relative path, size and CRC32.
+- Inspect the live installed directory for external data. Validate old bundled
+  asset files before replacing them, and reject overwrites of untracked files.
+- Apply compatible NROs, precompiled DKSH/known shader binaries, and bundled
+  asset/configuration additions or changes. Separately published, authenticated
+  shader binaries are included in the same staged transaction. Preserve player data and prior
+  configuration copies. Record both the upstream repository and exact tag so
+  later releases can be compared without guessing their version format.
+- Report removed files, changed files outside the program directory, modified
+  local assets and unverified external game/converted packs for manual review.
+  An external generated game pack needs a reviewed migration; its compatibility
+  cannot be determined from the NRO filename or the archive list.
+
+The original reviewed migration recipes still pin the exact upstream release,
+filename and SHA-256. A changed upstream tag can use the generic comparison
+rather than blindly applying a stale recipe. Normal extraction, rename and
+registry-write failures roll back. Abrupt power-loss recovery is not implemented;
+`.github-old` or `.github-new` files block retries until recovered.
 
 ## Host verification
 
-Build the regression driver on a host with g++ and zlib:
+Compile the regression drivers with a C++17 compiler and zlib:
 
 ```sh
 g++ -std=c++17 -Wall -Wextra pctest/test_github_port_update.cpp \
   source/utils/zip_reader.cpp source/utils/hash_utils.cpp -lz -o /tmp/github-port-test
 /tmp/github-port-test
+
+g++ -std=c++17 -Wall -Wextra -I_external/borealis/library/include \
+  pctest/test_github_port_generic.cpp source/utils/zip_reader.cpp \
+  source/utils/hash_utils.cpp -lz -o /tmp/github-port-generic-test
+/tmp/github-port-generic-test
 ```
 
-To test the actual release asset, pass its repository, asset path and an empty
-temporary destination. The driver validates the asset's SHA-256, forces a registry
-failure and checks rollback, then installs the asset and verifies the dummy game
-file remains unchanged. It never needs actual game content.
+Pass PortZone's `store/sphaira.json` to the generic driver to test source
+resolution for every index entry. To test actual release archive comparisons:
 
 ```sh
-/tmp/github-port-test rashevskyv/cvhd-recomp cvhd-0.316.7794b47-switch.zip /tmp/cvhd-test
+/tmp/github-port-generic-test old.zip new.zip old.zip new.zip cvhd.nro ready /tmp/cvhd-test
 ```
 
-The recipe versions and checksums were taken from the listed public GitHub
-releases on December 21, 2026. A successful host archive test does not establish
-performance, game data compatibility, or console gameplay.
+The original reviewed recipe driver additionally tests checksum verification,
+rollback and preservation of an external dummy game asset. The generic driver
+checks source ambiguity, migration detection, original NRO identity, modified
+local assets and installation of verified package changes. Both operate on
+public release files or synthetic fixtures; actual game data is not needed.
+
+On December 21, 2026 the English TorrentShopNX catalog listed 345 entries in its
+NRO + homebrew-genre collection. The PortZone source index contained 450 valid
+Switch NRO/ZIP candidates, with 434 unambiguous exact marker entries (279 NRO releases and 171 ZIP recipes). These are
+source-index counts, not a proven mapping of all 345 TorrentShopNX packages.
+
+The generic host tests verified archive comparisons and updates with Burnout 3,
+Castlevania HD and Hard Corps. Mass Effect's changed optional forwarder and
+configuration are reported as a migration. A synthetic archive pair exercises
+bundled package/config and shader replacement and external/modified asset
+blocking. A separate standalone NRO + shader asset fixture also verifies
+the combined transaction and registry-failure rollback. Original twelve migration recipes remain available. Full NRO linking
+and physical console verification remain separate requirements.

@@ -6,6 +6,20 @@
 #include <cctype>
 
 namespace catalog {
+inline bool githubPortSafeRelative(const std::string& path) {
+    if (path.empty() || path.front() == '/' || path.find_first_of("\\:\r\n") != std::string::npos) return false;
+    if (std::any_of(path.begin(), path.end(), [](unsigned char c) { return c < 32 || c == 127; })) return false;
+    size_t start = 0;
+    while (start < path.size()) {
+        const auto end = path.find('/', start);
+        const auto part = path.substr(start, end == std::string::npos ? end : end - start);
+        if (part.empty() || part == "." || part == ".." || part.back() == '.' || part.back() == ' ') return false;
+        if (end == std::string::npos) return true;
+        start = end + 1;
+    }
+    return false;
+}
+
 struct GitHubPortRecipe {
     const char* repo;
     const char* from;

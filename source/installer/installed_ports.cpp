@@ -102,6 +102,8 @@ bool InstalledPorts::load(const std::string& key, InstalledPort& out) const {
         out.version = j["version"].get<std::string>();
     if (j.contains("release_hash") && j["release_hash"].is_string())
         out.release_hash = j["release_hash"].get<std::string>();
+    if (j.contains("github_repo") && j["github_repo"].is_string()) out.github_repo = j["github_repo"].get<std::string>();
+    if (j.contains("github_tag") && j["github_tag"].is_string()) out.github_tag = j["github_tag"].get<std::string>();
     out.installed_at = static_cast<std::time_t>(j.value("installed_at", 0LL));
     if (j.contains("files") && j["files"].is_array()) {
         for (const auto& f : j["files"]) {
@@ -204,6 +206,8 @@ size_t InstalledPorts::saveReplacing(const InstalledPort& port) {
     j["recipe"] = fresh.recipe_id;
     j["version"] = fresh.version;
     j["release_hash"] = fresh.release_hash;
+    j["github_repo"] = fresh.github_repo;
+    j["github_tag"] = fresh.github_tag;
     j["installed_at"] = static_cast<long long>(fresh.installed_at ? fresh.installed_at : std::time(nullptr));
     j["files"] = fresh.files;
     j["forwarders"] = fresh.forwarder_tids;
@@ -227,18 +231,21 @@ size_t InstalledPorts::saveReplacing(const InstalledPort& port) {
 }
 
 bool InstalledPorts::recordGitHubUpdate(const InstalledPort& before, const std::string& version,
-                                       const std::vector<std::string>& written) {
+                                       const std::vector<std::string>& written, const std::string& repo, const std::string& tag) {
     const std::string path = manifestPath(before.key);
     std::ifstream in(path, std::ios::binary);
     if (!in) return false;
     auto j = nlohmann::json::parse(in, nullptr, false);
     in.close();
-    if (!j.is_object() || j.value("version", "") != before.version) return false;
+    if (!j.is_object() || j.value("version", "") != before.version ||
+        j.value("release_hash", "") != before.release_hash || j.value("github_tag", "") != before.github_tag) return false;
     std::set<std::string> files(before.files.begin(), before.files.end());
     files.insert(written.begin(), written.end());
     j["files"] = files;
     j["version"] = version;
     j["release_hash"] = "";
+    if (!repo.empty()) j["github_repo"] = repo;
+    if (!tag.empty()) j["github_tag"] = tag;
     return util::atomicWriteFile(path, j.dump(1));
 }
 size_t removeFilesAndEmptyDirs(
