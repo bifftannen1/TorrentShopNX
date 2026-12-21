@@ -8,7 +8,7 @@
 namespace catalog {
 
 struct GitHubPortPreview {
-    enum class State { Unknown, Unavailable, Review, Same, Older, Newer, ReviewedUpdate };
+    enum class State { Unknown, Unavailable, NoRelease, BuildRequired, Prerelease, Review, Same, Older, Newer, ReviewedUpdate };
     State state = State::Unknown;
     std::string repo, latest, explanation;
 };
@@ -75,25 +75,101 @@ inline GitHubPortPreview checkGitHubPortPreview(const std::string& topic, const 
         if (match) source = *match;
     }
     if (source.repo.empty()) {
-        result.explanation = candidates.size() > 1 || reviewedRepos.size() > 1
-            ? "Several upstream projects match this port. Choose the correct repository after installation."
-            : "No matching upstream GitHub project has been identified yet.";
+        if (candidates.size() > 1 || reviewedRepos.size() > 1) {
+            result.state = State::Review;
+            result.explanation = "Multiple upstream repositories: ";
+            bool first = true;
+            for (const auto& candidate : candidates) {
+                if (!first) result.explanation += ", ";
+                result.explanation += candidate.second.repo;
+                first = false;
+            }
+            for (const auto& candidate : reviewedRepos) {
+                if (candidates.count(candidate.first)) continue;
+                if (!first) result.explanation += ", ";
+                result.explanation += candidate.second;
+                first = false;
+            }
+            result.explanation += ". Installed file verification selects the correct project.";
+        } else result.explanation = "No matching upstream GitHub project has been identified yet.";
         return result;
     }
     auto known = candidates.find(githubPortLower(source.repo));
     if (known != candidates.end()) source = known->second;
     result.repo = source.repo;
-    const auto release = githubPortPreviewRequest("https://api.github.com/repos/" + source.repo + "/releases/latest");
+    const auto api = "https://api.github.com/repos/" + source.repo;
+    auto release = githubPortPreviewRequest(api + "/releases/latest");
+    const auto history = githubPortPreviewRequest(api + "/releases?per_page=30");
+    nlohmann::json prerelease;
+    if (history.is_array()) {
+        for (const auto& entry : history) {
+            if (!entry.is_object() || entry.value("draft", false) || !entry.value("prerelease", false)) continue;
+            if (githubPortSourceString(entry, "tag_name").empty()) continue;
+            if (prerelease.is_null() || githubPortSourceString(entry, "published_at") > githubPortSourceString(prerelease, "published_at")) prerelease = entry;
+        }
+        if (release.is_null()) {
+            for (const auto& entry : history) {
+                if (!entry.is_object() || entry.value("draft", false) || githubPortSourceString(entry, "tag_name").empty()) continue;
+                if (release.is_null() || githubPortSourceString(entry, "published_at") > githubPortSourceString(release, "published_at")) release = entry;
+            }
+        }
+        else if (!prerelease.is_null() && githubPortSourceString(prerelease, "published_at") > githubPortSourceString(release, "published_at")) release = prerelease;
+    }
     result.latest = githubPortSourceString(release, "tag_name");
     if (result.latest.empty()) {
-        result.state = State::Unavailable;
-        result.explanation = "GitHub did not return a published release. Try checking again later.";
+        result.state = history.is_array() && history.empty() ? State::NoRelease : State::Unavailable;
+        std::string checkedDate;
+        if (result.state == State::Unavailable && ledger.is_object() && ledger.contains("switchports_release_snapshot")) {
+            const auto& snapshot = ledger["switchports_release_snapshot"];
+            const auto key = githubPortLower(source.repo);
+            if (snapshot.is_object() && snapshot.contains(key)) {
+                const auto& entry = snapshot[key];
+                const auto status = githubPortSourceString(entry, "status");
+                const auto date = githubPortSourceString(entry, "checked_date");
+                if (status == "no published releases") { result.state = State::NoRelease; checkedDate = date; }
+                else if (status == "published release history") {
+                    result.state = State::Review;
+                    result.latest = githubPortSourceString(entry, "tag");
+                    result.explanation = "Last recorded release on " + date + ". Live GitHub check unavailable; retry later.";
+                    return result;
+                }
+            }
+        }
+        result.explanation = result.state == State::NoRelease
+            ? "Repository identified. No downloadable GitHub release is published."
+            : "GitHub release metadata could not be retrieved. Try again later.";
+        if (result.state == State::NoRelease && ledger.is_object() && ledger.contains("entries")) {
+            for (const auto& item : ledger["entries"]) {
+                if (githubPortSourceString(item, "topic_id") != topic || !item.contains("candidates")) continue;
+                for (const auto& candidate : item["candidates"]) {
+                    if (githubPortLower(githubPortSourceString(candidate, "repo")) != githubPortLower(source.repo) || !candidate.contains("switchports")) continue;
+                    for (const auto& reference : candidate["switchports"]) {
+                        const auto version = githubPortSourceString(reference, "version");
+                        if (!version.empty()) result.explanation = "SwitchPorts lists " + version + ". No downloadable GitHub release is published.";
+                    }
+                }
+            }
+        }
+        if (result.state == State::NoRelease && ledger.contains("switchports_release_snapshot")) {
+            const auto& snapshot = ledger["switchports_release_snapshot"];
+            const auto key = githubPortLower(source.repo);
+            if (snapshot.is_object() && snapshot.contains(key) && snapshot[key].value("source_build_required", false)) {
+                result.state = State::BuildRequired;
+                result.explanation = "Upstream requires building the NRO and shaders from your own game files.";
+            }
+        }
+        if (!checkedDate.empty()) result.explanation += " Checked " + checkedDate + " (cached).";
         return result;
     }
     const std::string& baseline = installedVersion.empty() ? storeVersion : installedVersion;
     if (baseline == result.latest || (comparePortVersions(result.latest, baseline) == 0)) {
         result.state = State::Same;
         result.explanation = installedVersion.empty() ? "The store version matches the published GitHub tag." : "The installed version matches the published GitHub tag.";
+        return result;
+    }
+    if (release.is_object() && release.value("prerelease", false)) {
+        result.state = State::Prerelease;
+        result.explanation = "A GitHub prerelease is published. Confirm its Switch files and version before using it.";
         return result;
     }
     // Reviewed archives can establish a release relationship for nonnumeric tags.

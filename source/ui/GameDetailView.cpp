@@ -1072,6 +1072,9 @@ void GameDetailView::updateGitHubPreview(const installer::InstalledPort& port, b
                 case State::Older: heading = "GitHub release is older"; break;
                 case State::Review: heading = "GitHub release needs review"; color = style::stateWarn(); break;
                 case State::Unavailable: heading = "GitHub release unavailable"; break;
+                case State::NoRelease: heading = "GitHub project identified"; break;
+                case State::BuildRequired: heading = "GitHub source build required"; color = style::stateWarn(); break;
+                case State::Prerelease: heading = "GitHub prerelease published"; color = style::stateWarn(); break;
                 case State::Unknown: heading = "GitHub source not identified"; break;
             }
             if (!result.latest.empty()) heading += "  " + result.latest;
