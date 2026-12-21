@@ -11,6 +11,11 @@ int main(int argc, char** argv) {
     assert(!githubPortSafeRelative("shaders/../game_root/file"));
     assert(githubPortRuntimeShader("shaders/present.vert.dksh"));
     assert(githubPortRuntimeShader("deko3d_shaders.bin"));
+    assert(githubPortRuntimeShader("lsfg/Performance/00.dksh"));
+    assert(githubPortRuntimeShader("data/shaders.pk3"));
+    assert(githubPortRuntimeShader("shaders/pipeline_list_release.txt"));
+    assert(githubPortRuntimeShader("shaders/tw2de_variants_release.txt"));
+    assert(githubPortDocumentation("outside:THIRD_PARTY_NOTICES.md"));
     assert(!githubPortRuntimeShader("game_root/shaders.bin"));
     GitHubPortInventory oldRelease, newRelease;
     oldRelease.nro = newRelease.nro = "game.nro";
@@ -33,7 +38,27 @@ int main(int argc, char** argv) {
     newRelease.members.erase("outside:game.bin");
     newRelease.members.erase("settings.toml");
     newRelease.members.erase("game_root.nxpack");
-    assert(!githubPortCompare(oldRelease,newRelease).compatible());
+    auto removedDiff = githubPortCompare(oldRelease,newRelease);
+    assert(!removedDiff.compatible());
+    removedDiff.retainReviewedFiles({"game_root.nxpack"});
+    assert(removedDiff.compatible());
+    auto reviewedEntry = [](const char* repo,const char* tag,char hash) {
+        return nlohmann::json{{"topic_id","123"},{"repo",repo},{"catalog_version","1.0"},
+            {"old_tag",tag},{"new_tag","1.1"},{"old_asset","game.zip"},{"new_asset","game.zip"},
+            {"old_sha256","sha256:"+std::string(64,'a')},{"new_sha256","sha256:"+std::string(64,'b')},
+            {"old_nro_hashes",{{"game.nro",std::string(64,hash)}}}};
+    };
+    nlohmann::json reviewed = {{"entries",nlohmann::json::array({
+        reviewedEntry("owner/repo","1.0-nx1",'c'),reviewedEntry("owner/repo","1.0-nx2",'d'),
+        reviewedEntry("other/repo","v1.0",'e')
+    })}};
+    assert(!githubPortReleaseHint(reviewed,"123","owner/repo","1.0"));
+    assert(githubPortReviewedRepo(reviewed,"123","1.0","game.nro",std::string(64,'d')) == "owner/repo");
+    assert(githubPortReleaseHint(reviewed,"123","owner/repo","1.0","game.nro",std::string(64,'d'))->oldTag == "1.0-nx2");
+    assert(githubPortReviewedRepo(reviewed,"123","1.0","game.nro",std::string(64,'e')) == "other/repo");
+    assert(githubPortReviewedRepo(reviewed,"123","1.0","game.nro",std::string(64,'f')).empty());
+    assert(githubPortReviewedRepo(reviewed,"another-topic","bundle-version","game.nro",std::string(64,'c')) == "owner/repo");
+    assert(githubPortReleaseHint(reviewed,"another-topic","owner/repo","bundle-version","game.nro",std::string(64,'c'))->oldTag == "1.0-nx1");
     assert(githubPortTagMatches("1.0.1", "v1.0.1"));
     assert(!githubPortTagMatches("1.0.1", "v1.0.10"));
     const GitHubPortSource source{"owner/repo", "sdmc:/switch/game/game.nro", "-switch.zip", {}};
@@ -44,10 +69,37 @@ int main(int argc, char** argv) {
          {"digest","sha256:" + std::string(64,'b')},{"size",uint64_t(100)}}
     })}};
     assert(githubPortReleaseAsset(release, source, "game.nro")->name == "game-switch.zip");
+    nlohmann::json standalone = {{"assets", nlohmann::json::array({
+        {{"name","game.nro"},{"browser_download_url","https://github.com/owner/repo/releases/download/v1/game.nro"},
+         {"digest","sha256:" + std::string(64,'c')},{"size",uint64_t(100)}}
+    })}};
+    assert(githubPortReleaseMatchesInstalledNro(standalone, source, "game.nro", std::string(64,'c')));
+    assert(!githubPortReleaseMatchesInstalledNro(standalone, source, "game.nro", std::string(64,'d')));
+    assert(!githubPortReleaseMatchesInstalledNro(release, source, "game.nro", std::string(64,'a')));
+    standalone["assets"][0]["digest"] = nullptr;
+    auto pinned = source;
+    pinned.asset = "game.nro";
+    assert(!githubPortReleaseAsset(standalone, pinned, "game.nro"));
+    assert(githubPortReleaseAsset(standalone, pinned, "game.nro", std::string(64,'c'))->digest == std::string(64,'c'));
+    assert(!githubPortReleaseAsset(standalone, source, "game.nro", std::string(64,'c')));
+
     auto duplicate = release["assets"][0];
     release["assets"].push_back(duplicate);
     assert(!githubPortReleaseAsset(release, source, "game.nro"));
-    if (argc == 3 && std::string(argv[1]) == "ledger") {
+    if (argc == 3 && std::string(argv[1]) == "hints") {
+        std::ifstream input(argv[2]);
+        const auto hints = nlohmann::json::parse(input);
+        size_t count = 0;
+        for (const auto& entry : hints.at("entries")) {
+            const auto hint = githubPortReleaseHint(hints,entry.at("topic_id"),entry.at("repo"),entry.at("catalog_version"),{},{},entry.at("old_tag"));
+            assert(hint && hint->oldDigest.size() == 64 && hint->newDigest.size() == 64);
+            assert(hint->oldTag == entry.at("old_tag").get<std::string>());
+            assert(!githubPortReleaseHint(hints,entry.at("topic_id"),entry.at("repo"),"unrelated-version"));
+            ++count;
+        }
+        assert(count > 0);
+        std::cout << "Validated " << count << " reviewed release-pair hints\n";
+    } else if (argc == 3 && std::string(argv[1]) == "ledger") {
         std::ifstream in(argv[2]);
         const auto ledger = nlohmann::json::parse(in);
         std::set<std::string> topics;
@@ -108,35 +160,78 @@ int main(int argc, char** argv) {
         assert(applyGitHubPortAsset(recipe,incoming.string(),target.string(),written,error,{}, companions));
         assert(written.size() == 2);
         assert(util::hashFile((target / shaderName).string(), &hash, nullptr) && hash == newShaderHash);
-        std::cout << "Standalone NRO and separate shader asset transaction passed\n";    } else if (argc == 7 || argc == 8) {
+        std::cout << "Standalone NRO and separate shader asset transaction passed\n";    } else if (argc >= 7) {
         std::string oldHash, newHash, error;
         assert(util::hashFile(argv[1], &oldHash, nullptr));
         assert(util::hashFile(argv[2], &newHash, nullptr));
         GitHubPortInventory a,b;
-        assert(githubPortInventory(argv[1], argv[3], argv[5], oldHash, a, error));
-        assert(githubPortInventory(argv[2], argv[4], argv[5], newHash, b, error));
+        const bool rootProbe = std::string(argv[6]) == "root-probe" || std::string(argv[6]) == "root-preserve";
+        const bool preserveProbe = std::string(argv[6]) == "root-preserve";
+        const bool configProbe = std::string(argv[6]) == "probe-config";
+        std::vector<std::string> reviewedConfigs;
+        if (configProbe) for (int i = 8; i < argc; ++i) reviewedConfigs.emplace_back(argv[i]);
+        const std::string rootNro = rootProbe && argc >= 10 ? argv[8] : "";
+        const std::string rootPrefix = rootProbe && argc >= 10 ? argv[9] : "";
+        assert(githubPortInventory(argv[1], argv[3], argv[5], oldHash, a, error,rootNro,rootPrefix));
+        assert(githubPortInventory(argv[2], argv[4], argv[5], newHash, b, error,rootNro,rootPrefix));
         auto changes = githubPortCompare(a,b);
+        std::vector<std::string> preserved;
+        if (preserveProbe) for (int i = 10; i < argc; ++i) {
+            assert(githubPortConfigFile(argv[i]));
+            preserved.emplace_back(argv[i]);
+            changes.replacements.erase(std::remove(changes.replacements.begin(),changes.replacements.end(),argv[i]),changes.replacements.end());
+            changes.configurations.erase(std::remove(changes.configurations.begin(),changes.configurations.end(),argv[i]),changes.configurations.end());
+        }
+        if (std::string(argv[6]) == "reviewed") {
+            std::vector<std::string> retained;
+            for (int i = 8; i < argc; ++i) retained.emplace_back(argv[i]);
+            changes.retainReviewedFiles(retained);
+        }
+        if ((std::string(argv[6]) == "probe-delete" || rootProbe || configProbe) &&
+            githubPortEndsWith(githubPortLower(argv[3]),".zip") && githubPortEndsWith(githubPortLower(argv[4]),".zip")) {
+            for (const auto& path : changes.removed)
+                if (githubPortSafePackageRemoval(path,reviewedConfigs)) changes.deletions.push_back(path);
+            changes.retainReviewedFiles(changes.deletions);
+        }
         std::cout << argv[5] << " executable/shader replacements=" << changes.replacements.size()
                   << " shaders=" << changes.shaders.size() << " assets=" << changes.assets.size()
                   << " configs=" << changes.configurations.size() << " removed=" << changes.removed.size() << '\n';
-        assert(changes.compatible() == (std::string(argv[6]) == "ready"));
-        if (argc == 8 && changes.compatible()) {
+        if (std::string(argv[6]) != "probe" && std::string(argv[6]) != "probe-delete" && !rootProbe && !configProbe) assert(changes.compatible() == (std::string(argv[6]) == "ready" || std::string(argv[6]) == "reviewed"));
+        std::cout << (changes.compatible() ? "Compatible release layout" : "Incompatible release layout") << '\n';
+        if (argc >= 8 && changes.compatible()) {
             namespace fs = std::filesystem;
             const fs::path directory(argv[7]);
             fs::create_directories(directory);
             util::ZipReader original;
-            assert(original.open(argv[1], error));
-            for (const auto& member : original.entries()) {
-                if (member.is_dir || member.name.rfind(a.prefix,0) != 0) continue;
-                const auto relative = member.name.substr(a.prefix.size());
-                assert(githubPortSafeRelative(relative));
-                const auto destination = directory / relative;
-                fs::create_directories(destination.parent_path());
-                assert(original.extract(member, destination.string(), nullptr, {}, error));
+            const bool standaloneOld = githubPortEndsWith(githubPortLower(argv[3]), ".nro");
+            const bool standaloneNew = githubPortEndsWith(githubPortLower(argv[4]), ".nro");
+            if (standaloneOld) fs::copy_file(argv[1], directory / a.nro, fs::copy_options::overwrite_existing);
+            else {
+                assert(original.open(argv[1], error));
+                for (const auto& member : original.entries()) {
+                    if (member.is_dir || member.name.rfind(a.prefix,0) != 0) continue;
+                    const auto relative = member.name.substr(a.prefix.size());
+                    assert(githubPortSafeRelative(relative));
+                    const auto destination = directory / relative;
+                    fs::create_directories(destination.parent_path());
+                    assert(original.extract(member, destination.string(), nullptr, {}, error));
+                }
             }
             const auto installed = directory / a.nro;
             const auto scratch = directory.parent_path() / "verify-original.nro";
             assert(githubPortVerifyInstalledNro(a, argv[1], installed.string(), scratch.string(), error));
+            for (const auto& [key,member] : a.members) {
+                if (member.path == a.nro || !githubPortSafeRelative(member.path) ||
+                    !githubPortEndsWith(githubPortLower(member.path),".nro")) continue;
+                auto sibling = a;
+                sibling.nro = member.path;
+                assert(githubPortVerifyInstalledNro(sibling,argv[1],(directory/member.path).string(),scratch.string(),error));
+            }
+            std::map<std::string,std::string> preservedHashes;
+            for (const auto& path : preserved) {
+                std::ofstream(directory/path,std::ios::app) << "user setting";
+                assert(util::hashFile((directory/path).string(),&preservedHashes[path],nullptr));
+            }
             assert(githubPortVerifyPackFiles(directory.string(), a, changes, error));
             for (const auto& relative : changes.assets) {
                 if (!a.members.count(githubPortLower(relative))) continue;
@@ -153,10 +248,37 @@ int main(int argc, char** argv) {
             std::ofstream(external) << "external pack";
             assert(githubPortExternalAssets(directory.string(), a, error).size() == 1);
             fs::remove(external);
-            GitHubPortRecipe recipe{"owner/repository", "old", "new", "new", argv[4], newHash.c_str(), b.nro.c_str(), b.prefix.c_str(), changes.replacements};
+            GitHubPortRecipe recipe{"owner/repository", "old", "new", "new", argv[4], newHash.c_str(), b.nro.c_str(), b.prefix.c_str(),
+                                    standaloneNew ? std::vector<std::string>{} : changes.replacements};
+            std::vector<GitHubPortRemoval> removals;
+            for (const auto& relative : changes.deletions) {
+                std::string digest;
+                assert(githubPortVerifyRemoval(a,argv[1],directory.string(),relative,scratch.string(),error,digest,&original,reviewedConfigs));
+                removals.push_back({relative,digest});
+            }
+            if (!removals.empty()) {
+                const auto& sample = removals.front();
+                std::ofstream(directory / sample.relative,std::ios::app) << "modified locally";
+                std::string digest;
+                assert(!githubPortVerifyRemoval(a,argv[1],directory.string(),sample.relative,scratch.string(),error,digest,&original,reviewedConfigs));
+                const auto oldEntry = original.find(a.prefix + sample.relative);
+                assert(oldEntry && original.extract(*oldEntry,(directory / sample.relative).string(),nullptr,{},error));
+                std::vector<std::string> rolledBack;
+                assert(!applyGitHubPortAsset(recipe,argv[2],directory.string(),rolledBack,error,[](const auto&) { return false; },{},removals));
+                for (const auto& removal : removals) {
+                    assert(util::hashFile((directory / removal.relative).string(),&digest,nullptr));
+                    assert(digest == removal.digest);
+                }
+            }
             std::vector<std::string> written;
-            assert(applyGitHubPortAsset(recipe, argv[2], directory.string(), written, error));
+            assert(applyGitHubPortAsset(recipe, argv[2], directory.string(), written, error, {}, {}, removals));
             assert(written.size() == changes.replacements.size());
+            for (const auto& removal : removals) assert(!fs::exists(directory / removal.relative));
+            for (const auto& [path,expected] : preservedHashes) {
+                std::string hash;
+                assert(util::hashFile((directory/path).string(),&hash,nullptr) && hash==expected);
+            }
+            if (!removals.empty()) std::cout << "Removed " << removals.size() << " verified obsolete files; rollback tested\n";
             std::cout << "Applied " << written.size() << " files from authenticated package comparison\n";
         }
     } else std::cout << "Generic source and migration tests passed\n";

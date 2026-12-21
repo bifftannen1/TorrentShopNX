@@ -163,6 +163,15 @@
       "asset": "",
       "name": "",
       "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "r4lix/DrasticDS_nx",
+      "title": "",
+      "source": "https://github.com/r4lix/DrasticDS_nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
     }
   ],
   "6868457": [
@@ -349,6 +358,15 @@
       "repo": "NakedDeath/OXCE_8.7.1_NX",
       "title": "",
       "source": "https://github.com/NakedDeath/OXCE_8.7.1_NX",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "alexart878/OpenXcom-switch",
+      "title": "",
+      "source": "https://github.com/alexart878/OpenXcom-switch",
       "marker": "",
       "asset": "",
       "name": "",
@@ -746,6 +764,605 @@
       "repo": "rsn8887/Hurrican",
       "title": "",
       "source": "https://github.com/robzilla10001/SwitchPorts/blob/main/DEAD.md#L145",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6612560": [
+    {
+      "repo": "akouzoukos/apotris",
+      "title": "",
+      "source": "https://akouzoukos.com/apotris/downloads",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "Alexandre-Ale/Apotris-NX-Splitscreen",
+      "title": "",
+      "source": "https://github.com/Alexandre-Ale/Apotris-NX-Splitscreen",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5883927": [
+    {
+      "repo": "darkxex/AXChip8",
+      "title": "",
+      "source": "https://github.com/darkxex/AXChip8",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6005433": [
+    {
+      "repo": "8f00ff/UQM-MegaMod-Serosis",
+      "title": "",
+      "source": "https://www.gamebrew.org/wiki/The_Ur-Quan_Masters_MegaMod_Switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6933547": [
+    {
+      "repo": "carafe-nx/carafe",
+      "title": "",
+      "source": "https://github.com/carafe-nx/carafe",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6939455": [
+    {
+      "repo": "AlvaroEPena/bo2-360-nx",
+      "title": "",
+      "source": "https://github.com/AlvaroEPena/bo2-360-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6939615": [
+    {
+      "repo": "AlvaroEPena/bo2-360-nx",
+      "title": "",
+      "source": "https://github.com/AlvaroEPena/bo2-360-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6928574": [
+    {
+      "repo": "scummvm/scummvm",
+      "title": "",
+      "source": "https://blogs.scummvm.org/tkachov/",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6926622": [
+    {
+      "repo": "scummvm/scummvm",
+      "title": "",
+      "source": "https://blogs.scummvm.org/tkachov/",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6315577": [
+    {
+      "repo": "icosane/RenpySwitch",
+      "title": "",
+      "source": "https://github.com/icosane/RenpySwitch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "uyjulian/renpy-switch",
+      "title": "",
+      "source": "https://github.com/uyjulian/renpy-switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "nixentric/rpynx",
+      "title": "",
+      "source": "https://github.com/nixentric/rpynx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6315539": [
+    {
+      "repo": "icosane/RenpySwitch",
+      "title": "",
+      "source": "https://github.com/icosane/RenpySwitch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "uyjulian/renpy-switch",
+      "title": "",
+      "source": "https://github.com/uyjulian/renpy-switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "nixentric/rpynx",
+      "title": "",
+      "source": "https://github.com/nixentric/rpynx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5740684": [
+    {
+      "repo": "icosane/RenpySwitch",
+      "title": "",
+      "source": "https://github.com/icosane/RenpySwitch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "uyjulian/renpy-switch",
+      "title": "",
+      "source": "https://github.com/uyjulian/renpy-switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "nixentric/rpynx",
+      "title": "",
+      "source": "https://github.com/nixentric/rpynx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5742350": [
+    {
+      "repo": "icosane/RenpySwitch",
+      "title": "",
+      "source": "https://github.com/icosane/RenpySwitch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "uyjulian/renpy-switch",
+      "title": "",
+      "source": "https://github.com/uyjulian/renpy-switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "nixentric/rpynx",
+      "title": "",
+      "source": "https://github.com/nixentric/rpynx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6927507": [
+    {
+      "repo": "Araphik/codclassic-nx",
+      "title": "",
+      "source": "https://github.com/Araphik/codclassic-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6923956": [
+    {
+      "repo": "r4lix/fh-nx",
+      "title": "",
+      "source": "https://github.com/r4lix/fh-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6936810": [
+    {
+      "repo": "r4lix/fh2-nx",
+      "title": "",
+      "source": "https://github.com/r4lix/fh2-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6909187": [
+    {
+      "repo": "worthis/Vovochka",
+      "title": "",
+      "source": "https://github.com/worthis/Vovochka",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5989106": [
+    {
+      "repo": "DrakonPL/JellyCar",
+      "title": "",
+      "source": "https://github.com/DrakonPL/JellyCar",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6227949": [
+    {
+      "repo": "MDashK/sonic-1-sms-remake-switch",
+      "title": "",
+      "source": "https://github.com/MDashK/sonic-1-sms-remake-switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "MDashK/sonic-2-sms-remake-switch",
+      "title": "",
+      "source": "https://github.com/MDashK/sonic-2-sms-remake-switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6863466": [
+    {
+      "repo": "cybercom684/CS2SX",
+      "title": "",
+      "source": "https://github.com/cybercom684/CS2SX",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6765369": [
+    {
+      "repo": "carstene1ns/Nanosaur",
+      "title": "",
+      "source": "https://github.com/carstene1ns/Nanosaur",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6505168": [
+    {
+      "repo": "LittlePlanetCD/RSDKv2-Decompilation-Switch",
+      "title": "",
+      "source": "https://github.com/LittlePlanetCD/RSDKv2-Decompilation-Switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5998435": [
+    {
+      "repo": "LittlePlanetCD/Sonic-1-2-2013-Decomp4Switch",
+      "title": "",
+      "source": "https://github.com/LittlePlanetCD/Sonic-1-2-2013-Decomp4Switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6875806": [
+    {
+      "repo": "r4lix/NetherSX2_nx",
+      "title": "",
+      "source": "https://github.com/r4lix/NetherSX2_nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6920678": [
+    {
+      "repo": "r4lix/sh2-nx",
+      "title": "",
+      "source": "https://github.com/r4lix/sh2-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6886978": [
+    {
+      "repo": "r4lix/papers_please-nx",
+      "title": "",
+      "source": "https://github.com/r4lix/papers_please-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5928582": [
+    {
+      "repo": "Cpasjuste/nestopia",
+      "title": "",
+      "source": "https://github.com/Cpasjuste/nestopia/tree/pnes",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6919724": [
+    {
+      "repo": "toniisound/supermodel-nx",
+      "title": "",
+      "source": "https://github.com/toniisound/supermodel-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6883168": [
+    {
+      "repo": "PalindromicBreadLoaf/dekopon",
+      "title": "",
+      "source": "https://github.com/PalindromicBreadLoaf/dekopon",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6863665": [
+    {
+      "repo": "NaGaa95/dolphin-nx",
+      "title": "",
+      "source": "https://github.com/NaGaa95/dolphin-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "PalindromicBreadLoaf/nezumiiruka",
+      "title": "",
+      "source": "https://github.com/PalindromicBreadLoaf/nezumiiruka",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6901149": [
+    {
+      "repo": "NaGaa95/Vita3K-nx",
+      "title": "",
+      "source": "https://github.com/NaGaa95/Vita3K-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6916806": [
+    {
+      "repo": "corax89/noJMe",
+      "title": "",
+      "source": "https://github.com/corax89/noJMe",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6921774": [
+    {
+      "repo": "NaGaa95/SafeHouse",
+      "title": "",
+      "source": "https://github.com/NaGaa95/SafeHouse",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6269652": [
+    {
+      "repo": "zerofalcon/zelda3",
+      "title": "",
+      "source": "https://github.com/zerofalcon/zelda3",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6313872": [
+    {
+      "repo": "fgsfdsfgs/sm64ex",
+      "title": "",
+      "source": "https://github.com/fgsfdsfgs/sm64ex",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "Dima353/SM64-Rus-Patch",
+      "title": "",
+      "source": "https://github.com/Dima353/SM64-Rus-Patch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5892919": [
+    {
+      "repo": "fgsfdsfgs/sm64ex",
+      "title": "",
+      "source": "https://github.com/fgsfdsfgs/sm64ex",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5808664": [
+    {
+      "repo": "Hydr8gon/melonDS",
+      "title": "",
+      "source": "https://github.com/Hydr8gon/melonDS",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6405998": [
+    {
+      "repo": "TooTallNate/nx.js",
+      "title": "",
+      "source": "https://github.com/TooTallNate/nx.js",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5714170": [
+    {
+      "repo": "p-sam/supermariowar-nx",
+      "title": "",
+      "source": "https://github.com/p-sam/supermariowar-nx",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "rsn8887/smw-switch",
+      "title": "",
+      "source": "https://github.com/rsn8887/smw-switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6108510": [
+    {
+      "repo": "wetor/ONScripter-jh-Switch",
+      "title": "",
+      "source": "https://github.com/wetor/ONScripter-jh-Switch",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6372316": [
+    {
+      "repo": "RetroGamer02/raptor-consoles",
+      "title": "",
+      "source": "https://github.com/RetroGamer02/raptor-consoles",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6307088": [
+    {
+      "repo": "nzp-team/nzportable",
+      "title": "",
+      "source": "https://github.com/nzp-team/nzportable",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    },
+    {
+      "repo": "nzp-team/quakespasm",
+      "title": "",
+      "source": "https://github.com/nzp-team/quakespasm",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "5927674": [
+    {
+      "repo": "rsn8887/cannonball",
+      "title": "",
+      "source": "https://github.com/rsn8887/cannonball",
+      "marker": "",
+      "asset": "",
+      "name": "",
+      "evidence": "reviewed upstream"
+    }
+  ],
+  "6936539": [
+    {
+      "repo": "ETCHDEV/BurialNX",
+      "title": "",
+      "source": "https://github.com/ETCHDEV/BurialNX",
       "marker": "",
       "asset": "",
       "name": "",

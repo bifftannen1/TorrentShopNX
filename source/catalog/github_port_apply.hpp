@@ -8,14 +8,16 @@
 
 namespace catalog {
 struct GitHubPortCompanionFile { std::string relative, download, digest; };
+struct GitHubPortRemoval { std::string relative, digest; };
 // All changes are staged beside the installed files. A review recipe only
 // permits program/config/shader paths, never player data or extracted assets.
 inline bool applyGitHubPortAsset(const GitHubPortRecipe& recipe, const std::string& download,
                                 const std::string& targetDirectory, std::vector<std::string>& written,
                                 std::string& error, const std::function<bool(const std::vector<std::string>&)>& commit = {},
-                                const std::vector<GitHubPortCompanionFile>& companions = {}) {
+                                const std::vector<GitHubPortCompanionFile>& companions = {},
+                                const std::vector<GitHubPortRemoval>& removals = {}) {
     namespace fs = std::filesystem;
-    struct Change { fs::path live, stage, backup; bool old = false, placed = false; };
+    struct Change { fs::path live, stage, backup; bool old = false, placed = false, deletion = false; };
     written.clear();
     std::vector<Change> changes;
     std::error_code ec;
@@ -83,17 +85,38 @@ inline bool applyGitHubPortAsset(const GitHubPortRecipe& recipe, const std::stri
             return !ec;
         })) return rollback();
     }
+    for (const auto& removal : removals) {
+        const auto& relative = removal.relative;
+        if (!githubPortSafeRelative(relative)) { error = "Unsafe deletion path: " + relative; return rollback(); }
+        fs::path live = fs::path(targetDirectory) / relative;
+        if (std::any_of(changes.begin(), changes.end(), [&](const auto& c) {
+                return githubPortLower(c.live.generic_string()) == githubPortLower(live.generic_string());
+            })) { error = "Conflicting deletion path: " + relative; return rollback(); }
+        Change c{live, live.string()+".github-new", live.string()+".github-old", false, false, true};
+        if (!fs::is_regular_file(c.live, ec) || ec || fs::exists(c.stage, ec) || ec || fs::exists(c.backup, ec) || ec) {
+            error = "Verified deletion path is missing or needs recovery: " + relative; return rollback();
+        }
+        std::string liveDigest;
+        if (!util::hashFile(c.live.string(), &liveDigest, nullptr) || liveDigest != removal.digest) {
+            error = "Verified deletion path changed: " + relative; return rollback();
+        }
+        changes.push_back(c);
+    }
     for (auto& c : changes) {
         if (fs::exists(c.live, ec)) {
             fs::rename(c.live, c.backup, ec);
             if (ec) { error = ec.message(); return rollback(); }
             c.old = true;
         }
+        if (c.deletion) {
+            if (!c.old) { error = "Verified deletion path disappeared"; return rollback(); }
+            continue;
+        }
         fs::rename(c.stage, c.live, ec);
         if (ec) { error = ec.message(); return rollback(); }
         c.placed = true;
     }
-    for (const auto& c : changes) written.push_back(c.live.string());
+    for (const auto& c : changes) if (!c.deletion) written.push_back(c.live.string());
     if (commit && !commit(written)) {
         error = "Could not commit installed-port registry";
         written.clear();

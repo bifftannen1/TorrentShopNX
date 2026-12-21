@@ -78,7 +78,7 @@ public:
     // manifest that the new one does not list are deleted (stale files of the
     // previous version). Returns the number of removed stale files.
     size_t saveReplacing(const InstalledPort& port);
-    bool recordGitHubUpdate(const InstalledPort& before, const std::string& version, const std::vector<std::string>& written, const std::string& repo = {}, const std::string& tag = {}, const std::string& program = {}, bool independentProgram = false);
+    bool recordGitHubUpdate(const InstalledPort& before, const std::string& version, const std::vector<std::string>& written, const std::string& repo = {}, const std::string& tag = {}, const std::string& program = {}, bool independentProgram = false, const std::vector<std::string>& removed = {}, const std::vector<std::string>& updatedPrograms = {});
 
     // Deletes the port's files, the folders left empty, its forwarders and the
     // manifest. `removed_files` counts deleted files.

@@ -243,7 +243,7 @@ size_t InstalledPorts::saveReplacing(const InstalledPort& port) {
 }
 
 bool InstalledPorts::recordGitHubUpdate(const InstalledPort& before, const std::string& version,
-                                       const std::vector<std::string>& written, const std::string& repo, const std::string& tag, const std::string& program, bool independentProgram) {
+                                       const std::vector<std::string>& written, const std::string& repo, const std::string& tag, const std::string& program, bool independentProgram, const std::vector<std::string>& removed, const std::vector<std::string>& updatedPrograms) {
     const std::string path = manifestPath(before.key);
     std::ifstream in(path, std::ios::binary);
     if (!in) return false;
@@ -252,17 +252,31 @@ bool InstalledPorts::recordGitHubUpdate(const InstalledPort& before, const std::
     if (!j.is_object() || j.value("version", "") != before.version ||
         j.value("release_hash", "") != before.release_hash || j.value("github_tag", "") != before.github_tag) return false;
     std::set<std::string> files(before.files.begin(), before.files.end());
+    if (!removed.empty()) {
+        if (!j.contains("files") || !j["files"].is_array()) return false;
+        std::set<std::string> currentFiles;
+        for (const auto& item : j["files"]) {
+            if (!item.is_string()) return false;
+            currentFiles.insert(item.get<std::string>());
+        }
+        if (currentFiles != files) return false;
+        for (const auto& file : removed)
+            if (files.erase(file) != 1) return false;
+    }
     files.insert(written.begin(), written.end());
     j["files"] = files;
     j["release_hash"] = "";
-    if (!program.empty()) {
+    std::set<std::string> programs(updatedPrograms.begin(),updatedPrograms.end());
+    if (!program.empty()) programs.insert(program);
+    for (const auto& updatedProgram : programs) {
+        if (!files.count(updatedProgram)) return false;
         if (!j.contains("github_programs") || !j["github_programs"].is_object()) j["github_programs"] = nlohmann::json::object();
-        const auto previous = before.github_programs.find(program);
+        const auto previous = before.github_programs.find(updatedProgram);
         if (previous != before.github_programs.end()) {
-            const auto state = j["github_programs"].find(program);
+            const auto state = j["github_programs"].find(updatedProgram);
             if (state == j["github_programs"].end() || !state->is_object() || state->value("tag", "") != previous->second.tag || state->value("repo", "") != previous->second.repo) return false;
-        } else if (j["github_programs"].contains(program)) return false;
-        j["github_programs"][program] = {{"repo",repo},{"tag",tag},{"version",version}};
+        } else if (j["github_programs"].contains(updatedProgram)) return false;
+        j["github_programs"][updatedProgram] = {{"repo",repo},{"tag",tag},{"version",version}};
     }
     if (!independentProgram) {
         j["version"] = version;

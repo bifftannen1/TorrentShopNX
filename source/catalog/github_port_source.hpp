@@ -36,6 +36,127 @@ inline std::string githubPortSourceString(const nlohmann::json& item, const char
     return item.is_object() && item.contains(key) && item[key].is_string() ? item[key].get<std::string>() : std::string{};
 }
 
+struct GitHubPortReleaseHint {
+    std::string oldTag, oldAsset, newTag, newAsset, oldDigest, newDigest;
+    std::string compatibilitySource;
+    bool rebuildOnLaunch = false;
+    std::vector<std::string> retainedRemoved;
+    std::string packageRemovalSource;
+    std::string rootNro, rootAssetPrefix;
+    std::vector<std::string> removableConfigurations;
+    std::string archiveMember, oldMemberDigest, newMemberDigest;
+    uint64_t oldMemberSize = 0, newMemberSize = 0;
+    std::string blockedReason, blockerSource;
+    std::vector<std::string> externalAllowedPaths;
+    bool rootParentSwitch = false;
+    std::vector<std::string> rootExtraNros, preservedConfigs;
+};
+
+inline std::string githubPortReviewedRepo(const nlohmann::json& root, const std::string& topic,
+                                          const std::string& catalogVersion, const std::string& nro,
+                                          const std::string& installedHash) {
+    if (installedHash.size() != 64 || !root.is_object() || !root.contains("entries") || !root["entries"].is_array()) return {};
+    std::string repo;
+    int best = 0;
+    bool ambiguous = false;
+    for (const auto& entry : root["entries"]) {
+        if (!entry.contains("old_nro_hashes") || !entry["old_nro_hashes"].is_object() ||
+            githubPortSourceString(entry["old_nro_hashes"],githubPortLower(nro).c_str()) != installedHash) continue;
+        const auto candidate = githubPortSourceString(entry,"repo");
+        if (!githubPortRepoName(candidate)) continue;
+        const int score = githubPortSourceString(entry,"topic_id") == topic &&
+            githubPortSourceString(entry,"catalog_version") == catalogVersion ? 2 : 1;
+        if (score < best) continue;
+        if (score > best) { repo.clear(); ambiguous = false; best = score; }
+        if (!repo.empty() && githubPortLower(repo) != githubPortLower(candidate)) ambiguous = true;
+        repo = candidate;
+    }
+    return ambiguous ? std::string{} : repo;
+}
+
+inline std::optional<GitHubPortReleaseHint> githubPortReleaseHint(const nlohmann::json& root,
+                                                                 const std::string& topic,
+                                                                 const std::string& repo,
+                                                                 const std::string& catalogVersion,
+                                                                 const std::string& nro = {},
+                                                                 const std::string& installedHash = {},
+                                                                 const std::string& exactTag = {}) {
+    if (!root.is_object() || !root.contains("entries") || !root["entries"].is_array()) return std::nullopt;
+    std::optional<GitHubPortReleaseHint> result;
+    int best = 0;
+    bool ambiguous = false;
+    for (const auto& entry : root["entries"]) {
+        if (githubPortLower(githubPortSourceString(entry,"repo")) != githubPortLower(repo)) continue;
+        const bool topicMatch = githubPortSourceString(entry,"topic_id") == topic &&
+            githubPortSourceString(entry,"catalog_version") == catalogVersion;
+        const auto reviewedHash = entry.contains("old_nro_hashes") && entry["old_nro_hashes"].is_object()
+            ? githubPortSourceString(entry["old_nro_hashes"],githubPortLower(nro).c_str()) : std::string{};
+        const bool identityMatch = !installedHash.empty() && !reviewedHash.empty() && reviewedHash == installedHash;
+        if (!topicMatch && !identityMatch) continue;
+        if (!installedHash.empty() && !reviewedHash.empty() && !identityMatch) continue;
+        const int score = topicMatch ? 2 : 1;
+        if (score < best) continue;
+        const auto candidateTag = githubPortSourceString(entry,"old_tag");
+        if (!exactTag.empty() && candidateTag != exactTag &&
+            !(isComparablePortVersion(exactTag) && isComparablePortVersion(candidateTag) &&
+              trimVersion(exactTag) == trimVersion(candidateTag))) continue;
+        GitHubPortReleaseHint hint;
+        hint.oldTag = candidateTag;
+        hint.oldAsset = githubPortSourceString(entry,"old_asset");
+        hint.newTag = githubPortSourceString(entry,"new_tag");
+        hint.newAsset = githubPortSourceString(entry,"new_asset");
+        hint.oldDigest = githubPortSourceString(entry,"old_sha256");
+        hint.newDigest = githubPortSourceString(entry,"new_sha256");
+        hint.compatibilitySource = githubPortSourceString(entry,"external_compatibility_source");
+        hint.packageRemovalSource = githubPortSourceString(entry,"package_removal_source");
+        hint.rootNro = githubPortSourceString(entry,"root_nro");
+        hint.rootAssetPrefix = githubPortSourceString(entry,"root_asset_prefix");
+        hint.archiveMember = githubPortSourceString(entry,"archive_member");
+        hint.oldMemberDigest = githubPortSourceString(entry,"old_member_sha256");
+        hint.newMemberDigest = githubPortSourceString(entry,"new_member_sha256");
+        hint.blockedReason = githubPortSourceString(entry,"blocked_reason");
+        hint.blockerSource = githubPortSourceString(entry,"blocker_source");
+        auto flag = [&](const char* key) { return entry.contains(key) && entry[key].is_boolean() && entry[key].get<bool>(); };
+        auto size = [&](const char* key) -> uint64_t {
+            return entry.contains(key) && entry[key].is_number_unsigned() ? entry[key].get<uint64_t>() : 0;
+        };
+        hint.rebuildOnLaunch = flag("shader_regeneration_on_launch");
+        hint.rootParentSwitch = flag("root_parent_switch");
+        hint.oldMemberSize = size("old_member_size");
+        hint.newMemberSize = size("new_member_size");
+        auto paths = [&](const char* key,std::vector<std::string>& values,bool allowPrefix=false) {
+            if (!entry.contains(key)) return true;
+            if (!entry[key].is_array()) return false;
+            for (const auto& path : entry[key]) {
+                if (!path.is_string()) return false;
+                const auto value = path.get<std::string>();
+                const bool prefix = allowPrefix && githubPortEndsWith(value,"/");
+                if (!githubPortSafeRelative(prefix ? value.substr(0,value.size()-1) : value)) return false;
+                values.push_back(value);
+            }
+            return true;
+        };
+        if (!paths("root_extra_nros",hint.rootExtraNros) ||
+            !paths("preserved_configs",hint.preservedConfigs) ||
+            !paths("external_allowed_paths",hint.externalAllowedPaths,true) ||
+            !paths("removable_configuration_paths",hint.removableConfigurations) ||
+            !paths("retained_removed_paths",hint.retainedRemoved)) return std::nullopt;
+        if (hint.oldTag.empty() || hint.newTag.empty() ||
+            !githubPortSafeRelative(hint.oldAsset) || hint.oldAsset.find('/') != std::string::npos ||
+            !githubPortSafeRelative(hint.newAsset) || hint.newAsset.find('/') != std::string::npos ||
+            hint.oldDigest.size() != 71 || hint.newDigest.size() != 71 ||
+            hint.oldDigest.rfind("sha256:",0) != 0 || hint.newDigest.rfind("sha256:",0) != 0)
+            return std::nullopt;
+        hint.oldDigest.erase(0,7);
+        hint.newDigest.erase(0,7);
+        if (score > best) { result.reset(); ambiguous = false; best = score; }
+        if (result && (result->oldTag != hint.oldTag || result->newTag != hint.newTag ||
+            result->oldDigest != hint.oldDigest || result->newDigest != hint.newDigest)) ambiguous = true;
+        result = hint;
+    }
+    return ambiguous ? std::nullopt : result;
+}
+
 // The HBAS and TorrentShopNX homebrew indexes publish explicit NRO paths and
 // project URLs. They are additional discovery sources, with the same installed
 // executable verification as PortZone, never an update authorization.
@@ -187,15 +308,23 @@ struct GitHubPortReleaseAsset {
 
 inline std::optional<GitHubPortReleaseAsset> githubPortReleaseAsset(const nlohmann::json& release,
                                                                      const GitHubPortSource& source,
-                                                                     const std::string& nro) {
+                                                                     const std::string& nro,
+                                                                      const std::string& reviewedDigest = {}) {
     if (!release.is_object() || !release.contains("assets") || !release["assets"].is_array()) return std::nullopt;
     std::vector<GitHubPortReleaseAsset> exact, direct, archives;
     const std::string prefix = "https://github.com/" + githubPortLower(source.repo) + "/releases/download/";
     for (const auto& item : release["assets"]) {
         if (!item.is_object() || !item.contains("name") || !item["name"].is_string() ||
             !item.contains("browser_download_url") || !item["browser_download_url"].is_string() ||
-            !item.contains("digest") || !item["digest"].is_string() || !item.contains("size") || !item["size"].is_number_unsigned()) continue;
-        GitHubPortReleaseAsset asset{item["name"].get<std::string>(), item["browser_download_url"].get<std::string>(), item["digest"].get<std::string>(), item["size"].get<uint64_t>()};
+            !item.contains("size") || !item["size"].is_number_unsigned()) continue;
+        auto digest = githubPortSourceString(item,"digest");
+        // Older GitHub releases may predate published asset digests. Accept an
+        // exact reviewed filename and locally measured official asset SHA-256
+        // only when the caller has matched the reviewed repository and tag.
+        if (digest.empty() && !reviewedDigest.empty() &&
+            githubPortLower(item["name"].get<std::string>()) == githubPortLower(source.asset))
+            digest = "sha256:" + reviewedDigest;
+        GitHubPortReleaseAsset asset{item["name"].get<std::string>(), item["browser_download_url"].get<std::string>(), digest, item["size"].get<uint64_t>()};
         if (asset.digest.rfind("sha256:",0) != 0 || asset.digest.size() != 71 ||
             asset.digest.substr(7).find_first_not_of("0123456789abcdef") != std::string::npos ||
             !githubPortSafeRelative(asset.name) || asset.name.find('/') != std::string::npos || asset.size == 0 ||
@@ -203,8 +332,9 @@ inline std::optional<GitHubPortReleaseAsset> githubPortReleaseAsset(const nlohma
         asset.digest = asset.digest.substr(7);
         const auto name = githubPortLower(asset.name);
         const bool zip = githubPortEndsWith(name, ".zip");
+        const bool reviewed7z = !reviewedDigest.empty() && name == githubPortLower(source.asset) && githubPortEndsWith(name,".7z");
         const bool executable = name == githubPortLower(nro);
-        if (!zip && !executable) continue;
+        if (!zip && !executable && !reviewed7z) continue;
         if (name == githubPortLower(source.asset) || (!source.asset.empty() && source.asset[0] == '-' && githubPortEndsWith(name, githubPortLower(source.asset)))) exact.push_back(asset);
         if (executable) direct.push_back(asset);
         if (zip) archives.push_back(asset);
@@ -252,6 +382,18 @@ inline bool githubPortMergeShaderAssets(GitHubPortInventory& inventory,
     }
     return true;
 }
+// A published standalone NRO digest authenticates the installed executable even
+// when a torrent catalog version is absent or has a different tag spelling.
+inline bool githubPortReleaseMatchesInstalledNro(const nlohmann::json& release,
+                                                 const GitHubPortSource& source,
+                                                 const std::string& nro,
+                                                 const std::string& installedHash) {
+    const auto asset = githubPortReleaseAsset(release, source, nro);
+    return asset && githubPortLower(asset->name) == githubPortLower(nro) &&
+           githubPortEndsWith(githubPortLower(asset->name), ".nro") &&
+           asset->digest == installedHash;
+}
+
 inline bool githubPortTagMatches(const std::string& installed, const std::string& tag) {
     return !installed.empty() && (installed == tag ||
         (isComparablePortVersion(installed) && isComparablePortVersion(tag) && trimVersion(installed) == trimVersion(tag)));

@@ -1,0 +1,1414 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "topic_id": "6941279",
+      "repo": "Thorhax/SonicDreamTeam-NX",
+      "catalog_version": "1.10.3",
+      "old_tag": "v1.10.3",
+      "old_asset": "sdt_nx.nro",
+      "new_tag": "v1.10.3-r2",
+      "new_asset": "sdt_nx.nro",
+      "old_sha256": "sha256:78ff9f3fe99833bc1a7ba922b04884ce06ead2aa70c37a2393f0f24736413309",
+      "new_sha256": "sha256:21a14b82beb7de182677c0a9ffaa7b3bead8360cc89b15ebbb480fa6cc09cc8f",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "sdt_nx.nro": "78ff9f3fe99833bc1a7ba922b04884ce06ead2aa70c37a2393f0f24736413309"
+      }
+    },
+    {
+      "topic_id": "6939814",
+      "repo": "gerisson1996/gow-collection-nx",
+      "catalog_version": "1.3",
+      "old_tag": "v1.3",
+      "old_asset": "gow-nx.zip",
+      "new_tag": "1.4",
+      "new_asset": "gow-nx.zip",
+      "old_sha256": "sha256:efcaf827ce7e508e9ba3a1cf61226c0a9cb7bd3abbe353a807f61adfb1aad768",
+      "new_sha256": "sha256:069ff15de861d61bce67faa5c5859dba9414f403f5b7142d4e38dd731c6c23de",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "gow1.nro": "659235308bc3f419f3ee922f05508ea4eead50964f1a4fec6a40cf1737d6f939",
+        "gow2.nro": "cf9faaf5b2b205d152f874bfe3075e395e3b9f039dbf6a584cbabc2ad46b196d",
+        "gow-nx.nro": "de80d1acd64591f4f484c4b452f9fd8512b5f6e4e94bc87808839e4cbdb0dbed"
+      },
+      "external_compatibility_source": "https://github.com/gerisson1996/gow-collection-nx/releases/tag/1.4",
+      "external_compatibility_reason": "Maintainer documents a package updater preserving saves, options, videos and textures; launcher/updater.c lines 1-2 and 267-305 explicitly protects user data. Old and new tagged README require the same owned dumps and shaders.pak; archive supplies new launcher, game executables and bundled LSFG shader files."
+    },
+    {
+      "topic_id": "6938824",
+      "repo": "surblazer/legobatman-recomp",
+      "catalog_version": "0.1.1",
+      "old_tag": "v0.1.1",
+      "old_asset": "legobatman-0.1.1-switch.zip",
+      "new_tag": "v0.1.2",
+      "new_asset": "legobatman-0.1.2-switch.zip",
+      "old_sha256": "sha256:a46ff0f3d2d88b1873549a2d710349630b4166d1ffd45303ba6c2e4224e210a8",
+      "new_sha256": "sha256:f42574b625d13c51968ff91fa684cf7f9fc73b70ef63ec8eeed762aa34a6596f",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "legobatman.nro": "191bfcd6067235366f75c9aa46baf4529fccb16d9e3488a4b9f3d789571ac8e3"
+      },
+      "external_compatibility_source": "https://github.com/surblazer/legobatman-recomp/releases/tag/v0.1.2",
+      "external_compatibility_reason": "Maintainer explicitly instructs unzipping over 0.1.1, with existing game_root and saves; shaders embedded in NRO."
+    },
+    {
+      "topic_id": "6938765",
+      "repo": "Zumoly/sims3-nx",
+      "catalog_version": "0.1.0",
+      "old_tag": "v0.1.0",
+      "old_asset": "sims3-nx-v0.1.0.zip",
+      "new_tag": "v0.1.1",
+      "new_asset": "sims3-nx-v0.1.1.zip",
+      "old_sha256": "sha256:6cace32d9c9446920ea900ff31361c981c1a9457ce912266337c37165523cb40",
+      "new_sha256": "sha256:d13239861de4a349d1a53d909c7e37b2c1e396e5ee04a46add10ca899708c06c",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "sims3.nro": "1c3eb1a49db0b9b8331df1b8d839d4dc4fd708335f608ff1b42455092319e7e3"
+      },
+      "external_compatibility_source": "https://github.com/Zumoly/sims3-nx/releases/tag/v0.1.1",
+      "external_compatibility_reason": "Maintainer specifies replacing sims3.nro while retaining game and update directories."
+    },
+    {
+      "topic_id": "6936880",
+      "repo": "recomp-nx/tw2de_nx",
+      "catalog_version": "0.2.0",
+      "old_tag": "0.2.0",
+      "old_asset": "tw2de_nx.zip",
+      "new_tag": "0.3.0",
+      "new_asset": "tw2de_nx.zip",
+      "old_sha256": "sha256:92a01a24aee0e76e37801a750be5affe921ace917072b9ad3357902fdc755d28",
+      "new_sha256": "sha256:7a8586839ac049afce7e086ba9fa7e2916fbbe7d3a5b248707bfb1abf478b153",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "tw2de_nx_o3_lto.nro": "8bc16023c4449e6e81421da55feb1fa1413e721463a36dcfc6941496626c5c5e"
+      },
+      "external_compatibility_source": "https://github.com/recomp-nx/tw2de_nx/blob/0.3.0/README.md#game-data",
+      "external_compatibility_reason": "Identical owned-data setup in 0.2.0 and 0.3.0 README; 0.3.0 release notes require shader regeneration. shader_prepass_switch.cpp defaults to compiling with uam; shader_store.cpp validates TranslatorTag.",
+      "shader_regeneration_on_launch": true
+    },
+    {
+      "topic_id": "6935553",
+      "repo": "zhtipu/shank1-nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "v1.0.1",
+      "old_asset": "shank1.nro",
+      "new_tag": "v1.0.3",
+      "new_asset": "shank1.nro",
+      "old_sha256": "sha256:082525baff4caed33d27c761842caee45cb4592bbdc516931eb138942daecb0e",
+      "new_sha256": "sha256:5d3c2748fcfea7b0df93ceccafb1d0cd9633b4ad21f75a7429c2feb5672157dc",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "shank1.nro": "082525baff4caed33d27c761842caee45cb4592bbdc516931eb138942daecb0e"
+      }
+    },
+    {
+      "topic_id": "6935553",
+      "repo": "zhtipu/shank2-nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "v1.0.1",
+      "old_asset": "shank2.nro",
+      "new_tag": "v1.0.2",
+      "new_asset": "shank2.nro",
+      "old_sha256": "sha256:3a54093cd3db3d5a26ec9a315864381772fabf275deba7edddfd9461baba1303",
+      "new_sha256": "sha256:7ae70141ed46c1e9afbfd5a2dd0dfd3423276efddff1b2debebce6c5231ccdd7",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "shank2.nro": "3a54093cd3db3d5a26ec9a315864381772fabf275deba7edddfd9461baba1303"
+      }
+    },
+    {
+      "topic_id": "6935361",
+      "repo": "markaurel13/tekken3-nx",
+      "catalog_version": "1.3",
+      "old_tag": "1.3.0",
+      "old_asset": "tekken3_nx.zip",
+      "new_tag": "1.5.1",
+      "new_asset": "tekken3_nx.nro",
+      "old_sha256": "sha256:23e4cae5eded6732060d4e51b6eef4ae94584cd8125565472ca8fb9edac4bc92",
+      "new_sha256": "sha256:b479414f0b151f273c12c97e25a678c26c9a20767007ed79b28835059042427d",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "tekken3_nx.nro": "a88cdd09ea8ff4497ab503c91e15fd344c3c77831c922b0878591e22507ed48c"
+      }
+    },
+    {
+      "topic_id": "6926218",
+      "repo": "Thorhax/usf4-nx",
+      "catalog_version": "0.8.0",
+      "old_tag": "v0.8.0",
+      "old_asset": "usf4.nro",
+      "new_tag": "v0.8.1",
+      "new_asset": "usf4.nro",
+      "old_sha256": "sha256:41863a186c7affb96c987ec66889b61a695b79e756d58185527e54b2a369cd60",
+      "new_sha256": "sha256:41cbf1bdf4bf4728474c154cbca94a9c801640066bc2c5db840c2fe242fc7622",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "usf4.nro": "41863a186c7affb96c987ec66889b61a695b79e756d58185527e54b2a369cd60"
+      },
+      "external_compatibility_source": "https://github.com/Thorhax/usf4-nx/releases/tag/v0.8.1",
+      "external_compatibility_reason": "Maintainer identifies NRO-only update from 0.8.0 and explicitly confirms same shaders."
+    },
+    {
+      "topic_id": "6924900",
+      "repo": "gitgarage/openblack",
+      "catalog_version": "0.1.0",
+      "old_tag": "v0.1.0",
+      "old_asset": "openblack.nro",
+      "new_tag": "v0.4.0",
+      "new_asset": "openblack.nro",
+      "old_sha256": "sha256:31f177969c205620cd90b81ae8936ec5580aba67c70c91e3dedc2fb361672744",
+      "new_sha256": "sha256:75192e2bef62709cf35c3a5fcd27b24cb5ec17a00a72354cd8bccd10a8207918",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "openblack.nro": "31f177969c205620cd90b81ae8936ec5580aba67c70c91e3dedc2fb361672744"
+      },
+      "external_compatibility_source": "https://github.com/gitgarage/openblack/releases/tag/v0.4.0",
+      "external_compatibility_reason": "Maintenance instructions specify NRO replacement; original Data, Audio and Scripts stay in game directory."
+    },
+    {
+      "topic_id": "6924378",
+      "repo": "cutarev/sh3-nx",
+      "catalog_version": "0.04",
+      "old_tag": "v0.04",
+      "old_asset": "sh3-nx.nro",
+      "new_tag": "v0.06",
+      "new_asset": "sh3-nx.nro",
+      "old_sha256": "sha256:8bdd2f42543c77aec81aad0822580262cd7cf32b6aedba857242a933a0423adb",
+      "new_sha256": "sha256:d010ac04f1a1e5b23d8c191e850cbc5456533bab5f4f8329e62e3c4f067a16f5",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "sh3-nx.nro": "8bdd2f42543c77aec81aad0822580262cd7cf32b6aedba857242a933a0423adb"
+      },
+      "external_compatibility_source": "https://github.com/cutarev/sh3-nx/releases/tag/v0.06",
+      "external_compatibility_reason": "Maintainer specifies replacing the NRO and retaining existing saves, settings and shader cache."
+    },
+    {
+      "topic_id": "6923956",
+      "repo": "r4lix/fh-nx",
+      "catalog_version": "1.1.0",
+      "old_tag": "v1.1.0",
+      "old_asset": "fh-nx.zip",
+      "new_tag": "v1.2.1",
+      "new_asset": "fh-nx.nro",
+      "old_sha256": "sha256:368dfef3652f34201e602d7c57467536ad4e0a560206a82854a6fe4e6aab5422",
+      "new_sha256": "sha256:b1b125d954bdb550c86c4ac62ce487f7396531191c1996f6bade4e28d7e4f2da",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "fh-nx-quickjs.nro": "aafeeabe5b2719b3552c912b94efb1a904675b5cc6df38de8ee281b3a2a1c8e0",
+        "fh-nx.nro": "392f41910830ecfefb7ad37d786f95d8fb9e8372d1ea8b6c256627ef8a0a6fef"
+      },
+      "external_compatibility_source": "https://github.com/r4lix/fh-nx/blob/v1.2.1/README.md#install",
+      "external_compatibility_reason": "Old README identifies QuickJS executable as optional fallback; latest README installs only main fh-nx.nro and keeps the same www data and save paths. Retain the old fallback files without changing or deleting them.",
+      "retained_removed_paths": [
+        "fh-nx-quickjs.nro",
+        "js/boot.js",
+        "js/env.js"
+      ]
+    },
+    {
+      "topic_id": "6922509",
+      "repo": "antoxa2584x/flatout2-sw",
+      "catalog_version": "0.2.0",
+      "old_tag": "v0.2.0",
+      "old_asset": "fo2x.zip",
+      "new_tag": "v0.2.1",
+      "new_asset": "fo2x.zip",
+      "old_sha256": "sha256:23c0c644b7254ce27294730ac78889f040027cda1cd990911c4d71d6abaf63a7",
+      "new_sha256": "sha256:6f83db764cc26bab2a5ffe93ccd3a248b250a3da421b8152c35b018b3458ebbe",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "fo2x-vulkan.nro": "0518f36171ee37d70fed55df43338dbbbf9d52e5ff0a16d884251b9f008a5382"
+      }
+    },
+    {
+      "topic_id": "6922385",
+      "repo": "HDErick/OpenBLOPS-NX",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "OpenBLOPS-NX.zip",
+      "new_tag": "1.1.1",
+      "new_asset": "OpenBLOPS-NX.zip",
+      "old_sha256": "sha256:3e29417414c7176cd3c315ec452b451f531e06a3e4c4af0540592e7a397cc964",
+      "new_sha256": "sha256:b58fe635a6bcdc4accd834620859055487618390c61b108071266210862deb2a",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "openblops-nx-mp.nro": "e3af440bde96390c418486a92e85ff04df69f0415e59d8ba7ad7d5667c83ea9b",
+        "openblops-nx.nro": "4b3c963ed4c937847c60bc30f5ac54c4a1385b80ed8a9bc26d169bc3545653b5"
+      }
+    },
+    {
+      "topic_id": "6920678",
+      "repo": "cutarev/sh2-nx",
+      "catalog_version": "1.01",
+      "old_tag": "v1.01",
+      "old_asset": "sh2-nx.nro",
+      "new_tag": "v1.03",
+      "new_asset": "sh2-nx.nro",
+      "old_sha256": "sha256:3eefb15174fa4c5d1f6c6aaefa4a1357647e22a6e2afbbcfc18604b70d097e7d",
+      "new_sha256": "sha256:9000333c281d52d0f6a57fc99d848f7c25e3d802f37545dc8936cd72b921de8c",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "sh2-nx.nro": "3eefb15174fa4c5d1f6c6aaefa4a1357647e22a6e2afbbcfc18604b70d097e7d"
+      },
+      "external_compatibility_source": "https://github.com/cutarev/sh2-nx/releases/tag/v1.03",
+      "external_compatibility_reason": "Maintainer specifies NRO replacement for earlier versions of the Enhanced Edition port."
+    },
+    {
+      "topic_id": "6920678",
+      "repo": "DerilDX/silent-hill-decomp-nx",
+      "catalog_version": "1.01",
+      "old_tag": "1.1.0",
+      "old_asset": "SilentHillPC.nro",
+      "new_tag": "1.2.0",
+      "new_asset": "SilentHillPC.nro",
+      "old_sha256": "sha256:93069c969b95144368c04ac3f23be6ff7732f08c37038e948fd0ea9b5f8dd01a",
+      "new_sha256": "sha256:50268ca1033fde03d9c09cc1222f4476a10b468255ec974ab0f75037bfe7dbe0",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "silenthillpc.nro": "93069c969b95144368c04ac3f23be6ff7732f08c37038e948fd0ea9b5f8dd01a"
+      }
+    },
+    {
+      "topic_id": "6921246",
+      "repo": "mrot4/dkc1recomp-nx",
+      "catalog_version": "0.1.0",
+      "old_tag": "v0.1.0",
+      "old_asset": "DKC1Recomp-NX-switch.zip",
+      "new_tag": "v1.0.3",
+      "new_asset": "DKC1Recomp-NX-switch.zip",
+      "old_sha256": "sha256:1ed272038fa70917c75dff8f3fafcbedf65bb7b1688004e6e589b0837b2745d1",
+      "new_sha256": "sha256:86b75e21972ace5a4ecbda53301ae1a6e6fd547ae5da7ff38664db6ba51456d6",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "dkc1.nro": "523722a61f853b1b1c344bd8d30ce39d387bb65063e8d3059f95ee2b851b2481"
+      },
+      "external_compatibility_source": "https://github.com/mrot4/dkc1recomp-nx/releases/tag/v1.0.3",
+      "external_compatibility_reason": "Maintainer explicitly confirms earlier HD packs and MSU-1 music remain compatible."
+    },
+    {
+      "topic_id": "6920820",
+      "repo": "xflipperkast/angrybirdsas_nx",
+      "catalog_version": "1.0.4",
+      "old_tag": "v1.0.4",
+      "old_asset": "angrybirdas_nx.nro",
+      "new_tag": "v1.0.5",
+      "new_asset": "angrybirdas_nx.nro",
+      "old_sha256": "sha256:67c47cedcad4f894a2eb232aebb4bd435a3af13f8134f5f27fc5f89d3bc20ff7",
+      "new_sha256": "sha256:e52b7a70469dac8df95ff8e29597b9a7e7cfb476ded0f92287ed225faf17d535",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "angrybirdas_nx.nro": "67c47cedcad4f894a2eb232aebb4bd435a3af13f8134f5f27fc5f89d3bc20ff7"
+      }
+    },
+    {
+      "topic_id": "6919724",
+      "repo": "toniisound/supermodel-nx",
+      "catalog_version": "1.4.0",
+      "old_tag": "1.4.0",
+      "old_asset": "supermodel.nro",
+      "new_tag": "1.5.3",
+      "new_asset": "supermodel.nro",
+      "old_sha256": "sha256:f5eeddbcaee91c3d72560b40a1f35051a7370c7b3715eff80f20c143abdca7af",
+      "new_sha256": "sha256:c610e594e59b9de9799b08ee21e4a50ddb7cb5ecbd7ed89ddc4e0ff75fcda1ff",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "supermodel.nro": "f5eeddbcaee91c3d72560b40a1f35051a7370c7b3715eff80f20c143abdca7af"
+      }
+    },
+    {
+      "topic_id": "6919329",
+      "repo": "antoxa2584x/nfsuc-sw",
+      "catalog_version": "0.2.3",
+      "old_tag": "v0.2.3",
+      "old_asset": "nfscx.zip",
+      "new_tag": "v0.2.4",
+      "new_asset": "nfscx.zip",
+      "old_sha256": "sha256:d6168595d087f57765adb6aaabb300ef15c80501fb802fe1e03ca39b7a8515e7",
+      "new_sha256": "sha256:6063a36766bc29ad948ac21d0e9cacb775c7c7b38174cc2a0704582e73419bca",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "nfscx.nro": "6714d28d0fcde524698f8e8e44bc4d1b99a3cc1968219f9305e9ec435d43c5bb"
+      }
+    },
+    {
+      "topic_id": "6919329",
+      "repo": "antoxa2584x/nfsc-sw",
+      "catalog_version": "0.2.3",
+      "old_tag": "v0.2.3",
+      "old_asset": "nfscx.zip",
+      "new_tag": "v0.2.4",
+      "new_asset": "nfscx.zip",
+      "old_sha256": "sha256:d6168595d087f57765adb6aaabb300ef15c80501fb802fe1e03ca39b7a8515e7",
+      "new_sha256": "sha256:6063a36766bc29ad948ac21d0e9cacb775c7c7b38174cc2a0704582e73419bca",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "nfscx.nro": "6714d28d0fcde524698f8e8e44bc4d1b99a3cc1968219f9305e9ec435d43c5bb"
+      }
+    },
+    {
+      "topic_id": "6918062",
+      "repo": "liartes/torchlight-nx",
+      "catalog_version": "1.0.2",
+      "old_tag": "v1.0.2",
+      "old_asset": "torchlight-nx-1.0.2.zip",
+      "new_tag": "v1.0.6",
+      "new_asset": "torchlight-nx-1.0.6.zip",
+      "old_sha256": "sha256:c2c8f2f344dd4d298e5e80d519b82ed59b3ac27181497e67b6b22e98ccfdad69",
+      "new_sha256": "sha256:8fb28c3c7ac4476c0a210ad4b4837c55845a05566c41dc893e3d73f25d54b6a3",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "torchlight.nro": "f82bc10943f2623ceaa6492469024ec339e73c406b24befed1126d946a0ee34f"
+      },
+      "external_compatibility_source": "https://github.com/liartes/torchlight-nx/releases/tag/v1.0.6",
+      "external_compatibility_reason": "Maintainer confirms game files, saves and settings remain in place."
+    },
+    {
+      "topic_id": "6918062",
+      "repo": "GreenSwampDweller/torchlight-rekindled",
+      "catalog_version": "1.0.2",
+      "old_tag": "1.0.2",
+      "old_asset": "torchlight.nro",
+      "new_tag": "1.2.1",
+      "new_asset": "TorchlightRekindled-1.2.1-switch.zip",
+      "old_sha256": "sha256:b305241cec68a376083963e48f36702e042d3498ad96bdb11b80e3d96b9d1d0d",
+      "new_sha256": "sha256:f8fc31fc7ad8c203e7b4394246efebedd0b646ebfb5d17c1d25e183b7e74d0e9",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "torchlight.nro": "b305241cec68a376083963e48f36702e042d3498ad96bdb11b80e3d96b9d1d0d"
+      }
+    },
+    {
+      "topic_id": "6901661",
+      "repo": "1timewire1/Yokoi_Game_-_Watch_emulator_switch",
+      "catalog_version": "1.0.3",
+      "old_tag": "1.0.3",
+      "old_asset": "yokoi_switch.nro",
+      "new_tag": "1.0.4",
+      "new_asset": "yokoi_switch.nro",
+      "old_sha256": "sha256:339baab8189e39e36ed17c55a7a162cae49bc65b78d4737773331d38393a61bf",
+      "new_sha256": "sha256:7950682b4c6a1828ba90363e10ce378709bb384adf52fd10f6c0b70190dbf6ef",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "yokoi_switch.nro": "339baab8189e39e36ed17c55a7a162cae49bc65b78d4737773331d38393a61bf"
+      }
+    },
+    {
+      "topic_id": "6901149",
+      "repo": "NaGaa95/Vita3K-nx",
+      "catalog_version": "1.3.0",
+      "old_tag": "1.3.0",
+      "old_asset": "Vita3K.nro",
+      "new_tag": "1.5.2",
+      "new_asset": "Vita3K.nro",
+      "old_sha256": "sha256:46567aae800a1e50b2506e3567f20d56d7befa3dab85a59654b04356ee4d419d",
+      "new_sha256": "sha256:f8eb4846733a708f70ad1e434531cbb8139aafe927a20d69dc260ab0db899aa9",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "vita3k.nro": "46567aae800a1e50b2506e3567f20d56d7befa3dab85a59654b04356ee4d419d"
+      }
+    },
+    {
+      "topic_id": "6895876",
+      "repo": "ChanseyIsTheBest/sonicjump_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "sonicjump_nx.nro",
+      "new_tag": "1.0.1",
+      "new_asset": "sonicjump_nx.nro",
+      "old_sha256": "sha256:47af685063a6909f204c428e417e7753c49f8ade8042da292741968583efb8db",
+      "new_sha256": "sha256:2aa9a04616a36b5a6f46191a8e7452bcebf0ae80a9f10650a1e999aa7cf73153",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "sonicjump_nx.nro": "47af685063a6909f204c428e417e7753c49f8ade8042da292741968583efb8db"
+      }
+    },
+    {
+      "topic_id": "6891348",
+      "repo": "bryanthaboi/gen1recomp",
+      "catalog_version": "0.3.50",
+      "old_tag": "v0.3.50",
+      "old_asset": "gen1recomp-0.3.50-switch.zip",
+      "new_tag": "v0.4.18",
+      "new_asset": "gen1recomp-0.4.18-switch.zip",
+      "old_sha256": "sha256:d93e85a4ec24292fce0ce349590a065a44a5ace4eb6f5b8e5652287c09f97ddc",
+      "new_sha256": "sha256:06cd9c8d6206bde2c8e9809c8a809d35eae7162da7ccf4a1041ea4cb0e09bd19",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "gen1recomp.nro": "a01b863b9eba3c798878268be30d4a1f03ac9efa23137903d70ddb1c707994dc",
+        "gen1recomp-game.nro": "4cda600e93cf8974f4c823864e0b6e325e71b7f0ec154b3a7bbb18462e17edd5"
+      }
+    },
+    {
+      "topic_id": "6883168",
+      "repo": "PalindromicBreadLoaf/dekopon",
+      "catalog_version": "2.2.1",
+      "old_tag": "v2.2.1",
+      "old_asset": "dekopon.nro",
+      "new_tag": "v2.2.2",
+      "new_asset": "dekopon.nro",
+      "old_sha256": "sha256:07ec601f4b1014df1959d3baa0129fd1ccce2a4d619d4b242d9f04fe4d9373a0",
+      "new_sha256": "sha256:ef32eac7b358076c174effa76ba2c9bb482619660340b015c976fe2725efa883",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "dekopon.nro": "07ec601f4b1014df1959d3baa0129fd1ccce2a4d619d4b242d9f04fe4d9373a0"
+      }
+    },
+    {
+      "topic_id": "6884802",
+      "repo": "NaGaa95/Cemu-nx",
+      "catalog_version": "1.3.1",
+      "old_tag": "1.3.1",
+      "old_asset": "cemu.nro",
+      "new_tag": "1.3.6",
+      "new_asset": "cemu.nro",
+      "old_sha256": "sha256:1f5d644ffb5c370ab4a810300c9a445ff19e8bfb09050fec6da33eb974c032d9",
+      "new_sha256": "sha256:072d88ecc7bbc8b6064a42f06644f739c6ea85f9059033624eb42f7e7c43ae3c",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "cemu.nro": "1f5d644ffb5c370ab4a810300c9a445ff19e8bfb09050fec6da33eb974c032d9"
+      }
+    },
+    {
+      "topic_id": "6870845",
+      "repo": "NaGaa95/hl2_nx",
+      "catalog_version": "1.0.3",
+      "old_tag": "1.0.3",
+      "old_asset": "hl2_nx.nro",
+      "new_tag": "1.0.6",
+      "new_asset": "hl2_nx.nro",
+      "old_sha256": "sha256:bb28852926c55d2b04278616fb744f9e24ad07c6909620c24c357eec522da3e6",
+      "new_sha256": "sha256:e9ed99ea815e65fd97313bf1aeaaa4974f3c394bf5bab020ce7bfa33d8f86383",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "hl2_nx.nro": "bb28852926c55d2b04278616fb744f9e24ad07c6909620c24c357eec522da3e6"
+      }
+    },
+    {
+      "topic_id": "6879324",
+      "repo": "NaGaa95/angrybirds2_nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "1.0.1",
+      "old_asset": "angrybird2_nx.nro",
+      "new_tag": "1.0.3",
+      "new_asset": "angrybird2_nx.nro",
+      "old_sha256": "sha256:1eebfd4b102fb2dd17a0290fce7855051757d51699f0cf756ebf03c6016f5d17",
+      "new_sha256": "sha256:a1e28f1da472e76725f1b477e1b5e0cf3b67021c74518d110a47b3a4f68c70b6",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "angrybird2_nx.nro": "1eebfd4b102fb2dd17a0290fce7855051757d51699f0cf756ebf03c6016f5d17"
+      }
+    },
+    {
+      "topic_id": "6873109",
+      "repo": "NaGaa95/vcmi_nx",
+      "catalog_version": "1.8.0",
+      "old_tag": "1.8.0",
+      "old_asset": "vcmiclient.nro",
+      "new_tag": "1.8.0-R2",
+      "new_asset": "vcmiclient.nro",
+      "old_sha256": "sha256:f9f07c11bd4d8d275b44e85035a112874bddd9bd497400aaab7537e86c026a85",
+      "new_sha256": "sha256:17894ac4ac009d5f14c514d9aa385033deff3b5e03fc60605ea5a5768df25796",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "vcmiclient.nro": "f9f07c11bd4d8d275b44e85035a112874bddd9bd497400aaab7537e86c026a85"
+      }
+    },
+    {
+      "topic_id": "6889021",
+      "repo": "NaGaa95/subwaysurfers_nx",
+      "catalog_version": "1.0.3",
+      "old_tag": "1.0.3",
+      "old_asset": "subwaysurfers_nx.nro",
+      "new_tag": "1.0.4",
+      "new_asset": "subwaysurfers_nx.nro",
+      "old_sha256": "sha256:ac14852d0231255239d96dbd7cfae019cdcc45d70df7d166a3fddcaba3473bf4",
+      "new_sha256": "sha256:9761a6478a96b61a125bbb1762b148ceeecf22855bebf9d1f1aed6adb35910a0",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "subwaysurfers_nx.nro": "ac14852d0231255239d96dbd7cfae019cdcc45d70df7d166a3fddcaba3473bf4"
+      }
+    },
+    {
+      "topic_id": "6890343",
+      "repo": "ChanseyIsTheBest/deusexgo_nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "1.0.1",
+      "old_asset": "deusexgo_nx.nro",
+      "new_tag": "1.0.2",
+      "new_asset": "deusexgo_nx.nro",
+      "old_sha256": "sha256:47c99928b73a5319113c02b47d25ac94d7805afe2007d7da8f54e4be963adf1c",
+      "new_sha256": "sha256:d6f19cbc3816f99f31bd6e7a40db80216199ef8e937185a1aa5447a990f1e64c",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "deusexgo_nx.nro": "47c99928b73a5319113c02b47d25ac94d7805afe2007d7da8f54e4be963adf1c"
+      }
+    },
+    {
+      "topic_id": "6890343",
+      "repo": "ChanseyIsTheBest/laracroftgo_nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "1.0.1",
+      "old_asset": "lcgo_nx.nro",
+      "new_tag": "1.0.2",
+      "new_asset": "lcgo_nx.nro",
+      "old_sha256": "sha256:a64553ab976541747a6dc13b65eed06d0d0f33179138b49640b0ec3222849af9",
+      "new_sha256": "sha256:3b2696722da7e7652e3217636f764fd0d275a4391a5c593a3b125000430e3e8c",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "lcgo_nx.nro": "a64553ab976541747a6dc13b65eed06d0d0f33179138b49640b0ec3222849af9"
+      }
+    },
+    {
+      "topic_id": "6890310",
+      "repo": "SebastianArevalo94/CircleShoot-NX",
+      "catalog_version": "1.0.0",
+      "old_tag": "v1.0.0",
+      "old_asset": "zuma-switch.nro",
+      "new_tag": "v1.1.0",
+      "new_asset": "zuma-switch.nro",
+      "old_sha256": "sha256:92814c82b04caa3f79a8349f65441dd1c80a50bb9aa24f96a60e0a2405259433",
+      "new_sha256": "sha256:83c70e927a89d712ab78bb788ea77ad3369fa004efd5b3d6a1a0853fa465617e",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "zuma-switch.nro": "92814c82b04caa3f79a8349f65441dd1c80a50bb9aa24f96a60e0a2405259433"
+      }
+    },
+    {
+      "topic_id": "6877168",
+      "repo": "NaGaa95/lbbg_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "lbbg_nx.nro",
+      "new_tag": "1.0.1",
+      "new_asset": "lbbg_nx.nro",
+      "old_sha256": "sha256:553a22c7ef3ccc089d56865838db8d7990c5dd5deab6cf888cd9700a591879d2",
+      "new_sha256": "sha256:bb8ec704efeb36d0ee35ded0c1195d20a63d1dde598ee35de3284d92b6634e20",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "lbbg_nx.nro": "553a22c7ef3ccc089d56865838db8d7990c5dd5deab6cf888cd9700a591879d2"
+      }
+    },
+    {
+      "topic_id": "6879350",
+      "repo": "NaGaa95/lnsor_nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "1.0.1",
+      "old_asset": "lnsor_nx.nro",
+      "new_tag": "1.0.3",
+      "new_asset": "lnsor_nx.nro",
+      "old_sha256": "sha256:cc8ca51ddd7a569c2e563e346f4d91d04f4319a4fe61c370d2a08621e625830f",
+      "new_sha256": "sha256:c79380ae7780a5f23fe6e4aaf8d7ab18e546cf5aa0cafe4158b738eed9d988ae",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "lnsor_nx.nro": "cc8ca51ddd7a569c2e563e346f4d91d04f4319a4fe61c370d2a08621e625830f"
+      }
+    },
+    {
+      "topic_id": "6876076",
+      "repo": "NaGaa95/sotn_nx",
+      "catalog_version": "1.0.2",
+      "old_tag": "1.0.2",
+      "old_asset": "sotn.nro",
+      "new_tag": "1.0.4",
+      "new_asset": "sotn.nro",
+      "old_sha256": "sha256:832044dfd0831138495784febdfbd79fdc625008aa68f4c932dbf8c27ee7d442",
+      "new_sha256": "sha256:b99fba081ee9671e3dfca8d8ba51a701db5b34d5064c1513253191fac7003ffd",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "sotn.nro": "832044dfd0831138495784febdfbd79fdc625008aa68f4c932dbf8c27ee7d442"
+      }
+    },
+    {
+      "topic_id": "6870317",
+      "repo": "NaGaa95/layton_nx",
+      "catalog_version": "1.0.4",
+      "old_tag": "1.0.4",
+      "old_asset": "layton_nx.nro",
+      "new_tag": "1.0.6",
+      "new_asset": "layton_nx.nro",
+      "old_sha256": "sha256:a3e1253b6834c87fa45db8a23ad5d9752377f6399577547b00d70f98359e43ff",
+      "new_sha256": "sha256:457e814bf4dd6da56893c5a6aabe58baed0b8c07bf38ba3d51dc20e07253b263",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "layton_nx.nro": "a3e1253b6834c87fa45db8a23ad5d9752377f6399577547b00d70f98359e43ff"
+      }
+    },
+    {
+      "topic_id": "6886978",
+      "repo": "ChanseyIsTheBest/papersplease_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "papersplease_nx.nro",
+      "new_tag": "1.0.1",
+      "new_asset": "papersplease_nx.nro",
+      "old_sha256": "sha256:1b471f32e355eb5775240cb84d9cd9784fc422e115d1c96a6d500e188eedc227",
+      "new_sha256": "sha256:3f04dc1b0a8f068449124c90641c4cf284839ed72b14d41617ea630a498d020f",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "papersplease_nx.nro": "1b471f32e355eb5775240cb84d9cd9784fc422e115d1c96a6d500e188eedc227"
+      }
+    },
+    {
+      "topic_id": "6883989",
+      "repo": "NaGaa95/acpc_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "acpc_nx.nro",
+      "new_tag": "1.0.3",
+      "new_asset": "acpc_nx.nro",
+      "old_sha256": "sha256:94ad8defb00ea03ca7189748a0e86da91122961072fe0a82b428fc5318aac589",
+      "new_sha256": "sha256:741b4b0b4c5ec27792d8f5675f6d3101fc1fc66ca41540fb32c7a911ebe0ea68",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "acpc_nx.nro": "94ad8defb00ea03ca7189748a0e86da91122961072fe0a82b428fc5318aac589"
+      }
+    },
+    {
+      "topic_id": "6886936",
+      "repo": "worthis/ZeldaROTH-new-engine",
+      "catalog_version": "1.1.3",
+      "old_tag": "1.1.3",
+      "old_asset": "ZeldaRotH_nx.zip",
+      "new_tag": "1.1.4",
+      "new_asset": "ZeldaRotH_nx.zip",
+      "old_sha256": "sha256:b96b406b580ae167becb607735789097be81ba71bd5dee946ba604733549666e",
+      "new_sha256": "sha256:c3e96ecea7a5fdc7b41806d411558dad8669b15cad776cbab2c7809b8e4f24d8",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "zeldaroth_nx.nro": "ddef06d9b56bd0ecd414fafca85567adff209e0c8f8f8148cdb7e73cd9f08eaa"
+      }
+    },
+    {
+      "topic_id": "6703457",
+      "repo": "Wohlstand/TheXTech",
+      "catalog_version": "1.3.7.3",
+      "old_tag": "v1.3.7.3",
+      "old_asset": "thextech-switch-v1.3.7.3.zip",
+      "new_tag": "v1.7.4.3",
+      "new_asset": "thextech-switch-v1.7.4.3.zip",
+      "old_sha256": "sha256:b2218e1ec9e6e606f8122c02e7d2c1860dcae7d94ac4143947e22400229d80cd",
+      "new_sha256": "sha256:41d2b2e4fae51c8a7ad66324b34995b89cca35ec99d94b9e57561dc4e0179bba",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "thextech.nro": "f64d8a88f8dd5b84838e3d693b376b64c018128e76a50ed63b3af9eb56add23c"
+      }
+    },
+    {
+      "topic_id": "6875567",
+      "repo": "NaGaa95/openmohaa_nx",
+      "catalog_version": "0.83.0.3",
+      "old_tag": "0.83.0.3",
+      "old_asset": "openmohaa.nro",
+      "new_tag": "0.83.0.4",
+      "new_asset": "openmohaa.nro",
+      "old_sha256": "sha256:2bea1f7f30c5a9d8126b028b3deeaa8762ebe1b8492eeab9e0f4fc57d8ffe9a0",
+      "new_sha256": "sha256:1e3a8859c02cf9d0bdc6e1bbc2c72c087f0266684e3151f04a7501786e3d5c92",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "openmohaa.nro": "2bea1f7f30c5a9d8126b028b3deeaa8762ebe1b8492eeab9e0f4fc57d8ffe9a0"
+      }
+    },
+    {
+      "topic_id": "5727438",
+      "repo": "ryandeering/fallout-ce-switch",
+      "catalog_version": "1.0.0",
+      "old_tag": "v1.0.0",
+      "old_asset": "fallout-ce.nro",
+      "new_tag": "v1.1.0",
+      "new_asset": "fallout-ce.nro",
+      "old_sha256": "sha256:ff23ca5acb7ca72b048c2e98f9ee65ffb82b212a90dc8775dc88d81c2c40e8e0",
+      "new_sha256": "sha256:26cb3da07311090ab667890f93c322541185f45643ec07db06768a2bb7852d81",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "fallout-ce.nro": "ff23ca5acb7ca72b048c2e98f9ee65ffb82b212a90dc8775dc88d81c2c40e8e0"
+      }
+    },
+    {
+      "topic_id": "6558987",
+      "repo": "ryandeering/fallout2-ce-switch",
+      "catalog_version": "1.1.0",
+      "old_tag": "v1.1.0",
+      "old_asset": "fallout2-ce.nro",
+      "new_tag": "v1.1.1",
+      "new_asset": "fallout2-ce.nro",
+      "old_sha256": "sha256:d206e915db21213196add248ceede57e4b4c4f6def93c4438ecc2d62c6aa6221",
+      "new_sha256": "sha256:ac829000a60f07b9977925634f6ae9ab784f2f7b43e16997916066bee697b70d",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "fallout2-ce.nro": "d206e915db21213196add248ceede57e4b4c4f6def93c4438ecc2d62c6aa6221"
+      }
+    },
+    {
+      "topic_id": "6885571",
+      "repo": "NaGaa95/DrasticDS_nx",
+      "catalog_version": "1.1.0",
+      "old_tag": "1.1.0",
+      "old_asset": "DrasticDS.nro",
+      "new_tag": "1.3.2",
+      "new_asset": "DrasticDS.nro",
+      "old_sha256": "sha256:ceff8b89351b26d849754fc0393fb3ac25e9426dc5c1a27fb4ce81930dccb315",
+      "new_sha256": "sha256:74d2b50b48ed448ad6cfd73a065ddd09db05e0f5b72724390844a98bfabe1eba",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "drasticds.nro": "ceff8b89351b26d849754fc0393fb3ac25e9426dc5c1a27fb4ce81930dccb315"
+      }
+    },
+    {
+      "topic_id": "5989076",
+      "repo": "ihhub/fheroes2",
+      "catalog_version": "1.1.16",
+      "old_tag": "1.1.16",
+      "old_asset": "fheroes2_switch.zip",
+      "new_tag": "1.1.18",
+      "new_asset": "fheroes2_switch.zip",
+      "old_sha256": "sha256:83c6e2ee1ea2ed6d1f7b471b827815fb2dafa65f922cf61c782f42f2dabccd62",
+      "new_sha256": "sha256:afda46e9793d2f100a7af819533ed209f0259af61743803d354337fe56f7da05",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "fheroes2.nro": "e64d162159d3541a26b93bcd2c2d8af95f2759b5ea7d4bf63d9b48cece11fc1d"
+      }
+    },
+    {
+      "topic_id": "6868457",
+      "repo": "Jonathan8520/FlashNX",
+      "catalog_version": "1.5.1",
+      "old_tag": "v1.5.1",
+      "old_asset": "FlashNX.nro",
+      "new_tag": "v2.1.3",
+      "new_asset": "FlashNX.nro",
+      "old_sha256": "sha256:32abe0080ec91acd085449f944490d6042355e8398ee2427db5cab3100170644",
+      "new_sha256": "sha256:ed32cd9af4cd8be973d333003c8f1cdbcf9efc93a08b839fdac04936e155897d",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "flashnx.nro": "32abe0080ec91acd085449f944490d6042355e8398ee2427db5cab3100170644"
+      }
+    },
+    {
+      "topic_id": "6869986",
+      "repo": "NaGaa95/lswtcs_nx",
+      "catalog_version": "1.0.3",
+      "old_tag": "1.0.3",
+      "old_asset": "lswtcs_nx.nro",
+      "new_tag": "1.0.4",
+      "new_asset": "lswtcs_nx.nro",
+      "old_sha256": "sha256:9cfc3f785b0583d743a2b608d7619b32f892d9724b08d81220dff9af5e3256d3",
+      "new_sha256": "sha256:1c58677d6e51d2c2f58c17f763e139359335dad3734527cd07a1a42ea8a5fb8b",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "lswtcs_nx.nro": "9cfc3f785b0583d743a2b608d7619b32f892d9724b08d81220dff9af5e3256d3"
+      }
+    },
+    {
+      "topic_id": "6879362",
+      "repo": "NaGaa95/css_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "css_nx.nro",
+      "new_tag": "1.0.3",
+      "new_asset": "css_nx.nro",
+      "old_sha256": "sha256:f36a991d6b802d42fc0de860369db78ee06f6cfc194245b07f47d9cf5cc4d4d0",
+      "new_sha256": "sha256:5565d3ad0914d6235875c475387497e4629e8917ab54433e84be386f410e208a",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "css_nx.nro": "f36a991d6b802d42fc0de860369db78ee06f6cfc194245b07f47d9cf5cc4d4d0"
+      }
+    },
+    {
+      "topic_id": "6874694",
+      "repo": "NaGaa95/gtalcs_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "gtalcs_nx.nro",
+      "new_tag": "1.0.4",
+      "new_asset": "gtalcs_nx.nro",
+      "old_sha256": "sha256:f6a25d3d2bf7e58df9a73e466b2a3d84131971f6b22cd9958c33bb9792de8dc7",
+      "new_sha256": "sha256:142b4539f92a1a3612632e206c640328d6897e01706ebdb1d869ecb663e8b946",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "gtalcs_nx.nro": "f6a25d3d2bf7e58df9a73e466b2a3d84131971f6b22cd9958c33bb9792de8dc7"
+      }
+    },
+    {
+      "topic_id": "5993332",
+      "repo": "usineur/sdlpal",
+      "catalog_version": "1.0",
+      "old_tag": "1.0-nx",
+      "old_asset": "sdlpal.nro",
+      "new_tag": "1.1-nx",
+      "new_asset": "sdlpal.nro",
+      "old_sha256": "sha256:4ae6090ad8f1ed7a035f505e00ef914b16579d8185d2b08af3858d31a317d792",
+      "new_sha256": "sha256:8ce504248b6cb8ea8fa5c43953acd137f7996451366eaea1d96b8a7cc90fd157",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "measured_official_download",
+      "old_nro_hashes": {
+        "sdlpal.nro": "4ae6090ad8f1ed7a035f505e00ef914b16579d8185d2b08af3858d31a317d792"
+      }
+    },
+    {
+      "topic_id": "5699765",
+      "repo": "fgsfdsfgs/gzdoom",
+      "catalog_version": "nx4.7.1-1 (26f3c47",
+      "old_tag": "nx4.7.1-1",
+      "old_asset": "gzdoom_nx_8.zip",
+      "new_tag": "nx4.11pre-2",
+      "new_asset": "gzdoom_nx_10_4.10.zip",
+      "old_sha256": "sha256:1a8aae0a55d092ae27f9187d46209e3a2d08a06f7d2d1645018f86d4e81ca6e9",
+      "new_sha256": "sha256:b7cdd31480ab80ef60b50f4db0c5ad3064e7cf4faad0e0b5b911c0af4a7393c6",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "measured_official_download",
+      "old_nro_hashes": {
+        "gzdoom.nro": "f156a8af48cded9e652ca1a8fabf0db935eccf0a8b341c3817ae0f80af4abd91",
+        "gzdoom_launcher.nro": "5d5f9035683e492a018273e5b2b14393e233fb2ec9b655167b3bb752f8376aff"
+      },
+      "external_allowed_paths": [
+        "gzdoom/iwads/",
+        "gzdoom/pwads/",
+        "gzdoom/save/",
+        "gzdoom/saves/",
+        "gzdoom/launcher.ini",
+        "gzdoom/gzdoom.ini"
+      ],
+      "external_compatibility_source": "https://github.com/fgsfdsfgs/gzdoom/releases/tag/nx4.11pre-2",
+      "external_compatibility_reason": "Both release instructions place launcher beside gzdoom directory; latest release explicitly preserves gzdoom.ini settings and supports external IWAD/PWAD files.",
+      "root_nro": "gzdoom_launcher.nro",
+      "root_asset_prefix": "gzdoom/",
+      "root_parent_switch": true,
+      "root_extra_nros": [
+        "gzdoom/gzdoom.nro"
+      ],
+      "preserved_configs": [
+        "gzdoom/gzdoom.ini"
+      ]
+    },
+    {
+      "topic_id": "5945932",
+      "repo": "mariob0y/gta3-nx",
+      "catalog_version": "1.0",
+      "old_tag": "1.0.0",
+      "old_asset": "gta3.nro",
+      "new_tag": "1.0.4",
+      "new_asset": "gta3.nro",
+      "old_sha256": "sha256:3934c822c9151b5df767aee26c4a23b06e87dfb5e57e3bcf0cb7320e56d11ad7",
+      "new_sha256": "sha256:5154978226e50d845761b4f533acf86dcd574521f2d474b6b70eea0bb3770661",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "gta3.nro": "3934c822c9151b5df767aee26c4a23b06e87dfb5e57e3bcf0cb7320e56d11ad7"
+      }
+    },
+    {
+      "topic_id": "6874781",
+      "repo": "NaGaa95/lswtfa_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "lswtfa_nx.nro",
+      "new_tag": "1.0.2",
+      "new_asset": "lswtfa_nx.nro",
+      "old_sha256": "sha256:f5cda86f54d17b70c84d828482a0af2fcf58ebc396e7ccf9af823d540da4dd0e",
+      "new_sha256": "sha256:2e7d49f9020fcb42e62a2b24622551ee57d527b6fe65170bbb57a63a5c7ade5a",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "lswtfa_nx.nro": "f5cda86f54d17b70c84d828482a0af2fcf58ebc396e7ccf9af823d540da4dd0e"
+      }
+    },
+    {
+      "topic_id": "6875356",
+      "repo": "NaGaa95/ff3_3d_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "ff3_3d_nx.nro",
+      "new_tag": "1.0.2",
+      "new_asset": "ff3_3d_nx.nro",
+      "old_sha256": "sha256:fb7e026f36b4aa7fa9e9e47d17a3a8d87fcc38c7ab2ea55975e33de302a4fbef",
+      "new_sha256": "sha256:1eb6ec70da64449b8e0011b1fc1fb7ef92b388a104627f112975630ec8da7276",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "ff3_3d_nx.nro": "fb7e026f36b4aa7fa9e9e47d17a3a8d87fcc38c7ab2ea55975e33de302a4fbef"
+      }
+    },
+    {
+      "topic_id": "6870024",
+      "repo": "NaGaa95/gtactw_nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "1.0.1",
+      "old_asset": "gtactw_nx.nro",
+      "new_tag": "1.0.3",
+      "new_asset": "gtactw_nx.nro",
+      "old_sha256": "sha256:dcf3e84235db5fdecbf9683f363435fd2cc47c14e1d4a78105fd74be9ba89076",
+      "new_sha256": "sha256:80b5d8770fbfc8fc0fd421c8c0467fe3ce1ed7760bb807b564e12c554c5e4ddb",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "gtactw_nx.nro": "dcf3e84235db5fdecbf9683f363435fd2cc47c14e1d4a78105fd74be9ba89076"
+      }
+    },
+    {
+      "topic_id": "6883204",
+      "repo": "NaGaa95/KHUx_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "khux_nx.nro",
+      "new_tag": "1.0.2",
+      "new_asset": "khux_nx.nro",
+      "old_sha256": "sha256:46fc1340fae5e11a8c504e8a5d503ba059d2935b349d4c08782aec6fad117dc5",
+      "new_sha256": "sha256:fa36f9883e69005cf166d10f843f9dad3f1a735ba493d0c6795066430114b995",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "khux_nx.nro": "46fc1340fae5e11a8c504e8a5d503ba059d2935b349d4c08782aec6fad117dc5"
+      }
+    },
+    {
+      "topic_id": "6875611",
+      "repo": "NaGaa95/tf2_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "tf2_nx.nro",
+      "new_tag": "1.0.3",
+      "new_asset": "tf2_nx.nro",
+      "old_sha256": "sha256:2f2139f209ece01f6799ed9a28e076c98064ad1486c1d95d5e3269c847e30551",
+      "new_sha256": "sha256:89b535e5e19b8eb7c9d17a6249bd89b518f1c1a7deeb8a1059aaa501218e06c0",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "tf2_nx.nro": "2f2139f209ece01f6799ed9a28e076c98064ad1486c1d95d5e3269c847e30551"
+      }
+    },
+    {
+      "topic_id": "6871469",
+      "repo": "NaGaa95/swordigo_nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "1.0.1",
+      "old_asset": "swordigo_nx.nro",
+      "new_tag": "1.0.3",
+      "new_asset": "swordigo_nx.nro",
+      "old_sha256": "sha256:2da498e43413ff1fd9cff4fafe904dbc06cb37c373cf003a6a6362af9857dfd3",
+      "new_sha256": "sha256:ee429e47b9cb8f8a452d83a72c51208b80554c3451db108a47092d25ba4975cd",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "swordigo_nx.nro": "2da498e43413ff1fd9cff4fafe904dbc06cb37c373cf003a6a6362af9857dfd3"
+      }
+    },
+    {
+      "topic_id": "6866875",
+      "repo": "Alexgg1014/The-Legend-of-Zelda-The-Minish-Cap-Alek-s-Ultimate-NX-Edition",
+      "catalog_version": "1.5.0",
+      "old_tag": "v1.5.0",
+      "old_asset": "tmc_aleks_ultimate_nx.nro",
+      "new_tag": "v2.0.2",
+      "new_asset": "tmc_aleks_ultimate_nx.nro",
+      "old_sha256": "sha256:bcf8512a3138e0eafb9cc44980566252fb935aeeda0dc991799df222e65e8efa",
+      "new_sha256": "sha256:e11b6c0f04bae8cd0e7747cf6d0b63b17663bbda52bb0b56e9354c0990a4d6cf",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "tmc_aleks_ultimate_nx.nro": "bcf8512a3138e0eafb9cc44980566252fb935aeeda0dc991799df222e65e8efa"
+      }
+    },
+    {
+      "topic_id": "6873138",
+      "repo": "NaGaa95/cr3_nx",
+      "catalog_version": "1.0.1",
+      "old_tag": "1.0.1",
+      "old_asset": "chaosring3_nx.nro",
+      "new_tag": "1.0.2",
+      "new_asset": "chaosring3_nx.nro",
+      "old_sha256": "sha256:2b024b1130b64d003c94e36d751e634b55ba6ebe758b77ab6a649fc499c715e6",
+      "new_sha256": "sha256:47b1f10f1e689019edf5042078b9f40bf07b1e4a600ca8b6807257a8fd01aafc",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "chaosring3_nx.nro": "2b024b1130b64d003c94e36d751e634b55ba6ebe758b77ab6a649fc499c715e6"
+      }
+    },
+    {
+      "topic_id": "6876509",
+      "repo": "NaGaa95/aom_nx",
+      "catalog_version": "1.0.3",
+      "old_tag": "1.0.3",
+      "old_asset": "aom_nx.nro",
+      "new_tag": "1.0.5",
+      "new_asset": "aom_nx.nro",
+      "old_sha256": "sha256:045dbe0fc463fa93eb333a014d5ee8ef46bbbf10b0b9b6ce176ba49ef41e6395",
+      "new_sha256": "sha256:8ae6539670a948499b28a698107ae88905415f7cf1ff33c5bbe9fe055d4aaf99",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "aom_nx.nro": "045dbe0fc463fa93eb333a014d5ee8ef46bbbf10b0b9b6ce176ba49ef41e6395"
+      }
+    },
+    {
+      "topic_id": "6877807",
+      "repo": "NaGaa95/ffd_nx",
+      "catalog_version": "1.0.0",
+      "old_tag": "1.0.0",
+      "old_asset": "ffd_nx.nro",
+      "new_tag": "1.0.2",
+      "new_asset": "ffd_nx.nro",
+      "old_sha256": "sha256:a3de5e016fe743819c487f8204053ceb3e70eaf23b03385fc45fd5de8286962d",
+      "new_sha256": "sha256:01c0fcbc8db1ce36d0a00a474a120e8d502d25dc604219d4c00284822dc0a782",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "ffd_nx.nro": "a3de5e016fe743819c487f8204053ceb3e70eaf23b03385fc45fd5de8286962d"
+      }
+    },
+    {
+      "topic_id": "6615465",
+      "repo": "taisei-project/taisei",
+      "catalog_version": "1.4.2",
+      "old_tag": "v1.4.2",
+      "old_asset": "Taisei-1.4.2-switch-aarch64.zip",
+      "new_tag": "v1.4.6",
+      "new_asset": "Taisei-1.4.6-switch-aarch64.zip",
+      "old_sha256": "sha256:a1727971adbde15a7569a94e002f8a399d028a0367f0d252b02fd753b20f4460",
+      "new_sha256": "sha256:eebf7b772ffdab2f27b9e34740f5321ae5d7bcbb85ea42eb9c66ecdf5ce992ad",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "taisei.nro": "5759025b2ee122640777b465e0fcc6b60c0f21e848b42335803160d35da76789"
+      }
+    },
+    {
+      "topic_id": "5926542",
+      "repo": "RedTopper/Super-Haxagon",
+      "catalog_version": "3.4.0",
+      "old_tag": "3.4.0",
+      "old_asset": "SuperHaxagon.nro",
+      "new_tag": "3.9.1",
+      "new_asset": "SuperHaxagon-Switch-arm64.zip",
+      "old_sha256": "sha256:0819f389faa9a08a7b4d769ff2ac4611b3245bd9602a6bad1cb6da5a3a3b0e27",
+      "new_sha256": "sha256:35e067216387a21276473891ce951e4802c079e9ff58156b7ed0ab62dc33fbb7",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "measured_official_download",
+      "old_nro_hashes": {
+        "superhaxagon.nro": "0819f389faa9a08a7b4d769ff2ac4611b3245bd9602a6bad1cb6da5a3a3b0e27"
+      }
+    },
+    {
+      "topic_id": "6021896",
+      "repo": "supertuxkart/stk-code",
+      "catalog_version": "1.4",
+      "old_tag": "1.4",
+      "old_asset": "SuperTuxKart-1.4-switch.zip",
+      "new_tag": "1.5",
+      "new_asset": "SuperTuxKart-1.5-switch.zip",
+      "old_sha256": "sha256:c6b0da4019fa551dee6100feaf1ff96dd5e40909421d1052154e7358f490c338",
+      "new_sha256": "sha256:12d7c0c5d9dde2953270df5938b515ad3aebd4c049b39aebc2a866a403affb84",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "stk.nro": "ddfaea728b254f7f29662bf1bdf2732653db7f2e0c4e968d7430669ac07f2e0a"
+      },
+      "package_removal_source": "https://github.com/supertuxkart/stk-code/releases/tag/1.5",
+      "root_nro": "switch/stk.nro",
+      "root_asset_prefix": "stk-data/"
+    },
+    {
+      "topic_id": "5697925",
+      "repo": "retronx-team/Alien-vs.-Predator-Gold-Switch",
+      "catalog_version": "0.0.1",
+      "old_tag": "0.0.1",
+      "old_asset": "AvP_Gold.7z",
+      "new_tag": "0.0.3",
+      "new_asset": "AvP_Gold.7z",
+      "old_sha256": "sha256:8755e20c4203604fc97f79057b5c8d0c9a250e71369febde92d1b6ee0c4d43f8",
+      "new_sha256": "sha256:96693ff041c1daece6968a17d1a201b781b82e6f27aea331b9b25d087e6203fa",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "measured_official_download",
+      "old_nro_hashes": {
+        "avp_gold.nro": "26eb4dc536a0b410d84517a024b331147afcb3b8e45da7e9ec8d2d5bc081602f"
+      },
+      "archive_member": "AvP_Gold.nro",
+      "old_member_sha256": "26eb4dc536a0b410d84517a024b331147afcb3b8e45da7e9ec8d2d5bc081602f",
+      "new_member_sha256": "fcd0b5f97254a9dc6b8f228a6aa35d6d70467d01ef3b3b8ebad09b4fbb28d2d8",
+      "old_member_size": 11949844,
+      "new_member_size": 11949844,
+      "blocked_reason": "Maintainer recommends 0.0.1 because 0.0.2 introduced a Predator campaign loading regression. The 0.0.3 notes only restore the build system and do not establish that the regression was fixed.",
+      "blocker_source": "https://github.com/retronx-team/Alien-vs.-Predator-Gold-Switch/releases/tag/0.0.2"
+    },
+    {
+      "topic_id": "6539904",
+      "repo": "Craftyawesome/RingRacers-Switch",
+      "catalog_version": "2.3",
+      "old_tag": "v2.3",
+      "old_asset": "Ring.Racers.2.3.zip",
+      "new_tag": "v2.4-r2-switch",
+      "new_asset": "Ring.Racers.2.4.r2.zip",
+      "old_sha256": "sha256:4bc1d9a5a5ed9acb9a599fda1810d329936b961e083131c9ee7bb1439a6c7f75",
+      "new_sha256": "sha256:53008f6a05ed83f77b087cfe9e9810d5a6d58e802d1e6767eb6d9b25403ab9b2",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "ringracers.nro": "23bb036c08e2ffcf741134fccd8b674306f187a3d6eeacee4b239e25c545dad9"
+      }
+    },
+    {
+      "topic_id": "6405998",
+      "repo": "TooTallNate/nx.js",
+      "catalog_version": "0.0.17",
+      "old_tag": "v0.0.17",
+      "old_asset": "nxjs.nro",
+      "new_tag": "v1.0.0-beta.8",
+      "new_asset": "nxjs.nro",
+      "old_sha256": "sha256:5e86e54964d0af48b1659addc3c5a376a6e80559f27c3129653dcea0c6c8db83",
+      "new_sha256": "sha256:1a508246b15643a3ec0db4933ad71263b712369659c673be3db260af8231644d",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "nxjs.nro": "5e86e54964d0af48b1659addc3c5a376a6e80559f27c3129653dcea0c6c8db83"
+      }
+    },
+    {
+      "topic_id": "6860300",
+      "repo": "Mayo0x0/Clanbomber2-Nintendo-Switch-Port",
+      "catalog_version": "1.1",
+      "old_tag": "v1.1",
+      "old_asset": "clanbomber.nro",
+      "new_tag": "v1.2",
+      "new_asset": "clanbomber.nro",
+      "old_sha256": "sha256:d865eeafc61ee10ba7fbfe479880c07ce8f4618a0b620736a9475c972b47453a",
+      "new_sha256": "sha256:a66c01a137a988e661b3f5043e9582afde66b6db8aaab38b9b40f1db779eea97",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "clanbomber.nro": "d865eeafc61ee10ba7fbfe479880c07ce8f4618a0b620736a9475c972b47453a"
+      }
+    },
+    {
+      "topic_id": "5930655",
+      "repo": "sacredbanana/lab3d-sdl",
+      "catalog_version": "4.2.0",
+      "old_tag": "4.2.0",
+      "old_asset": "Kens-Labyrinth-Nintendo-Switch.zip",
+      "new_tag": "4.4.1",
+      "new_asset": "Kens-Labyrinth-Nintendo-Switch.zip",
+      "old_sha256": "sha256:c723f529f9b938af7e504336d18a843040acc712a820ccc1c3cece417d0797ad",
+      "new_sha256": "sha256:3c2ae92d480572952d0d8a34f27b3c7d3c7469d51108137460e14680a9f0d5e5",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "kens-labyrinth.nro": "7cdd9b67de56e70235bac2f878497f9e443afcad353a3be84733abe322c30f0b"
+      },
+      "package_removal_source": "https://github.com/sacredbanana/lab3d-sdl/blob/4.4.1/src/fileio.c#L304-L315",
+      "removable_configuration_paths": [
+        "gamedata/Ken1.0/wallparams.ini",
+        "gamedata/Ken1.1/wallparams.ini",
+        "gamedata/Ken2.0/wallparams.ini",
+        "gamedata/Ken2.1/wallparams.ini"
+      ]
+    },
+    {
+      "topic_id": "6378655",
+      "repo": "deathkiller/jazz2",
+      "catalog_version": "2.2.1",
+      "old_tag": "2.2.1",
+      "old_asset": "Jazz2_2.2.1_Switch.zip",
+      "new_tag": "3.9.0",
+      "new_asset": "Jazz2_3.9.0_Switch.zip",
+      "old_sha256": "sha256:301821d04fc857fe14d3b447fd879f79e27c64e2a7af8a2aaac7f2618aa72d44",
+      "new_sha256": "sha256:9367b41d6cc05acd552c50f981d4846309aa4b05d74ba835d75148ecd89cef38",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "jazz2.nro": "f00f561f23bae75e534efdf937edc6b532c829ad0e9f0cfc5bfa2ee9b4069451"
+      }
+    },
+    {
+      "topic_id": "6119528",
+      "repo": "faithvoid/VoyagerNX",
+      "catalog_version": "0.8",
+      "old_tag": "v0.8.0",
+      "old_asset": "VoyagerNX-0.8.0.zip",
+      "new_tag": "v0.8.5.1",
+      "new_asset": "VoyagerNX-0.8.5.1.zip",
+      "old_sha256": "sha256:269800146b8d2145d64b3b02fa108c48f8fc555396872b5bf2b28a5e3d43db14",
+      "new_sha256": "sha256:a8667b4eb43c5dbc593d8fed3eb119e2a86180717e2e97072c646376c8d0dd56",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "measured_official_download",
+      "old_nro_hashes": {
+        "voyagernx.nro": "83dae2640532fd10baef9497cdf01534cf4d9d0db815c76df4ef4361bcdeab07"
+      },
+      "external_allowed_paths": [
+        "baseEF/"
+      ],
+      "external_compatibility_source": "https://github.com/faithvoid/VoyagerNX/blob/v0.8.5.1/README.md#installation",
+      "external_compatibility_reason": "Maintainer documents retaining owned baseEF assets and the latest release is a firmware compatibility rebuild. Both packages contain the same executable name and a revised hmconfig.cfg; retain the old secondary configuration backup without deleting it.",
+      "retained_removed_paths": [
+        "baseEF/hmconfig (copy 1).cfg"
+      ]
+    },
+    {
+      "topic_id": "5995322",
+      "repo": "rsn8887/uae4all2",
+      "catalog_version": "2.00",
+      "old_tag": "2.00",
+      "old_asset": "uae4all2_2.00_switch.zip",
+      "new_tag": "2.12",
+      "new_asset": "uae4all2_2.12_switch.zip",
+      "old_sha256": "sha256:90c9624a14db03f1c117a5767a5fa3c22787ae8ccfc2a570fd0bccdaf1b9f4bc",
+      "new_sha256": "sha256:3498fbfc46b3665d34dde831632235e3b9775dd0096c2fb457bb12633a16e2b1",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "measured_official_download",
+      "old_nro_hashes": {
+        "uae4all2.nro": "f7f5a412cf65afe61bd0cb8c688eb0cd5f3617c2851b3335374169584f1f9524"
+      }
+    },
+    {
+      "topic_id": "6504928",
+      "repo": "Mode8fx/Trogdor-Reburninated",
+      "catalog_version": "2.3",
+      "old_tag": "v2.3",
+      "old_asset": "Trogdor-Reburninated-v2.3-switch.zip",
+      "new_tag": "v2.4",
+      "new_asset": "Trogdor-Reburninated-v2.4-switch.zip",
+      "old_sha256": "sha256:7d1073f0ba9c6717f35551931b2a14fd306ac8db3ba986f2b80f5843dfce012d",
+      "new_sha256": "sha256:ce06d365882dbf47674d0c709ec048896b9300d2f63236da05a5d116ae921f37",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "trogdor-reburninated.nro": "0a9f9e8d4d944b58dd529ca240a57a94233a620b0b07e66878b06ce01738f2ef"
+      },
+      "package_removal_source": "https://github.com/Mode8fx/Trogdor-Reburninated/releases/tag/v2.4"
+    },
+    {
+      "topic_id": "6703497",
+      "repo": "Mode8fx/blockamok",
+      "catalog_version": "1.0",
+      "old_tag": "v1.0",
+      "old_asset": "BlockamokRemix-switch.zip",
+      "new_tag": "v1.21",
+      "new_asset": "BlockamokRemix-v1.21-switch.zip",
+      "old_sha256": "sha256:16e081612dd375e3abc6827c280e85aa0fdb47d747de4f84c9ef8b56720900bc",
+      "new_sha256": "sha256:85b8f8ae600ead0626120e44b784cf7e9fcc77bb83d8183a784bb45d971899f8",
+      "old_hash_origin": "measured_official_download",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "blockamokremix.nro": "1f7871ce994c64417d2cd1eb4a0c0c90e7fc5f08d17dfd29c049a82045b0d0ea"
+      }
+    },
+    {
+      "topic_id": "6229613",
+      "repo": "timschneeb/Shipwright-Switch",
+      "catalog_version": "9.3.1",
+      "old_tag": "9.3.1-nx3",
+      "old_asset": "soh-nx.zip",
+      "new_tag": "9.3.2-nx1",
+      "new_asset": "soh-nx.zip",
+      "old_sha256": "sha256:25f88afb868738581b4747c9b935cf8295a2f8b3e8bd64d950c58dcb01d433e3",
+      "new_sha256": "sha256:71c1c84fffc844162fcab76cb3b80f30c2061f3959ab6e9f0bdc720ba9dab0ab",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "soh.nro": "aab92e91f6a94a7c6fdbd8eb837c2f85c6b4e2da48c393fc59e554837730e85c"
+      },
+      "external_allowed_paths": [
+        "oot.o2r",
+        "oot-mq.o2r"
+      ],
+      "external_compatibility_source": "https://github.com/timschneeb/Shipwright-Switch/releases/tag/9.3.2-nx1",
+      "external_compatibility_reason": "Maintainer requires owned oot.o2r or oot-mq.o2r generated with SoH 9.0.0 or later. These standard packages remain usable; custom HD texture or mod packages have no verified compatibility contract."
+    },
+    {
+      "topic_id": "6229613",
+      "repo": "timschneeb/Shipwright-Switch",
+      "catalog_version": "9.3.1",
+      "old_tag": "9.3.1-nx2",
+      "old_asset": "soh-nx.zip",
+      "new_tag": "9.3.2-nx1",
+      "new_asset": "soh-nx.zip",
+      "old_sha256": "sha256:fc97c1918b6d2f8d8cebe22dcef3003f8c60ffcb76df823eac72e6beb763cda2",
+      "new_sha256": "sha256:71c1c84fffc844162fcab76cb3b80f30c2061f3959ab6e9f0bdc720ba9dab0ab",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "soh.nro": "0bb8a75823f9a309c947d4b3b2af235aec55572b4187645cf23a5fb8e4d68cb4"
+      },
+      "external_allowed_paths": [
+        "oot.o2r",
+        "oot-mq.o2r"
+      ],
+      "external_compatibility_source": "https://github.com/timschneeb/Shipwright-Switch/releases/tag/9.3.2-nx1",
+      "external_compatibility_reason": "Maintainer requires owned oot.o2r or oot-mq.o2r generated with SoH 9.0.0 or later. These standard packages remain usable; custom HD texture or mod packages have no verified compatibility contract."
+    },
+    {
+      "topic_id": "6229613",
+      "repo": "timschneeb/Shipwright-Switch",
+      "catalog_version": "9.3.1",
+      "old_tag": "9.3.1-nx1",
+      "old_asset": "soh-nx.zip",
+      "new_tag": "9.3.2-nx1",
+      "new_asset": "soh-nx.zip",
+      "old_sha256": "sha256:8cf4ca9938e7f74db424c756a8aba858a5f2a97d84745dee6777bc7271522ff9",
+      "new_sha256": "sha256:71c1c84fffc844162fcab76cb3b80f30c2061f3959ab6e9f0bdc720ba9dab0ab",
+      "old_hash_origin": "github_published",
+      "new_hash_origin": "github_published",
+      "old_nro_hashes": {
+        "soh.nro": "29ffffad2bd0771aef4a199f8737e06c1623ca0757e114ade8db96ba6bf33443"
+      },
+      "external_allowed_paths": [
+        "oot.o2r",
+        "oot-mq.o2r"
+      ],
+      "external_compatibility_source": "https://github.com/timschneeb/Shipwright-Switch/releases/tag/9.3.2-nx1",
+      "external_compatibility_reason": "Maintainer requires owned oot.o2r or oot-mq.o2r generated with SoH 9.0.0 or later. These standard packages remain usable; custom HD texture or mod packages have no verified compatibility contract."
+    }
+  ]
+}

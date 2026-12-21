@@ -291,9 +291,15 @@ std::string githubPortReport(const catalog::GitHubPortPreparation& plan) {
     append("Changed or added precompiled shaders", plan.diff.shaders);
     append("Changed or added game/other assets", plan.diff.assets);
     append("Configuration changes", plan.diff.configurations);
-    append("Removed release files", plan.diff.removed);
+    append("Configurations preserved per upstream instructions", plan.preservedConfigs);
+    append("Removed release files requiring review", plan.diff.removed);
+    append("Verified obsolete package files to remove", plan.diff.deletions);
+    append("Optional files retained from earlier package", plan.retainedRemoved);
     append("Files requiring separate migration", plan.diff.unmapped);
-    append("External installed assets needing compatibility review", plan.externalAssets);
+    append(plan.externalAssetsCompatible ? "Existing assets preserved per upstream update instructions" :
+           "External installed assets needing compatibility review", plan.externalAssets);
+    if (plan.rebuildShadersOnLaunch) result += "The port regenerates its shader cache on next launch.\n";
+    if (!plan.compatibilitySource.empty()) result += plan.compatibilitySource + "\n";
     append("Upstream discovery candidates", plan.candidateRepos);
     return result;
 }
@@ -321,6 +327,8 @@ void startGenericGitHubPortUpdate(const Game& game, const std::string& repo, con
             else report = "GitHub update failed: " + error + "\n" + report;
         }
         for (const auto& companion : plan.companions) std::filesystem::remove(companion.download, ec);
+        for (const auto& file : plan.temporaryFiles) std::filesystem::remove(file,ec);
+        for (const auto& directory : plan.temporaryDirectories) std::filesystem::remove(directory,ec);
         std::filesystem::remove(oldAsset, ec);
         std::filesystem::remove(newAsset, ec);
         std::filesystem::remove(scratch, ec);

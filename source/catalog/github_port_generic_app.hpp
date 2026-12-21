@@ -7,6 +7,8 @@
 #include "../net/http_client.h"
 #include "../utils/app_paths.h"
 #include "../utils/file_ops.h"
+#include "../utils/sevenzip_utils.h"
+#include "../utils/extraction_journal.h"
 
 namespace catalog {
 
@@ -37,10 +39,57 @@ struct GitHubPortPreparation {
     std::string version, installedNro, directory, download, error;
     std::vector<std::string> externalAssets;
     std::vector<std::string> candidateRepos;
+    std::vector<std::string> retainedRemoved, preservedConfigs;
+    std::vector<std::string> updatedPrograms;
     std::vector<GitHubPortCompanionFile> companions;
+    std::vector<GitHubPortRemoval> removals;
+    std::vector<std::string> temporaryFiles, temporaryDirectories;
     bool ready = false;
     bool independentProgram = false;
+    bool externalAssetsCompatible = false;
+    bool rebuildShadersOnLaunch = false;
+    std::string compatibilitySource;
 };
+
+// The exact reviewed 7z asset contains one NRO. Authenticate the archive
+// before invoking the existing 7-Zip decoder, and independently authenticate
+// the extracted executable before reusing the normal NRO transaction.
+inline bool githubPortUnwrapReviewed7z(const std::string& archive, const std::string& directory,
+                                       const std::string& member, const std::string& archiveDigest,
+                                       const std::string& memberDigest, uint64_t memberSize,
+                                       GitHubPortPreparation& plan, std::string& output) {
+    std::string hash;
+    if (!githubPortSafeRelative(member) || member.find('/') != std::string::npos ||
+        !githubPortEndsWith(githubPortLower(member),".nro") || memberSize == 0 ||
+        !util::hashFile(archive,&hash,nullptr) || hash != archiveDigest) {
+        plan.error = "Reviewed 7z archive checksum or member metadata mismatch"; return false;
+    }
+    size_t files = 0;
+    bool valid = true;
+    if (!util::iterate7zArchiveEntries(archive,[&](const std::string& name,bool isDir) {
+        if (isDir || name != member || ++files != 1) valid = false;
+        return valid;
+    }) || !valid || files != 1) {
+        plan.error = "Reviewed 7z does not contain exactly the expected executable"; return false;
+    }
+    std::error_code ec;
+    if (!std::filesystem::create_directory(directory,ec) || ec) {
+        plan.error = "Temporary member directory already exists or could not be created"; return false;
+    }
+    output = directory + "/" + member;
+    plan.temporaryDirectories.push_back(directory);
+    plan.temporaryFiles.push_back(output);
+    util::ExtractionJournal journal;
+    if (!util::extract7zArchive(archive,directory,{},std::make_shared<std::atomic<bool>>(false),plan.error,
+                               nullptr,nullptr,{},&journal)) {
+        journal.rollback(); return false;
+    }
+    if (std::filesystem::file_size(output,ec) != memberSize || ec ||
+        !util::hashFile(output,&hash,nullptr) || hash != memberDigest) {
+        plan.error = "Extracted 7z executable checksum mismatch"; return false;
+    }
+    return true;
+}
 
 inline std::string githubPortJsonString(const nlohmann::json& j, const char* key) {
     return j.is_object() && j.contains(key) && j[key].is_string() ? j[key].get<std::string>() : std::string{};
@@ -61,9 +110,18 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     plan.independentProgram = allNros.size() > 1;
     if (nros.size() != 1) return fail("Select an individual executable in this bundle");
     const auto state = port.github_programs.find(nros.front());
-    const auto preferred = githubPortRepoFromInput(!explicitRepo.empty() ? explicitRepo :
+    std::string installedHash;
+    if (!util::hashFile(nros.front(), &installedHash, nullptr)) return fail("Cannot hash installed NRO");
+    std::ifstream hints("romfs:/ports/github-upstream-release-pairs.json",std::ios::binary);
+#ifndef __SWITCH__
+    if (!hints) hints.open("resources/ports/github-upstream-release-pairs.json",std::ios::binary);
+#endif
+    const auto hintData = hints ? nlohmann::json::parse(hints,nullptr,false) : nlohmann::json{};
+    auto preferred = githubPortRepoFromInput(!explicitRepo.empty() ? explicitRepo :
         (state != port.github_programs.end() ? state->second.repo : (plan.independentProgram ? std::string{} : port.github_repo)));
     if (!explicitRepo.empty() && preferred.empty()) return fail("Enter a GitHub owner/repository URL");
+    if (preferred.empty()) preferred = githubPortReviewedRepo(hintData,port.topic_id,port.version,
+                                                               githubPortBasename(nros.front()),installedHash);
     net::HttpClient http;
     http.setMaxResponseBytes(8 * 1024 * 1024);
     auto index = http.httpGet(GitHubPortIndexUrl);
@@ -114,11 +172,16 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     const auto programTag = state == port.github_programs.end() ? std::string{} : state->second.tag;
     std::string installedTag = !explicitTag.empty() ? explicitTag : programTag;
     if (installedTag.empty() && !plan.independentProgram) installedTag = port.github_tag.empty() ? port.version : port.github_tag;
-    if (installedTag.empty()) {
+    std::string embeddedTag;
+    if (explicitTag.empty()) {
         std::ifstream in(plan.installedNro,std::ios::binary);
-        installedTag = in ? localNroVersion(in, "") : std::string{};
+        embeddedTag = in ? localNroVersion(in, "") : std::string{};
+        if (installedTag.empty()) installedTag = embeddedTag;
     }
-    if (installedTag.empty()) return fail("No original release tag in the port registry or NRO. Enter the upstream tag manually.");
+    const auto hint = githubPortReleaseHint(hintData,port.topic_id,plan.source.repo,port.version,nro,installedHash,
+                                             !explicitTag.empty() ? explicitTag : programTag);
+    if (hint && explicitTag.empty() && programTag.empty() && port.github_tag.empty())
+        installedTag = hint->oldTag;
     const auto api = "https://api.github.com/repos/" + plan.source.repo + "/releases";
     const auto latestResponse = http.httpGet(api + "/latest");
     const auto latest = nlohmann::json::parse(latestResponse.body, nullptr, false);
@@ -128,15 +191,12 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
         for (const auto& reviewed : githubPortRecipes())
             if (githubPortLower(reviewed.repo) == githubPortLower(plan.source.repo) && port.version == reviewed.version) installedTag = reviewed.tag;
     }
-    if (githubPortTagMatches(installedTag, plan.version)) return fail("Recorded version matches latest release (installed executable not yet verified): " + plan.version);
-    const auto ordering = comparePortVersions(plan.version, installedTag);
-    if (ordering == -1 || ordering == 0) return fail("GitHub release is not newer than the installed release");
     // Match the exact recorded tag or its standard v-prefixed numeric equivalent.
     // Release dates alone do not identify the original installed program.
     nlohmann::json original;
     size_t matchesOld = 0;
     const auto tagSafe = installedTag.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.") == std::string::npos;
-    if (tagSafe) {
+    if (tagSafe && !installedTag.empty()) {
         std::vector<std::string> tagCandidates{installedTag};
         if (explicitTag.empty() && programTag.empty() && port.github_tag.empty() && isComparablePortVersion(installedTag)) {
             const auto alias = installedTag.front() == 'v' ? installedTag.substr(1) : "v" + installedTag;
@@ -154,25 +214,54 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     }
     // Fall back to the recent history for nonstandard tags or numeric aliasing.
     if (matchesOld == 0) {
+        std::vector<nlohmann::json> digestMatches, embeddedMatches;
         for (int page = 1; page <= 3; ++page) {
             const auto response = http.httpGet(api + "?per_page=30&page=" + std::to_string(page));
             const auto history = nlohmann::json::parse(response.body, nullptr, false);
             if (response.status_code != 200 || !history.is_array()) return fail("GitHub release history lookup failed");
             for (const auto& release : history) {
-                if (githubPortTagMatches(installedTag, githubPortJsonString(release,"tag_name"))) {
+                const auto releaseTag = githubPortJsonString(release,"tag_name");
+                if (explicitTag.empty() && githubPortReleaseMatchesInstalledNro(release, plan.source, nro, installedHash))
+                    digestMatches.push_back(release);
+                if (!embeddedTag.empty() && githubPortTagMatches(embeddedTag,releaseTag)) embeddedMatches.push_back(release);
+                if (githubPortTagMatches(installedTag, releaseTag)) {
                     original = release;
                     ++matchesOld;
                 }
             }
             if (history.size() < 30) break;
         }
+        if (matchesOld == 0 && digestMatches.size() == 1) {
+            original = digestMatches.front();
+            matchesOld = 1;
+            installedTag = githubPortJsonString(original,"tag_name");
+        } else if (matchesOld == 0 && digestMatches.empty() && embeddedMatches.size() == 1) {
+            original = embeddedMatches.front();
+            matchesOld = 1;
+            installedTag = githubPortJsonString(original,"tag_name");
+        }
     }
     if (matchesOld != 1) return fail("Cannot identify exactly one original GitHub release for " + installedTag);
+    if (githubPortJsonString(original,"tag_name") == plan.version) {
+        if (githubPortReleaseMatchesInstalledNro(latest, plan.source, nro, installedHash))
+            return fail("Installed NRO matches latest published release: " + plan.version + ". Companion files have not been compared.");
+        return fail("Recorded tag matches latest release: " + plan.version + ". Installed archive identity has not been verified.");
+    }
     const auto oldDate = githubPortJsonString(original,"published_at"), newDate = githubPortJsonString(latest,"published_at");
-    if (oldDate.empty() || newDate.empty() || newDate <= oldDate) return fail("Release chronology is unresolved or older");
-    const auto oldAsset = githubPortReleaseAsset(original, plan.source, nro);
-    const auto newAsset = githubPortReleaseAsset(latest, plan.source, nro);
+    if (oldDate.empty() || newDate.empty() || newDate <= oldDate) return fail("Release chronology is unresolved or older; recorded tag: " + installedTag);
+    auto oldSource = plan.source, newSource = plan.source;
+    const bool reviewedOld = hint && githubPortJsonString(original,"tag_name") == hint->oldTag;
+    const bool reviewedNew = hint && plan.version == hint->newTag;
+    if (reviewedOld) oldSource.asset = hint->oldAsset;
+    if (reviewedNew) newSource.asset = hint->newAsset;
+    if (reviewedOld && reviewedNew && !hint->blockedReason.empty())
+        return fail(hint->blockedReason + "\n" + hint->blockerSource);
+    auto oldAsset = githubPortReleaseAsset(original, oldSource, nro, reviewedOld ? hint->oldDigest : std::string{});
+    auto newAsset = githubPortReleaseAsset(latest, newSource, nro, reviewedNew ? hint->newDigest : std::string{});
     if (!oldAsset || !newAsset) return fail("Release has missing, ambiguous or unauthenticated Switch assets");
+    if ((reviewedOld && (oldAsset->name != hint->oldAsset || oldAsset->digest != hint->oldDigest)) ||
+        (reviewedNew && (newAsset->name != hint->newAsset || newAsset->digest != hint->newDigest)))
+        return fail("Reviewed upstream release asset changed; review is required");
     uint64_t freeBytes = 0, totalBytes = 0;
     if (!util::getStorageSpace(TSNX_SD_ROOT, freeBytes, totalBytes) ||
         oldAsset->size > freeBytes || newAsset->size > freeBytes - oldAsset->size)
@@ -181,17 +270,63 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     plan.download = replacementPath;
     if (!http.downloadToFile(oldAsset->url, originalPath, nullptr, 1800) ||
         !http.downloadToFile(newAsset->url, replacementPath, nullptr, 1800)) return fail("Cannot download both upstream release assets");
+    std::string oldPayload = originalPath, newPayload = replacementPath;
+    const bool old7z = githubPortEndsWith(githubPortLower(oldAsset->name),".7z");
+    const bool new7z = githubPortEndsWith(githubPortLower(newAsset->name),".7z");
+    if (old7z || new7z) {
+        if (!old7z || !new7z || !reviewedOld || !reviewedNew || hint->archiveMember != nro ||
+            hint->oldMemberDigest.size() != 64 || hint->newMemberDigest.size() != 64)
+            return fail("7z migration requires an exact reviewed single-executable pair");
+        if (!util::getStorageSpace(TSNX_SD_ROOT,freeBytes,totalBytes) ||
+            hint->oldMemberSize > freeBytes || hint->newMemberSize > freeBytes - hint->oldMemberSize)
+            return fail("Insufficient SD storage for reviewed 7z members");
+        if (!githubPortUnwrapReviewed7z(originalPath,originalPath+".member",nro,oldAsset->digest,
+                                       hint->oldMemberDigest,hint->oldMemberSize,plan,oldPayload) ||
+            !githubPortUnwrapReviewed7z(replacementPath,replacementPath+".member",nro,newAsset->digest,
+                                       hint->newMemberDigest,hint->newMemberSize,plan,newPayload)) return plan;
+        oldAsset->name = newAsset->name = nro;
+        oldAsset->digest = hint->oldMemberDigest;
+        newAsset->digest = hint->newMemberDigest;
+        oldAsset->size = hint->oldMemberSize;
+        newAsset->size = hint->newMemberSize;
+        plan.newAsset = *newAsset;
+        plan.download = newPayload;
+    }
+    std::string rootNro, rootPrefix, rootBase;
+    std::vector<std::string> rootFiles;
+    if (reviewedOld && reviewedNew && !hint->rootNro.empty() && !hint->rootAssetPrefix.empty()) {
+        rootFiles = hint->rootExtraNros;
+        rootFiles.push_back(hint->rootNro);
+        for (const auto& path : rootFiles) {
+            const auto suffix = "/" + path;
+            if (!githubPortEndsWith(plan.installedNro,suffix)) continue;
+            const auto base = plan.installedNro.substr(0,plan.installedNro.size()-suffix.size());
+            const bool validBase = hint->rootParentSwitch
+                ? (base == "sdmc:/switch" || base.rfind("sdmc:/switch/",0) == 0)
+                : (!plan.independentProgram && base == "sdmc:");
+            if (!validBase) continue;
+            rootNro = path;
+            rootBase = base;
+            rootPrefix = hint->rootAssetPrefix;
+            break;
+        }
+    }
+    const bool rootLayout = !rootNro.empty();
+    if (rootLayout) plan.directory = rootBase;
     GitHubPortInventory oldInventory;
-    if (!githubPortInventory(originalPath, oldAsset->name, nro, oldAsset->digest, oldInventory, plan.error) ||
-        !githubPortInventory(replacementPath, newAsset->name, nro, newAsset->digest, plan.newInventory, plan.error) ||
-        !githubPortVerifyInstalledNro(oldInventory, originalPath, plan.installedNro, verifyPath, plan.error)) return plan;
+    if (!githubPortInventory(oldPayload, oldAsset->name, nro, oldAsset->digest, oldInventory, plan.error, rootNro, rootPrefix, rootFiles) ||
+        !githubPortInventory(newPayload, newAsset->name, nro, newAsset->digest, plan.newInventory, plan.error, rootNro, rootPrefix, rootFiles) ||
+        !githubPortVerifyInstalledNro(oldInventory, oldPayload, plan.installedNro, verifyPath, plan.error)) return plan;
     std::map<std::string, GitHubPortReleaseAsset> oldShaders, newShaders;
     if (!githubPortShaderAssets(original, plan.source, oldShaders, plan.error) ||
         !githubPortShaderAssets(latest, plan.source, newShaders, plan.error) ||
         !githubPortMergeShaderAssets(oldInventory, oldShaders, plan.error) ||
         !githubPortMergeShaderAssets(plan.newInventory, newShaders, plan.error)) return plan;
     plan.diff = githubPortCompare(oldInventory, plan.newInventory);
-    if (sharedDirectory) {
+    if (rootLayout) {
+        if (!oldShaders.empty() || !newShaders.empty()) return fail("Reviewed SD root layout cannot map separate shader assets");
+        plan.externalAssets = githubPortExternalAssets(plan.directory + "/" + rootPrefix, oldInventory, plan.error, rootPrefix);
+    } else if (sharedDirectory) {
         // A shared switch directory may only receive a single-file NRO update.
         // The entire directory contains unrelated programs and is never scanned or modified.
         if (!githubPortEndsWith(githubPortLower(oldAsset->name),".nro") || !githubPortEndsWith(githubPortLower(newAsset->name),".nro") ||
@@ -199,7 +334,10 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
             return fail("Shared switch directory requires a reviewed single-executable migration");
     } else plan.externalAssets = githubPortExternalAssets(plan.directory, oldInventory, plan.error);
     for (const auto& file : port.files) {
-        if ((!sharedDirectory && file.rfind(plan.directory + "/",0) == 0) || file == plan.installedNro || githubPortDocumentation(file) || githubPortEndsWith(githubPortLower(file), ".nsp")) continue;
+        if (rootLayout && (file.rfind(plan.directory + "/" + rootPrefix,0) == 0 ||
+            oldInventory.members.count(githubPortLower(file.rfind(plan.directory+"/",0) == 0 ?
+                file.substr(plan.directory.size()+1) : std::string{})))) continue;
+        if ((!sharedDirectory && !rootLayout && file.rfind(plan.directory + "/",0) == 0) || file == plan.installedNro || githubPortDocumentation(file) || githubPortEndsWith(githubPortLower(file), ".nsp")) continue;
         bool sibling = false;
         for (const auto& other : allNros) {
             if (other == plan.installedNro) continue;
@@ -213,11 +351,79 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
         plan.externalAssets.push_back(file);
     }
     if (!plan.error.empty()) return plan;
-    if (!plan.diff.compatible() || !plan.externalAssets.empty()) return fail("Release needs review before updating. See the detected file changes.");
+    // A maintainer's explicit update instructions for the exact release pair
+    // may establish that already-installed original game data remains usable.
+    // The verified archive still controls every path written by this updater.
+    if (reviewedOld && reviewedNew && !hint->compatibilitySource.empty()) {
+        plan.externalAssetsCompatible = hint->externalAllowedPaths.empty() ||
+            std::all_of(plan.externalAssets.begin(),plan.externalAssets.end(),[&](const std::string& path) {
+                const auto prefix = plan.directory + "/";
+                const auto relative = path.rfind(prefix,0) == 0 ? path.substr(prefix.size()) : path;
+                return std::any_of(hint->externalAllowedPaths.begin(),hint->externalAllowedPaths.end(),[&](const auto& allowed) {
+                    return relative == allowed || (githubPortEndsWith(allowed,"/") && relative.rfind(allowed,0) == 0);
+                });
+            });
+        plan.rebuildShadersOnLaunch = hint->rebuildOnLaunch;
+        plan.compatibilitySource = hint->compatibilitySource;
+        for (const auto& path : plan.diff.removed)
+            if (std::find(hint->retainedRemoved.begin(), hint->retainedRemoved.end(), path) != hint->retainedRemoved.end())
+                plan.retainedRemoved.push_back(path);
+        plan.diff.retainReviewedFiles(plan.retainedRemoved);
+        for (const auto& path : hint->preservedConfigs) {
+            if (!githubPortConfigFile(path) || !oldInventory.members.count(githubPortLower(path)) ||
+                !plan.newInventory.members.count(githubPortLower(path))) continue;
+            const auto replacement = std::find(plan.diff.replacements.begin(),plan.diff.replacements.end(),path);
+            if (replacement == plan.diff.replacements.end()) continue;
+            plan.diff.replacements.erase(replacement);
+            auto& configs = plan.diff.configurations;
+            configs.erase(std::remove(configs.begin(),configs.end(),path),configs.end());
+            plan.preservedConfigs.push_back(path);
+        }
+    }
+    // Only delete members owned by this installation. The complete old
+    // package and every candidate deletion are verified before staging.
+    // Shared directories and multi-program bundles never allow automatic deletion.
+    const bool fullReplacementArchives = reviewedOld && reviewedNew && !hint->packageRemovalSource.empty() &&
+        githubPortEndsWith(githubPortLower(oldAsset->name),".zip") &&
+        githubPortEndsWith(githubPortLower(newAsset->name),".zip");
+    if (fullReplacementArchives && (!sharedDirectory || rootLayout) && !plan.independentProgram) {
+        util::ZipReader removalArchive;
+        if (!plan.diff.removed.empty() && !removalArchive.open(originalPath,plan.error)) return plan;
+        for (const auto& relative : plan.diff.removed) {
+            const auto path = plan.directory + "/" + relative;
+            if (!githubPortSafePackageRemoval(relative,hint->removableConfigurations) ||
+                std::find(port.files.begin(),port.files.end(),path) == port.files.end() ||
+                homebrew::checkInstallPath(path.substr(6)).verdict != homebrew::PathVerdict::Allowed) continue;
+            std::string digest;
+            if (!githubPortVerifyRemoval(oldInventory, originalPath, plan.directory, relative, verifyPath, plan.error, digest, &removalArchive, hint->removableConfigurations))
+                return plan;
+            plan.diff.deletions.push_back(relative);
+            plan.removals.push_back({relative,digest});
+        }
+        plan.diff.retainReviewedFiles(plan.diff.deletions);
+    }
+    if (!plan.diff.compatible() || (!plan.externalAssets.empty() && !plan.externalAssetsCompatible))
+        return fail("Release needs review before updating. See the detected file changes.");
     for (const auto& path : plan.diff.replacements)
-        if (homebrew::checkInstallPath(plan.directory.substr(6) + "/" + path).verdict != homebrew::PathVerdict::Allowed)
+        if (homebrew::checkInstallPath(rootLayout && plan.directory == "sdmc:" ? path : plan.directory.substr(6) + "/" + path).verdict != homebrew::PathVerdict::Allowed)
             return fail("Update path is outside the normal homebrew area: " + path);
     if (!githubPortVerifyPackFiles(plan.directory, oldInventory, plan.diff, plan.error)) return plan;
+    // Several ports ship companion executables in one authenticated ZIP.
+    // Verify each installed sibling against the exact old package and record
+    // the same new release for every program in that package, even when a
+    // particular executable is byte-identical across the two releases.
+    if (plan.independentProgram) {
+        for (const auto& sibling : allNros) {
+            if (sibling == plan.installedNro || sibling.rfind(plan.directory + "/",0) != 0) continue;
+            const auto relative = sibling.substr(plan.directory.size()+1);
+            if (!oldInventory.members.count(githubPortLower(relative)) ||
+                !plan.newInventory.members.count(githubPortLower(relative))) continue;
+            auto siblingInventory = oldInventory;
+            siblingInventory.nro = relative;
+            if (!githubPortVerifyInstalledNro(siblingInventory,oldPayload,sibling,verifyPath,plan.error)) return plan;
+            plan.updatedPrograms.push_back(sibling);
+        }
+    }
     // Staging must fit while the download and existing installation coexist.
     uint64_t stageBytes = 0;
     for (const auto& path : plan.diff.replacements) {
@@ -255,8 +461,10 @@ inline bool applyPreparedGitHubPortUpdate(const GitHubPortPreparation& plan, con
     GitHubPortRecipe recipe{plan.source.repo.c_str(), port.version.c_str(), plan.version.c_str(), plan.version.c_str(),
         plan.newAsset.name.c_str(), plan.newAsset.digest.c_str(), plan.newInventory.nro.c_str(), plan.newInventory.prefix.c_str(),
         standalone ? std::vector<std::string>{} : archiveFiles};
+    std::vector<std::string> removed;
+    for (const auto& relative : plan.diff.deletions) removed.push_back(plan.directory + "/" + relative);
     return applyGitHubPortAsset(recipe, plan.download, plan.directory, written, error,
-        [&](const auto& paths) { return installer::InstalledPorts::instance().recordGitHubUpdate(port, plan.version, paths, plan.source.repo, plan.version, plan.installedNro, plan.independentProgram); }, plan.companions);
+        [&](const auto& paths) { return installer::InstalledPorts::instance().recordGitHubUpdate(port, plan.version, paths, plan.source.repo, plan.version, plan.installedNro, plan.independentProgram, removed, plan.updatedPrograms); }, plan.companions, plan.removals);
 }
 
 } // namespace catalog

@@ -26,7 +26,13 @@ inline bool githubPortEndsWith(const std::string& path, const std::string& suffi
 
 inline bool githubPortRuntimeShader(const std::string& relative) {
     const auto path = githubPortLower(relative);
-    if (githubPortShaderPath(path)) return true;
+    if (!githubPortSafeRelative(relative)) return false;
+    // DKSH is the native deko3d shader container. Release archives also
+    // ship nested shader trees (e.g. lsfg/Performance) and named manifests.
+    if (githubPortEndsWith(path, ".dksh") || path == "data/shaders.pk3") return true;
+    if (path.rfind("shaders/",0) == 0 &&
+        (githubPortBasename(path) == "pipeline_list_release.txt" ||
+         githubPortEndsWith(path, "_variants_release.txt"))) return true;
     return path == "deko3d_glsl.bin" || path == "deko3d_shaders.bin" || path == "deko3d_variants.txt" ||
            path == "pipeline_list.bin" ||
            (path.find('/') == std::string::npos && githubPortEndsWith(path, "_prewarm_list.bin"));
@@ -38,7 +44,9 @@ inline bool githubPortDocumentation(const std::string& path) {
     const auto name = githubPortBasename(normalized);
     if (normalized.rfind("licenses/",0) == 0 && githubPortEndsWith(name, ".txt")) return true;
     return name == "readme.md" || name == "readme.txt" || name == "install.txt" || name == "version" ||
-           name == "license" || name == "license.txt" || name == "licenses.txt" || name == "sha256sums";
+           name == "license" || name == "copying" || name == "copying.txt" || name == "license.txt" || name == "licenses.txt" || name == "sha256sums" ||
+           name == "sha256sums.txt" || name == "third_party_notices.md" ||
+           name == "hd_mod_readme.md" || name == "switch.md" || name == "license-snesrecomp.txt";
 }
 
 inline bool githubPortUserFile(const std::string& relative) {
@@ -74,14 +82,22 @@ struct GitHubPortInventory {
 // but account for every file, including files outside the executable's folder.
 inline bool githubPortInventory(const std::string& download, const std::string& assetName,
                                  const std::string& nro, const std::string& digest,
-                                 GitHubPortInventory& inventory, std::string& error) {
+                                 GitHubPortInventory& inventory, std::string& error,
+                                 const std::string& rootNro = {}, const std::string& rootAssetPrefix = {},
+                                 const std::vector<std::string>& rootExtraFiles = {}) {
     inventory = {};
     std::string hash;
     if (!util::hashFile(download, &hash, nullptr) || hash != digest) {
         error = "Release asset checksum mismatch"; return false;
     }
     inventory.nro = nro;
+    if (!rootNro.empty() && (!githubPortSafeRelative(rootNro) || githubPortBasename(rootNro) != nro ||
+        rootAssetPrefix.empty() || rootAssetPrefix.back() != '/' ||
+        !githubPortSafeRelative(rootAssetPrefix.substr(0,rootAssetPrefix.size()-1)))) {
+        error = "Invalid reviewed root archive layout"; return false;
+    }
     if (githubPortEndsWith(githubPortLower(assetName), ".nro")) {
+        if (!rootNro.empty()) { error = "Reviewed root layout requires ZIP assets"; return false; }
         if (githubPortLower(assetName) != githubPortLower(nro)) { error = "Standalone release NRO does not match installed name"; return false; }
         std::error_code ec;
         const auto size = std::filesystem::file_size(download, ec);
@@ -95,7 +111,8 @@ inline bool githubPortInventory(const std::string& download, const std::string& 
     for (const auto& entry : zip.entries()) {
         if (entry.is_dir) continue;
         if (!githubPortSafeRelative(entry.name)) { error = "Unsafe archive member: " + entry.name; return false; }
-        if (githubPortLower(githubPortBasename(entry.name)) == githubPortLower(nro)) {
+        if ((!rootNro.empty() && entry.name == rootNro) ||
+            (rootNro.empty() && githubPortLower(githubPortBasename(entry.name)) == githubPortLower(nro))) {
             if (anchor) { error = "Multiple copies of the installed NRO in release"; return false; }
             anchor = &entry;
         }
@@ -104,9 +121,14 @@ inline bool githubPortInventory(const std::string& download, const std::string& 
     // Preserve the installed spelling, and fail if the exact archive member
     // cannot be mapped to it by the existing extraction path.
     if (githubPortBasename(anchor->name) != nro) { error = "NRO filename spelling differs"; return false; }
-    inventory.prefix = anchor->name.substr(0, anchor->name.size() - nro.size());
+    inventory.prefix = rootNro.empty() ? anchor->name.substr(0, anchor->name.size() - nro.size()) : "";
+    if (!rootNro.empty()) inventory.nro = rootNro;
     for (const auto& entry : zip.entries()) {
         if (entry.is_dir) continue;
+        if (!rootNro.empty() && entry.name != rootNro && entry.name.rfind(rootAssetPrefix,0) != 0 &&
+            std::find(rootExtraFiles.begin(),rootExtraFiles.end(),entry.name) == rootExtraFiles.end()) {
+            error = "Archive member outside reviewed root layout: " + entry.name; return false;
+        }
         const bool inside = entry.name.rfind(inventory.prefix, 0) == 0;
         const auto relative = inside ? entry.name.substr(inventory.prefix.size()) : "outside:" + entry.name;
         const auto key = githubPortLower(relative);
@@ -146,7 +168,13 @@ struct GitHubPortDiff {
     std::vector<std::string> configurations;
     std::vector<std::string> removed;
     std::vector<std::string> unmapped;
+    std::vector<std::string> deletions;
     bool compatible() const { return unmapped.empty() && removed.empty() && !replacements.empty(); }
+    void retainReviewedFiles(const std::vector<std::string>& retained) {
+        removed.erase(std::remove_if(removed.begin(), removed.end(), [&](const auto& path) {
+            return std::find(retained.begin(), retained.end(), path) != retained.end();
+        }), removed.end());
+    }
 };
 
 inline GitHubPortDiff githubPortCompare(const GitHubPortInventory& oldRelease, const GitHubPortInventory& newRelease) {
@@ -219,12 +247,49 @@ inline bool githubPortVerifyPackFiles(const std::string& target, const GitHubPor
     }
     return true;
 }
+// A removed upstream member is eligible only inside the verified runtime
+// directory, with no executable, forwarder, user file or configuration removal.
+inline bool githubPortSafePackageRemoval(const std::string& path, const std::vector<std::string>& reviewedConfigs = {}) {
+    const auto key = githubPortLower(path);
+    const bool approvedConfig = std::find(reviewedConfigs.begin(),reviewedConfigs.end(),path) != reviewedConfigs.end();
+    return githubPortSafeRelative(path) && !githubPortUserFile(path) && (!githubPortConfigFile(path) || approvedConfig) &&
+           !githubPortEndsWith(key,".nro") && !githubPortEndsWith(key,".nsp");
+}
+
+// The original ZIP was authenticated before this comparison. For deletion,
+// verify actual original and installed bytes by SHA-256, not just CRC32.
+inline bool githubPortVerifyRemoval(const GitHubPortInventory& original, const std::string& archive,
+                                    const std::string& target, const std::string& relative,
+                                    const std::string& scratch, std::string& error, std::string& digest, util::ZipReader* openedArchive = nullptr, const std::vector<std::string>& reviewedConfigs = {}) {
+    if (!githubPortSafePackageRemoval(relative, reviewedConfigs)) { error = "Unsafe package removal: " + relative; return false; }
+    const auto member = original.members.find(githubPortLower(relative));
+    if (member == original.members.end() || member->second.path != relative) { error = "Unowned package removal: " + relative; return false; }
+    std::string live, expected = member->second.sha256;
+    if (!util::hashFile((std::filesystem::path(target)/relative).string(), &live, nullptr)) {
+        error = "Cannot hash original installed asset: " + relative; return false;
+    }
+    if (expected.empty()) {
+        util::ZipReader localZip;
+        auto& zip = openedArchive ? *openedArchive : localZip;
+        if (!openedArchive && !zip.open(archive,error)) return false;
+        const auto entry = zip.find(original.prefix + relative);
+        if (!entry || !zip.extract(*entry,scratch,nullptr,{},error)) return false;
+        const bool ok = util::hashFile(scratch,&expected,nullptr);
+        std::error_code ec;
+        std::filesystem::remove(scratch,ec);
+        if (!ok) { error = "Cannot hash original archive member: " + relative; return false; }
+    }
+    if (live != expected) { error = "Installed asset was modified: " + relative; return false; }
+    digest = expected;
+    return true;
+}
+
 // Files that were not in the original upstream release may be generated game
 // packs or user-provided assets. An archive comparison cannot establish that a
 // new runtime still understands them. Report them, and require a reviewed migration.
 inline std::vector<std::string> githubPortExternalAssets(const std::string& target,
                                                           const GitHubPortInventory& original,
-                                                          std::string& error) {
+                                                          std::string& error, const std::string& relativePrefix = {}) {
     std::vector<std::string> assets;
     namespace fs = std::filesystem;
     std::error_code ec;
@@ -232,7 +297,7 @@ inline std::vector<std::string> githubPortExternalAssets(const std::string& targ
     fs::recursive_directory_iterator it(directory, ec), end;
     for (; !ec && it != end; it.increment(ec)) {
         if (!it->is_regular_file(ec)) continue;
-        const auto relative = it->path().lexically_relative(directory).generic_string();
+        const auto relative = relativePrefix + it->path().lexically_relative(directory).generic_string();
         const auto key = githubPortLower(relative);
         if (original.members.count(key) || githubPortDocumentation(relative) || githubPortUserFile(relative) || githubPortConfigFile(relative)) continue;
         // An external shader pack is also a compatibility dependency.

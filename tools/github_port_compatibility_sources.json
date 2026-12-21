@@ -1,0 +1,155 @@
+{
+  "surblazer/legobatman-recomp": {
+    "old_tag": "v0.1.1",
+    "new_tag": "v0.1.2",
+    "source": "https://github.com/surblazer/legobatman-recomp/releases/tag/v0.1.2",
+    "reason": "Maintainer explicitly instructs unzipping over 0.1.1, with existing game_root and saves; shaders embedded in NRO."
+  },
+  "Zumoly/sims3-nx": {
+    "old_tag": "v0.1.0",
+    "new_tag": "v0.1.1",
+    "source": "https://github.com/Zumoly/sims3-nx/releases/tag/v0.1.1",
+    "reason": "Maintainer specifies replacing sims3.nro while retaining game and update directories."
+  },
+  "Thorhax/usf4-nx": {
+    "old_tag": "v0.8.0",
+    "new_tag": "v0.8.1",
+    "source": "https://github.com/Thorhax/usf4-nx/releases/tag/v0.8.1",
+    "reason": "Maintainer identifies NRO-only update from 0.8.0 and explicitly confirms same shaders."
+  },
+  "gitgarage/openblack": {
+    "old_tag": "v0.1.0",
+    "new_tag": "v0.4.0",
+    "source": "https://github.com/gitgarage/openblack/releases/tag/v0.4.0",
+    "reason": "Maintenance instructions specify NRO replacement; original Data, Audio and Scripts stay in game directory."
+  },
+  "cutarev/sh3-nx": {
+    "old_tag": "v0.04",
+    "new_tag": "v0.06",
+    "source": "https://github.com/cutarev/sh3-nx/releases/tag/v0.06",
+    "reason": "Maintainer specifies replacing the NRO and retaining existing saves, settings and shader cache."
+  },
+  "cutarev/sh2-nx": {
+    "old_tag": "v1.01",
+    "new_tag": "v1.03",
+    "source": "https://github.com/cutarev/sh2-nx/releases/tag/v1.03",
+    "reason": "Maintainer specifies NRO replacement for earlier versions of the Enhanced Edition port."
+  },
+  "liartes/torchlight-nx": {
+    "old_tag": "v1.0.2",
+    "new_tag": "v1.0.6",
+    "source": "https://github.com/liartes/torchlight-nx/releases/tag/v1.0.6",
+    "reason": "Maintainer confirms game files, saves and settings remain in place."
+  },
+  "mrot4/dkc1recomp-nx": {
+    "old_tag": "v0.1.0",
+    "new_tag": "v1.0.3",
+    "source": "https://github.com/mrot4/dkc1recomp-nx/releases/tag/v1.0.3",
+    "reason": "Maintainer explicitly confirms earlier HD packs and MSU-1 music remain compatible."
+  },
+  "recomp-nx/tw2de_nx": {
+    "old_tag": "0.2.0",
+    "new_tag": "0.3.0",
+    "source": "https://github.com/recomp-nx/tw2de_nx/blob/0.3.0/README.md#game-data",
+    "reason": "Identical owned-data setup in 0.2.0 and 0.3.0 README; 0.3.0 release notes require shader regeneration. shader_prepass_switch.cpp defaults to compiling with uam; shader_store.cpp validates TranslatorTag.",
+    "shader_regeneration_on_launch": true
+  },
+  "r4lix/fh-nx": {
+    "old_tag": "v1.1.0",
+    "new_tag": "v1.2.1",
+    "source": "https://github.com/r4lix/fh-nx/blob/v1.2.1/README.md#install",
+    "reason": "Old README identifies QuickJS executable as optional fallback; latest README installs only main fh-nx.nro and keeps the same www data and save paths. Retain the old fallback files without changing or deleting them.",
+    "retained_removed_paths": [
+      "fh-nx-quickjs.nro",
+      "js/boot.js",
+      "js/env.js"
+    ]
+  },
+  "Mode8fx/Trogdor-Reburninated": {
+    "old_tag": "v2.3",
+    "new_tag": "v2.4",
+    "package_removal_source": "https://github.com/Mode8fx/Trogdor-Reburninated/releases/tag/v2.4",
+    "reason": "Both complete Switch distribution ZIPs have identical executable directory and layout; 47 obsolete package-owned audio/assets are absent from new distribution and verified individually before transactional removal."
+  },
+  "supertuxkart/stk-code": {
+    "old_tag": "1.4",
+    "new_tag": "1.5",
+    "package_removal_source": "https://github.com/supertuxkart/stk-code/releases/tag/1.5",
+    "reason": "Both Switch distribution ZIPs have one executable at switch/stk.nro and all other members under stk-data/. Exact root paths and package ownership are required.",
+    "root_nro": "switch/stk.nro",
+    "root_asset_prefix": "stk-data/"
+  },
+  "sacredbanana/lab3d-sdl": {
+    "old_tag": "4.2.0",
+    "new_tag": "4.4.1",
+    "package_removal_source": "https://github.com/sacredbanana/lab3d-sdl/blob/4.4.1/src/fileio.c#L304-L315",
+    "reason": "The new gamedata/shared lookup is a fallback after per-game directories. Four formerly packaged wallparams.ini files would shadow the new shared default; remove them only if exact original bytes match. All other removed files also require exact old-package ownership.",
+    "removable_configuration_paths": [
+      "gamedata/Ken1.0/wallparams.ini",
+      "gamedata/Ken1.1/wallparams.ini",
+      "gamedata/Ken2.0/wallparams.ini",
+      "gamedata/Ken2.1/wallparams.ini"
+    ]
+  },
+  "gerisson1996/gow-collection-nx": {
+    "old_tag": "v1.3",
+    "new_tag": "1.4",
+    "source": "https://github.com/gerisson1996/gow-collection-nx/releases/tag/1.4",
+    "reason": "Maintainer documents a package updater preserving saves, options, videos and textures; launcher/updater.c lines 1-2 and 267-305 explicitly protects user data. Old and new tagged README require the same owned dumps and shaders.pak; archive supplies new launcher, game executables and bundled LSFG shader files."
+  },
+  "retronx-team/Alien-vs.-Predator-Gold-Switch": {
+    "old_tag": "0.0.1",
+    "new_tag": "0.0.3",
+    "blocked_reason": "Maintainer recommends 0.0.1 because 0.0.2 introduced a Predator campaign loading regression. The 0.0.3 notes only restore the build system and do not establish that the regression was fixed.",
+    "blocker_source": "https://github.com/retronx-team/Alien-vs.-Predator-Gold-Switch/releases/tag/0.0.2"
+  },
+  "timschneeb/Shipwright-Switch": {
+    "old_tags": [
+      "9.3.1-nx1",
+      "9.3.1-nx2",
+      "9.3.1-nx3"
+    ],
+    "new_tag": "9.3.2-nx1",
+    "source": "https://github.com/timschneeb/Shipwright-Switch/releases/tag/9.3.2-nx1",
+    "reason": "Maintainer requires owned oot.o2r or oot-mq.o2r generated with SoH 9.0.0 or later. These standard packages remain usable; custom HD texture or mod packages have no verified compatibility contract.",
+    "external_allowed_paths": [
+      "oot.o2r",
+      "oot-mq.o2r"
+    ]
+  },
+  "fgsfdsfgs/gzdoom": {
+    "old_tag": "nx4.7.1-1",
+    "new_tag": "nx4.11pre-2",
+    "source": "https://github.com/fgsfdsfgs/gzdoom/releases/tag/nx4.11pre-2",
+    "reason": "Both release instructions place launcher beside gzdoom directory; latest release explicitly preserves gzdoom.ini settings and supports external IWAD/PWAD files.",
+    "root_nro": "gzdoom_launcher.nro",
+    "root_asset_prefix": "gzdoom/",
+    "root_parent_switch": true,
+    "root_extra_nros": [
+      "gzdoom/gzdoom.nro"
+    ],
+    "preserved_configs": [
+      "gzdoom/gzdoom.ini"
+    ],
+    "external_allowed_paths": [
+      "gzdoom/iwads/",
+      "gzdoom/pwads/",
+      "gzdoom/save/",
+      "gzdoom/saves/",
+      "gzdoom/launcher.ini",
+      "gzdoom/gzdoom.ini"
+    ]
+  },
+  "faithvoid/VoyagerNX": {
+    "old_tag": "v0.8.0",
+    "new_tag": "v0.8.5.1",
+    "source": "https://github.com/faithvoid/VoyagerNX/blob/v0.8.5.1/README.md#installation",
+    "reason": "Maintainer documents retaining owned baseEF assets and the latest release is a firmware compatibility rebuild. Both packages contain the same executable name and a revised hmconfig.cfg; retain the old secondary configuration backup without deleting it.",
+    "retained_removed_paths": [
+      "baseEF/hmconfig (copy 1).cfg"
+    ],
+    "external_allowed_paths": [
+      "baseEF/"
+    ]
+  }
+}

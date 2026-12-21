@@ -2,8 +2,8 @@
   "schema_version": 1,
   "catalog_entries": 345,
   "states": {
-    "no_index_match": 48,
-    "discovery_candidates": 297
+    "no_index_match": 26,
+    "discovery_candidates": 319
   },
   "entries": [
     {
@@ -247,6 +247,15 @@
           "asset": "",
           "name": "",
           "evidence": "named title component"
+        },
+        {
+          "repo": "AlvaroEPena/bo2-360-nx",
+          "title": "",
+          "source": "https://github.com/AlvaroEPena/bo2-360-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -367,6 +376,15 @@
           "asset": "",
           "name": "",
           "evidence": "named title component"
+        },
+        {
+          "repo": "AlvaroEPena/bo2-360-nx",
+          "title": "",
+          "source": "https://github.com/AlvaroEPena/bo2-360-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -634,8 +652,18 @@
       "topic_id": "6936539",
       "title": "The Coffin of Andy and Leyley (homebrew) [NRO][RUS/ENG]",
       "version": "0.2.1",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "ETCHDEV/BurialNX",
+          "title": "",
+          "source": "https://github.com/ETCHDEV/BurialNX",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6936783",
@@ -667,8 +695,18 @@
       "topic_id": "6936810",
       "title": "Fear and Hunger 2 Termina (homebrew) [NRO][RUS/ENG]",
       "version": "0.1.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "r4lix/fh2-nx",
+          "title": "",
+          "source": "https://github.com/r4lix/fh2-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6936716",
@@ -837,8 +875,18 @@
       "topic_id": "6933547",
       "title": "Collection of Carafe/Wine-NX/Box64/FEX/Autorun PC game emulators for the Nintendo Switch console [NRO][RUS]",
       "version": "от 01.11.2026",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "carafe-nx/carafe",
+          "title": "",
+          "source": "https://github.com/carafe-nx/carafe",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6929966",
@@ -939,15 +987,35 @@
       "topic_id": "6927507",
       "title": "Call of Duty Classic (homebrew) [NRO][RUS/ENG]",
       "version": "0.0.1",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "Araphik/codclassic-nx",
+          "title": "",
+          "source": "https://github.com/Araphik/codclassic-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6928574",
       "title": "Petka and Vasily Ivanovich 2: Judgment Day (port Red Comrades 2: For the Great Justice) [NRO][RUS]",
       "version": "",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "scummvm/scummvm",
+          "title": "",
+          "source": "https://blogs.scummvm.org/tkachov/",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6927373",
@@ -1022,8 +1090,18 @@
       "topic_id": "6926622",
       "title": "Petka and Vasily Ivanovich save the galaxy, Judgment Day, Return of Alaska (port s Red Comrades Save the Galaxy, RC2: For the Great Justice, RC3: Return of Alaska) [NRO][RUS]",
       "version": "1.0.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "scummvm/scummvm",
+          "title": "",
+          "source": "https://blogs.scummvm.org/tkachov/",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6926218",
@@ -1261,8 +1339,18 @@
       "topic_id": "6923956",
       "title": "Fear and Hunger (port ) [NRO][RUS/ENG]",
       "version": "1.1.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "r4lix/fh-nx",
+          "title": "",
+          "source": "https://github.com/r4lix/fh-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6924019",
@@ -1538,6 +1626,15 @@
           "asset": "",
           "name": "",
           "evidence": "exact title or explicitly labelled alias"
+        },
+        {
+          "repo": "NaGaa95/SafeHouse",
+          "title": "",
+          "source": "https://github.com/NaGaa95/SafeHouse",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -1633,6 +1730,15 @@
           "asset": "SilentHillPC.nro",
           "name": "silent-hill-decomp-nx",
           "evidence": "named title component"
+        },
+        {
+          "repo": "r4lix/sh2-nx",
+          "title": "",
+          "source": "https://github.com/r4lix/sh2-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -1779,6 +1885,15 @@
           "asset": "segarally.nro",
           "name": "",
           "evidence": "named title component"
+        },
+        {
+          "repo": "toniisound/supermodel-nx",
+          "title": "",
+          "source": "https://github.com/toniisound/supermodel-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -2038,6 +2153,15 @@
           "asset": "galaxian_nx.nro",
           "name": "galaxian_nx",
           "evidence": "named title component"
+        },
+        {
+          "repo": "corax89/noJMe",
+          "title": "",
+          "source": "https://github.com/corax89/noJMe",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -2193,8 +2317,18 @@
       "topic_id": "6909187",
       "title": "Gorgeous Vovochka: Hero of Safe Sex (port Velikolepniy Vovochka) [NRO][RUS]",
       "version": "1.0.1.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "worthis/Vovochka",
+          "title": "",
+          "source": "https://github.com/worthis/Vovochka",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6909038",
@@ -2321,6 +2455,15 @@
           "asset": "",
           "name": "",
           "evidence": "named title component"
+        },
+        {
+          "repo": "NaGaa95/Vita3K-nx",
+          "title": "",
+          "source": "https://github.com/NaGaa95/Vita3K-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -2603,6 +2746,15 @@
           "asset": "animalcrossing-gcnx.nro",
           "name": "acgc-switch-port",
           "evidence": "named title component"
+        },
+        {
+          "repo": "PalindromicBreadLoaf/dekopon",
+          "title": "",
+          "source": "https://github.com/PalindromicBreadLoaf/dekopon",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -2835,8 +2987,36 @@
       "topic_id": "6315577",
       "title": "10 games from Akabur: Princess Trainer Gold / Witch Trainer Final / The Mating Season / Broken Heart Bordello / Star Channel 34 (Raising the Princess and other renpy ports of Akabur 18+) [NSP][RUS,ENG]",
       "version": "1.0.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "icosane/RenpySwitch",
+          "title": "",
+          "source": "https://github.com/icosane/RenpySwitch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "uyjulian/renpy-switch",
+          "title": "",
+          "source": "https://github.com/uyjulian/renpy-switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "nixentric/rpynx",
+          "title": "",
+          "source": "https://github.com/nixentric/rpynx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6596251",
@@ -2991,6 +3171,24 @@
           "asset": "rePOP.nro",
           "name": "",
           "evidence": "named title component"
+        },
+        {
+          "repo": "NaGaa95/dolphin-nx",
+          "title": "",
+          "source": "https://github.com/NaGaa95/dolphin-nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "PalindromicBreadLoaf/nezumiiruka",
+          "title": "",
+          "source": "https://github.com/PalindromicBreadLoaf/nezumiiruka",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -3068,6 +3266,15 @@
           "asset": ".zip",
           "name": "dxview",
           "evidence": "named title component"
+        },
+        {
+          "repo": "r4lix/NetherSX2_nx",
+          "title": "",
+          "source": "https://github.com/r4lix/NetherSX2_nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -3102,6 +3309,15 @@
           "asset": "Zelda3-ALEKS-NX.nro",
           "name": "the-legend-of-zelda-a-link-to-the-past-alek-s-ultimate-nx-editi",
           "evidence": "exact title or explicitly labelled alias"
+        },
+        {
+          "repo": "zerofalcon/zelda3",
+          "title": "",
+          "source": "https://github.com/zerofalcon/zelda3",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -3182,12 +3398,12 @@
         },
         {
           "repo": "r4lix/papers_please-nx",
-          "title": "Papers, Please",
-          "source": "switch-ports-daily.json",
+          "title": "",
+          "source": "https://github.com/r4lix/papers_please-nx",
           "marker": "",
           "asset": "",
           "name": "",
-          "evidence": "exact title or explicitly labelled alias"
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -3205,6 +3421,24 @@
           "asset": "-Switch.zip",
           "name": "ghostship",
           "evidence": "named title component"
+        },
+        {
+          "repo": "fgsfdsfgs/sm64ex",
+          "title": "",
+          "source": "https://github.com/fgsfdsfgs/sm64ex",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "Dima353/SM64-Rus-Patch",
+          "title": "",
+          "source": "https://github.com/Dima353/SM64-Rus-Patch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -3685,6 +3919,15 @@
           "asset": "",
           "name": "",
           "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "r4lix/DrasticDS_nx",
+          "title": "",
+          "source": "https://github.com/r4lix/DrasticDS_nx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -3769,8 +4012,36 @@
       "topic_id": "6315539",
       "title": "Tiny Bunny (renpy port) [NSP][RUS/ENG]",
       "version": "1.0.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "icosane/RenpySwitch",
+          "title": "",
+          "source": "https://github.com/icosane/RenpySwitch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "uyjulian/renpy-switch",
+          "title": "",
+          "source": "https://github.com/uyjulian/renpy-switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "nixentric/rpynx",
+          "title": "",
+          "source": "https://github.com/nixentric/rpynx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "5913136",
@@ -3836,8 +4107,36 @@
       "topic_id": "5740684",
       "title": "Everlasting Summer (RenPy) [NSP][RUS/Multi5]",
       "version": "1.7.5",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "icosane/RenpySwitch",
+          "title": "",
+          "source": "https://github.com/icosane/RenpySwitch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "uyjulian/renpy-switch",
+          "title": "",
+          "source": "https://github.com/uyjulian/renpy-switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "nixentric/rpynx",
+          "title": "",
+          "source": "https://github.com/nixentric/rpynx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6879362",
@@ -3964,6 +4263,15 @@
           "asset": "-Switch.zip",
           "name": "ghostship",
           "evidence": "named title component"
+        },
+        {
+          "repo": "fgsfdsfgs/sm64ex",
+          "title": "",
+          "source": "https://github.com/fgsfdsfgs/sm64ex",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -4280,6 +4588,15 @@
           "asset": "",
           "name": "melonDS",
           "evidence": "named title component"
+        },
+        {
+          "repo": "Hydr8gon/melonDS",
+          "title": "",
+          "source": "https://github.com/Hydr8gon/melonDS",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -4355,8 +4672,18 @@
       "topic_id": "5989106",
       "title": "JellyCar (from Walaber) [NSP][ENG]",
       "version": "1.1",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "DrakonPL/JellyCar",
+          "title": "",
+          "source": "https://github.com/DrakonPL/JellyCar",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "5894074",
@@ -4491,8 +4818,36 @@
       "topic_id": "5742350",
       "title": "Visual novels on RenPy, 165 pcs.: Katawa Shoujo / Saya no Uta / Hatsune Miku / Kikokugai / Love Ribbon / Sakura Nova / XChange / Shining Song Starnova / Highway Blossoms / Monster Girl Quest / Killmonger, etc. [NRO][RUS]",
       "version": "1.7.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "icosane/RenpySwitch",
+          "title": "",
+          "source": "https://github.com/icosane/RenpySwitch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "uyjulian/renpy-switch",
+          "title": "",
+          "source": "https://github.com/uyjulian/renpy-switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "nixentric/rpynx",
+          "title": "",
+          "source": "https://github.com/nixentric/rpynx",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6866875",
@@ -5019,15 +5374,44 @@
       "topic_id": "6227949",
       "title": "Sonic the Hedgehog 1-2 SMS, Sega Master System 8 bit (homebrew-remake) [NSP][ENG]",
       "version": "1.9.2",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "MDashK/sonic-1-sms-remake-switch",
+          "title": "",
+          "source": "https://github.com/MDashK/sonic-1-sms-remake-switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "MDashK/sonic-2-sms-remake-switch",
+          "title": "",
+          "source": "https://github.com/MDashK/sonic-2-sms-remake-switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6863466",
       "title": "CS2SX хоумбрю на C#: Tetris, Pac-Man, Snake, Pong, Space Invaders [NRO][ENG]",
       "version": "1.0.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "cybercom684/CS2SX",
+          "title": "",
+          "source": "https://github.com/cybercom684/CS2SX",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "5742871",
@@ -5111,8 +5495,18 @@
       "topic_id": "5998435",
       "title": "Sonic the Hedgehog 1 и 2 Classic (2013 decompilation remake) [NSP][ENG]",
       "version": "1.3.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "LittlePlanetCD/Sonic-1-2-2013-Decomp4Switch",
+          "title": "",
+          "source": "https://github.com/LittlePlanetCD/Sonic-1-2-2013-Decomp4Switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "5694220",
@@ -5303,8 +5697,18 @@
       "topic_id": "6765369",
       "title": "Nanosaur (port ) [NSP][ENG]",
       "version": "30.10.2025",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "carstene1ns/Nanosaur",
+          "title": "",
+          "source": "https://github.com/carstene1ns/Nanosaur",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6663242",
@@ -5327,8 +5731,27 @@
       "topic_id": "6612560",
       "title": "Apotris (Tetris, English) [NSP][ENG]",
       "version": "4.0.2",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "akouzoukos/apotris",
+          "title": "",
+          "source": "https://akouzoukos.com/apotris/downloads",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "Alexandre-Ale/Apotris-NX-Splitscreen",
+          "title": "",
+          "source": "https://github.com/Alexandre-Ale/Apotris-NX-Splitscreen",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "5883201",
@@ -5454,6 +5877,15 @@
           "asset": "",
           "name": "",
           "evidence": "exact title or explicitly labelled alias"
+        },
+        {
+          "repo": "TooTallNate/nx.js",
+          "title": "",
+          "source": "https://github.com/TooTallNate/nx.js",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -5562,8 +5994,18 @@
       "topic_id": "6005433",
       "title": "The Ur-Quan Masters MegaMod HD (port uqm-megamod / Star Control II (2) [NSP][ENG]",
       "version": "0.8.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "8f00ff/UQM-MegaMod-Serosis",
+          "title": "",
+          "source": "https://www.gamebrew.org/wiki/The_Ur-Quan_Masters_MegaMod_Switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6000753",
@@ -5629,6 +6071,15 @@
           "asset": "",
           "name": "Tsukihime",
           "evidence": "named title component"
+        },
+        {
+          "repo": "wetor/ONScripter-jh-Switch",
+          "title": "",
+          "source": "https://github.com/wetor/ONScripter-jh-Switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -5714,6 +6165,15 @@
           "asset": "",
           "name": "",
           "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "alexart878/OpenXcom-switch",
+          "title": "",
+          "source": "https://github.com/alexart878/OpenXcom-switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -5760,12 +6220,21 @@
         },
         {
           "repo": "p-sam/supermariowar-nx",
-          "title": "Super Mario War",
-          "source": "switch-ports-daily.json",
+          "title": "",
+          "source": "https://github.com/p-sam/supermariowar-nx",
           "marker": "",
           "asset": "",
           "name": "",
-          "evidence": "exact title or explicitly labelled alias"
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "rsn8887/smw-switch",
+          "title": "",
+          "source": "https://github.com/rsn8887/smw-switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -5915,8 +6384,18 @@
       "topic_id": "6505168",
       "title": "Sonic Nexus Taxman (port ) [NSP][ENG]",
       "version": "1.1",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "LittlePlanetCD/RSDKv2-Decompilation-Switch",
+          "title": "",
+          "source": "https://github.com/LittlePlanetCD/RSDKv2-Decompilation-Switch",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6260363",
@@ -6077,8 +6556,18 @@
       "topic_id": "5928582",
       "title": "Battle Kid: Fortress of Peril / Battle Kid 2: Mountain of Torment (на p NES / Nestopia) [NSP][ENG]",
       "version": "4.4",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "Cpasjuste/nestopia",
+          "title": "",
+          "source": "https://github.com/Cpasjuste/nestopia/tree/pnes",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "5928103",
@@ -6303,6 +6792,15 @@
           "asset": "cannonball_switch_build.zip",
           "name": "cannonball-nx-modern",
           "evidence": "exact title or explicitly labelled alias"
+        },
+        {
+          "repo": "rsn8887/cannonball",
+          "title": "",
+          "source": "https://github.com/rsn8887/cannonball",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -6348,12 +6846,12 @@
       "candidates": [
         {
           "repo": "RetroGamer02/raptor-consoles",
-          "title": "Raptor: Call of the Shadows",
-          "source": "switch-ports-daily.json",
+          "title": "",
+          "source": "https://github.com/RetroGamer02/raptor-consoles",
           "marker": "",
-          "asset": "raptor-nx.nro",
+          "asset": "",
           "name": "",
-          "evidence": "named title component"
+          "evidence": "reviewed upstream"
         }
       ]
     },
@@ -6361,8 +6859,18 @@
       "topic_id": "5883927",
       "title": "AX Chip8 interpreter (RCA Studio II etc) for Nintendo Switch + 66 games [NSP][ENG]",
       "version": "1.0",
-      "state": "no_index_match",
-      "candidates": []
+      "state": "discovery_candidates",
+      "candidates": [
+        {
+          "repo": "darkxex/AXChip8",
+          "title": "",
+          "source": "https://github.com/darkxex/AXChip8",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        }
+      ]
     },
     {
       "topic_id": "6505226",
@@ -6379,12 +6887,21 @@
       "candidates": [
         {
           "repo": "nzp-team/nzportable",
-          "title": "Nazi Zombies: Portable",
-          "source": "portzone-index.json",
-          "marker": "sdmc:/switch/nzportable/nzportable.nro",
-          "asset": "nzportable-switch.zip",
-          "name": "nzportable",
-          "evidence": "named title component"
+          "title": "",
+          "source": "https://github.com/nzp-team/nzportable",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
+        },
+        {
+          "repo": "nzp-team/quakespasm",
+          "title": "",
+          "source": "https://github.com/nzp-team/quakespasm",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "reviewed upstream"
         }
       ]
     },
