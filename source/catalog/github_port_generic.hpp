@@ -29,7 +29,8 @@ inline bool githubPortRuntimeShader(const std::string& relative) {
     if (!githubPortSafeRelative(relative)) return false;
     // DKSH is the native deko3d shader container. Release archives also
     // ship nested shader trees (e.g. lsfg/Performance) and named manifests.
-    if (githubPortEndsWith(path, ".dksh") || path == "data/shaders.pk3") return true;
+    if (githubPortEndsWith(path, ".dksh") || path == "data/shaders.pk3" ||
+        path == "data/01-es-shaders.zip") return true; // Taisei's published Switch shader archive.
     if (path.rfind("shaders/",0) == 0 &&
         (githubPortBasename(path) == "pipeline_list_release.txt" ||
          githubPortEndsWith(path, "_variants_release.txt"))) return true;

@@ -68,6 +68,7 @@ struct LibraryItem {
     bool isPort = false;
     std::string homebrewPackage;
     bool portMissingDownload = false;
+    bool portGitHubRelease = false;
     catalog::PortUpdateStatus portUpdateStatus = catalog::PortUpdateStatus::VersionUnavailable;
     std::string portKey;
     std::string portVariant;

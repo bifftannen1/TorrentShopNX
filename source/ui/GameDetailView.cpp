@@ -1,4 +1,5 @@
 #include "GameDetailView.hpp"
+#include "../catalog/github_port_preview.hpp"
 #include "CatalogView.hpp"
 #include "CollectionGamesView.hpp"
 #include "CompanionInstallDialog.hpp"
@@ -122,14 +123,16 @@ public:
                              brls::Button* btnFavorite,
                              brls::Button* btnQr,
                              brls::Button* btnModCd = nullptr,
-                             brls::Button* btnModKit = nullptr)
+                             brls::Button* btnModKit = nullptr,
+                             brls::Button* btnGitHubUpdate = nullptr)
         : targetScroll_(targetScroll),
           btnDownload_(btnDownload),
           btnVersion_(btnVersion),
           btnFavorite_(btnFavorite),
           btnQr_(btnQr),
           btnModCd_(btnModCd),
-          btnModKit_(btnModKit) {
+          btnModKit_(btnModKit),
+          btnGitHubUpdate_(btnGitHubUpdate) {
         setHeight(0);
         setWidth(0);
     }
@@ -146,7 +149,8 @@ public:
                               currentFocus != btnFavorite_ &&
                               currentFocus != btnQr_ &&
                               currentFocus != btnModCd_ &&
-                              currentFocus != btnModKit_);
+                              currentFocus != btnModKit_ &&
+                              currentFocus != btnGitHubUpdate_);
                               
         if (inRightColumn) {
             auto& state = brls::Application::getControllerState();
@@ -196,6 +200,7 @@ private:
     brls::Button* btnQr_;
     brls::Button* btnModCd_;
     brls::Button* btnModKit_;
+    brls::Button* btnGitHubUpdate_;
 };
 
 GameDetailView::GameDetailView(const Game& game, const std::string& retro_console_id)
@@ -240,7 +245,8 @@ void GameDetailView::rebuildMetaBox() {
         addMeta("app/detail_meta/added", util::formatMetadataDate(
             util::metadataDateFromTimestamp(statsData->registered_at), locale));
     }
-    addMeta("app/detail_meta/version", catalog::versionLabel(game_.version, game_.update_version));
+    addMeta((isHomebrewGame(game_) || isHomebrewPort(game_)) ? "app/library/available" : "app/detail_meta/version",
+            catalog::versionLabel(game_.version, game_.update_version));
     // Keep complete interface/text language and any catalog-provided notes visible,
     // enriched with any extra languages discovered from TitleDB.
     std::string ifaceDisplay = util::isPlaceholderValue(activeIface) ? std::string() : activeIface;
@@ -722,6 +728,11 @@ void GameDetailView::onContentAvailable() {
         });
     }
 
+    btnGitHubUpdate->registerClickAction([this](brls::View*) {
+        ui::startGitHubPortUpdate(game_);
+        return true;
+    });
+
     btnDownload->registerClickAction([this, isPortRelease](brls::View* view) {
         if (isPcRelease_) {
             auto* dialog = new brls::Dialog(cleanTitle(game_.title));
@@ -894,7 +905,7 @@ void GameDetailView::onContentAvailable() {
     // Update initial button state
     updateFavoriteButton();
 
-    ScrollAndFocusController* scrollController = new ScrollAndFocusController(scroll, btnDownload, btnVersion, btnFavorite, btnQr, btnModCd, btnModKit);
+    ScrollAndFocusController* scrollController = new ScrollAndFocusController(scroll, btnDownload, btnVersion, btnFavorite, btnQr, btnModCd, btnModKit, btnGitHubUpdate);
     contentBox->addView(scrollController);
 
     // Configure scroll container navigation and actions to always allow returning to action buttons
@@ -1030,7 +1041,49 @@ void GameDetailView::checkInstalled() {
     });
 }
 
+void GameDetailView::updateGitHubPreview(const installer::InstalledPort& port, bool installed) {
+    const std::string installedVersion = installed ? (port.github_tag.empty() ? port.version : port.github_tag) : std::string{};
+    const std::string key = game_.topic_id + "|" + game_.version + "|" + installedVersion + "|" + port.github_repo;
+    if (githubPreviewKey_ == key) return;
+    githubPreviewKey_ = key;
+    githubPreviewPanel->setVisibility(brls::Visibility::VISIBLE);
+    githubPreviewPanel->setBackgroundColor(ThemeManager::instance().getCardBgColor());
+    githubPreviewPanel->setBorderThickness(1.0f);
+    githubPreviewPanel->setBorderColor(ThemeManager::instance().getCardBorderColor());
+    githubPreviewTitle->setText("Checking GitHub release...");
+    githubPreviewTitle->setTextColor(style::textSecondary());
+    githubPreviewDetails->setSingleLine(false);
+    githubPreviewDetails->setIsWrapping(true);
+    githubPreviewDetails->setText("Looking for the latest upstream version.");
+    auto alive = alive_;
+    const auto game = game_;
+    const auto repo = port.github_repo;
+    brls::async([this, alive, game, repo, installedVersion, key]() {
+        const auto result = catalog::checkGitHubPortPreview(game.topic_id, game.title, game.version, installedVersion, repo);
+        brls::sync([this, alive, result, key]() {
+            if (!alive || !*alive || githubPreviewKey_ != key) return;
+            using State = catalog::GitHubPortPreview::State;
+            std::string heading;
+            NVGcolor color = style::textSecondary();
+            switch (result.state) {
+                case State::ReviewedUpdate: heading = "GitHub update available"; color = style::stateWarn(); break;
+                case State::Newer: heading = "Newer GitHub release"; color = style::stateWarn(); break;
+                case State::Same: heading = "Matches latest GitHub release"; color = style::stateOk(); break;
+                case State::Older: heading = "GitHub release is older"; break;
+                case State::Review: heading = "GitHub release needs review"; color = style::stateWarn(); break;
+                case State::Unavailable: heading = "GitHub release unavailable"; break;
+                case State::Unknown: heading = "GitHub source not identified"; break;
+            }
+            if (!result.latest.empty()) heading += "  " + result.latest;
+            githubPreviewTitle->setText(heading);
+            githubPreviewTitle->setTextColor(color);
+            githubPreviewDetails->setText((result.repo.empty() ? std::string{} : result.repo + "  |  ") + result.explanation);
+        });
+    });
+}
+
 void GameDetailView::applyPortInstalledState(const installer::InstalledPort& port, bool installed) {
+    updateGitHubPreview(port, installed);
     if (installedBadge_) {
         badgesBox->removeView(installedBadge_);
         installedBadge_ = nullptr;
@@ -1039,6 +1092,9 @@ void GameDetailView::applyPortInstalledState(const installer::InstalledPort& por
     portInstalledVariant_ = installed ? port.variant_title : "";
     portInstalledAt_ = installed ? port.installed_at : 0;
     portUpdateStatus_ = catalog::PortUpdateStatus::VersionUnavailable;
+    const bool githubAvailable = installed && ui::hasGitHubPortUpdate(game_);
+    btnGitHubUpdate->setVisibility(githubAvailable ? brls::Visibility::VISIBLE : brls::Visibility::GONE);
+    updateNavigationRoutes();
     if (!installed) {
         btnDownload->setText("app/detail/download_btn"_i18n);
         btnDownload->setStyle(&brls::BUTTONSTYLE_PRIMARY);
@@ -1047,7 +1103,8 @@ void GameDetailView::applyPortInstalledState(const installer::InstalledPort& por
     portUpdateStatus_ = port.topic_id.empty() ? catalog::PortUpdateStatus::VersionUnavailable
                                              : catalog::compareInstallablePortRelease(port, game_);
     const bool actionable = portUpdateNeedsReview(portUpdateStatus_);
-    const bool current = portUpdateStatus_ == catalog::PortUpdateStatus::UpToDate;
+    const bool current = portUpdateStatus_ == catalog::PortUpdateStatus::UpToDate ||
+                         portUpdateStatus_ == catalog::PortUpdateStatus::Older;
     const NVGcolor color = actionable ? style::stateWarn() : (current ? style::stateOk() : style::textSecondary());
     installedBadge_ = new brls::Box();
     installedBadge_->setPadding(5, 10, 5, 10);
@@ -1059,8 +1116,12 @@ void GameDetailView::applyPortInstalledState(const installer::InstalledPort& por
     auto* label = new brls::Label();
     label->setFontSize(14);
     label->setTextColor(color);
-    label->setText(brls::getStr("app/ports/installed_release", port.version.empty() ? "—" : port.version) +
-                   " • " + portUpdateStatusText(portUpdateStatus_));
+    const std::string installedVersion = port.version.empty() ? "—" : port.version;
+    std::string releaseLabel = !port.github_tag.empty()
+        ? "Installed (GitHub): " + installedVersion : brls::getStr("app/ports/installed_release", installedVersion);
+    if (!game_.version.empty()) releaseLabel += " • Store: " + game_.version;
+    if (actionable || game_.version.empty()) releaseLabel += " • " + portUpdateStatusText(portUpdateStatus_);
+    label->setText(releaseLabel);
     installedBadge_->addView(label);
     attachBadgeTap(installedBadge_, []() { brls::Application::pushActivity(new LibraryView()); });
     badgesBox->addView(installedBadge_, 0);
@@ -1070,7 +1131,7 @@ void GameDetailView::applyPortInstalledState(const installer::InstalledPort& por
     } else if (portUpdateStatus_ == catalog::PortUpdateStatus::ReleaseChanged) {
         btnDownload->setText("app/ports/review_update_btn"_i18n);
     } else {
-        btnDownload->setText("app/ports/installed_btn"_i18n);
+        btnDownload->setText(githubAvailable ? "Manage installed port" : "app/ports/installed_btn"_i18n);
     }
     btnDownload->setStyle(actionable ? &brls::BUTTONSTYLE_PRIMARY : &BUTTONSTYLE_INSTALLED);
 }
@@ -1273,7 +1334,14 @@ void GameDetailView::updateNavigationRoutes() {
     brls::View* rightTarget = static_cast<brls::View*>(scroll);
     const bool hasVersionBtn = (btnVersion && btnVersion->getVisibility() == brls::Visibility::VISIBLE);
 
-    if (hasVersionBtn) {
+    if (btnGitHubUpdate && btnGitHubUpdate->getVisibility() == brls::Visibility::VISIBLE) {
+        btnDownload->setCustomNavigationRoute(brls::FocusDirection::DOWN, btnGitHubUpdate);
+        btnGitHubUpdate->setCustomNavigationRoute(brls::FocusDirection::UP, btnDownload);
+        btnGitHubUpdate->setCustomNavigationRoute(brls::FocusDirection::DOWN, btnFavorite);
+        btnGitHubUpdate->setCustomNavigationRoute(brls::FocusDirection::RIGHT, rightTarget);
+        btnFavorite->setCustomNavigationRoute(brls::FocusDirection::UP, btnGitHubUpdate);
+        btnQr->setCustomNavigationRoute(brls::FocusDirection::UP, btnGitHubUpdate);
+    } else if (hasVersionBtn) {
         btnDownload->setCustomNavigationRoute(brls::FocusDirection::DOWN, btnVersion);
         btnVersion->setCustomNavigationRoute(brls::FocusDirection::UP, btnDownload);
         btnVersion->setCustomNavigationRoute(brls::FocusDirection::DOWN, btnFavorite);

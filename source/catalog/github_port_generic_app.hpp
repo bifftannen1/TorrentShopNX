@@ -34,9 +34,9 @@ inline std::vector<std::string> registeredGitHubPortNros(const installer::Instal
 struct GitHubPortPreparation {
     GitHubPortSource source;
     GitHubPortReleaseAsset newAsset;
-    GitHubPortInventory newInventory;
+    GitHubPortInventory newInventory, originalInventory;
     GitHubPortDiff diff;
-    std::string version, installedNro, directory, download, error;
+    std::string version, originalVersion, installedNro, installedDigest, directory, download, error;
     std::vector<std::string> externalAssets;
     std::vector<std::string> candidateRepos;
     std::vector<std::string> retainedRemoved, preservedConfigs;
@@ -45,6 +45,7 @@ struct GitHubPortPreparation {
     std::vector<GitHubPortRemoval> removals;
     std::vector<std::string> temporaryFiles, temporaryDirectories;
     bool ready = false;
+    bool latestTagMatches = false;
     bool independentProgram = false;
     bool externalAssetsCompatible = false;
     bool rebuildShadersOnLaunch = false;
@@ -97,9 +98,13 @@ inline std::string githubPortJsonString(const nlohmann::json& j, const char* key
 
 inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledPort& port, const std::string& explicitRepo,
                                                       const std::string& originalPath, const std::string& replacementPath,
-                                                      const std::string& verifyPath, const std::string& explicitTag = {}, const std::string& selectedProgram = {}) {
+                                                      const std::string& verifyPath, const std::string& explicitTag = {}, const std::string& selectedProgram = {},
+                                                      const std::function<void(const std::string&)>& progress = {},
+                                                      const std::atomic<bool>* cancelFlag = nullptr) {
     GitHubPortPreparation plan;
     auto fail = [&](const std::string& error) { plan.error = error; return plan; };
+    auto stage = [&](const std::string& text) { if (progress) progress(text); };
+    stage("Identifying installed executable and upstream repository");
     const auto allNros = registeredGitHubPortNros(port);
     if (allNros.empty()) return fail("No registered NRO to verify");
     std::vector<std::string> nros = allNros;
@@ -112,6 +117,7 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     const auto state = port.github_programs.find(nros.front());
     std::string installedHash;
     if (!util::hashFile(nros.front(), &installedHash, nullptr)) return fail("Cannot hash installed NRO");
+    plan.installedDigest = installedHash;
     std::ifstream hints("romfs:/ports/github-upstream-release-pairs.json",std::ios::binary);
 #ifndef __SWITCH__
     if (!hints) hints.open("resources/ports/github-upstream-release-pairs.json",std::ios::binary);
@@ -123,7 +129,24 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     if (preferred.empty()) preferred = githubPortReviewedRepo(hintData,port.topic_id,port.version,
                                                                githubPortBasename(nros.front()),installedHash);
     net::HttpClient http;
+    http.setCancelFlag(cancelFlag);
     http.setMaxResponseBytes(8 * 1024 * 1024);
+    auto download = [&](const std::string& url, const std::string& path, const std::string& label) {
+        stage(label);
+        int lastPercent = -5;
+        http.setProgressCallback([&](int64_t total, int64_t done) {
+            if (total <= 0 || done < 0) return;
+            const int percent = static_cast<int>(std::min(100.0, 100.0 * static_cast<double>(done) / static_cast<double>(total)));
+            if (percent >= lastPercent + 5 || percent == 100) {
+                if (percent == lastPercent) return;
+                lastPercent = percent;
+                stage(label + " (" + std::to_string(percent) + "%)");
+            }
+        });
+        const bool ok = http.downloadToFile(url, path, cancelFlag, 1800);
+        http.setProgressCallback(nullptr);
+        return ok;
+    };
     auto index = http.httpGet(GitHubPortIndexUrl);
     auto sources = index.status_code == 200
         ? githubPortSources(nlohmann::json::parse(index.body, nullptr, false)) : std::vector<GitHubPortSource>{};
@@ -183,6 +206,7 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     if (hint && explicitTag.empty() && programTag.empty() && port.github_tag.empty())
         installedTag = hint->oldTag;
     const auto api = "https://api.github.com/repos/" + plan.source.repo + "/releases";
+    stage("Checking GitHub release history");
     const auto latestResponse = http.httpGet(api + "/latest");
     const auto latest = nlohmann::json::parse(latestResponse.body, nullptr, false);
     plan.version = githubPortJsonString(latest, "tag_name");
@@ -242,7 +266,9 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
         }
     }
     if (matchesOld != 1) return fail("Cannot identify exactly one original GitHub release for " + installedTag);
-    if (githubPortJsonString(original,"tag_name") == plan.version) {
+    plan.originalVersion = githubPortJsonString(original,"tag_name");
+    if (plan.originalVersion == plan.version) {
+        plan.latestTagMatches = true;
         if (githubPortReleaseMatchesInstalledNro(latest, plan.source, nro, installedHash))
             return fail("Installed NRO matches latest published release: " + plan.version + ". Companion files have not been compared.");
         return fail("Recorded tag matches latest release: " + plan.version + ". Installed archive identity has not been verified.");
@@ -268,8 +294,9 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
         return fail("Insufficient or unknown SD storage for release comparison");
     plan.newAsset = *newAsset;
     plan.download = replacementPath;
-    if (!http.downloadToFile(oldAsset->url, originalPath, nullptr, 1800) ||
-        !http.downloadToFile(newAsset->url, replacementPath, nullptr, 1800)) return fail("Cannot download both upstream release assets");
+    if (!download(oldAsset->url, originalPath, "Downloading original release")) return fail("Cannot download original GitHub release");
+    if (!download(newAsset->url, replacementPath, "Downloading latest release")) return fail("Cannot download latest GitHub release");
+    stage("Comparing executable, shaders and bundled assets");
     std::string oldPayload = originalPath, newPayload = replacementPath;
     const bool old7z = githubPortEndsWith(githubPortLower(oldAsset->name),".7z");
     const bool new7z = githubPortEndsWith(githubPortLower(newAsset->name),".7z");
@@ -445,8 +472,11 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
         if (asset == newShaders.end()) continue;
         const auto temporary = replacementPath + ".shader-" + std::to_string(plan.companions.size());
         plan.companions.push_back({path, temporary, asset->second.digest});
-        if (!http.downloadToFile(asset->second.url, temporary, nullptr, 1800)) return fail("Shader companion download failed: " + path);
+        if (!download(asset->second.url, temporary, "Downloading shader companion")) return fail("Shader companion download failed: " + path);
     }
+    if (cancelFlag && cancelFlag->load()) return fail("GitHub update check cancelled");
+    plan.originalInventory = std::move(oldInventory);
+    stage("Compatibility checks complete");
     plan.ready = true;
     return plan;
 }
@@ -454,6 +484,13 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
 inline bool applyPreparedGitHubPortUpdate(const GitHubPortPreparation& plan, const installer::InstalledPort& port,
                                           std::vector<std::string>& written, std::string& error) {
     if (!plan.ready) { error = "Update has not passed compatibility checks"; return false; }
+    // The user may leave the review dialog open before choosing to install.
+    // Revalidate the live package before applying the prepared transaction.
+    std::string liveDigest;
+    if (!util::hashFile(plan.installedNro, &liveDigest, nullptr) || liveDigest != plan.installedDigest) {
+        error = "Installed executable changed after checking the update"; return false;
+    }
+    if (!githubPortVerifyPackFiles(plan.directory, plan.originalInventory, plan.diff, error)) return false;
     const bool standalone = githubPortEndsWith(githubPortLower(plan.newAsset.name), ".nro");
     std::vector<std::string> archiveFiles;
     for (const auto& path : plan.diff.replacements)

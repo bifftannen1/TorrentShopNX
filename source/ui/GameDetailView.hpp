@@ -34,6 +34,7 @@ private:
     // `appId`: the release's game that is installed (a multi-game release holds several)
     void applyInstalledState(const util::InstalledGameInfo& info, uint64_t appId);
     void applyPortInstalledState(const installer::InstalledPort& port, bool installed);
+    void updateGitHubPreview(const installer::InstalledPort& port, bool installed);
     void updateModButtons(uint64_t appId = 0);
     void updateNavigationRoutes();
     void rebuildMetaBox();
@@ -54,6 +55,7 @@ private:
     brls::Box* installedBadge_ = nullptr;
     catalog::PortUpdateStatus portUpdateStatus_ = catalog::PortUpdateStatus::VersionUnavailable;
     std::string portInstalledVersion_;
+    std::string githubPreviewKey_;
     std::string portInstalledVariant_;
     std::time_t portInstalledAt_ = 0;
     uint64_t resolvedAppId_ = 0;
@@ -66,6 +68,9 @@ private:
     BRLS_BIND(brls::Box, badgesBox, "badgesBox");
     BRLS_BIND(brls::Box, coverFrame, "coverFrame");
     BRLS_BIND(brls::Box, metaBox, "metaBox");
+    BRLS_BIND(brls::Box, githubPreviewPanel, "githubPreviewPanel");
+    BRLS_BIND(brls::Label, githubPreviewTitle, "githubPreviewTitle");
+    BRLS_BIND(brls::Label, githubPreviewDetails, "githubPreviewDetails");
     BRLS_BIND(brls::Label, description, "description");
     BRLS_BIND(brls::Label, descriptionHeader, "descriptionHeader");
     BRLS_BIND(brls::Box, screenshotsContainer, "screenshotsContainer");
@@ -73,6 +78,7 @@ private:
     BRLS_BIND(brls::HScrollingFrame, screenshotsScroll, "screenshotsScroll");
     BRLS_BIND(brls::Button, btnDownload, "btnDownload");
     BRLS_BIND(brls::Button, btnVersion, "btnVersion");
+    BRLS_BIND(brls::Button, btnGitHubUpdate, "btnGitHubUpdate");
     BRLS_BIND(brls::Button, btnQr, "btnQr");
     BRLS_BIND(brls::Button, btnFavorite, "btnFavorite");
     BRLS_BIND(brls::Button, btnModCd, "btnModCd");

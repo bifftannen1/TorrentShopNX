@@ -1046,6 +1046,7 @@ static std::string formatLibrarySubtitle(const LibraryItem& item) {
         std::string line = brls::getStr("app/ports/library_line", std::to_string(item.portFiles));
         if (item.totalSizeBytes > 0) line += " • " + util::formatFileSize(item.totalSizeBytes, 1);
         if (!item.portVariant.empty()) line += " • " + item.portVariant;
+        if (item.portGitHubRelease) line += " • " + "app/ports/github_release_label"_i18n;
         return line;
     }
     char tidBuf[32];
@@ -2047,6 +2048,7 @@ void LibraryView::scanForUpdates() {
                 LibraryItem it;
                 it.isPort = true;
                 it.portKey = p.key;
+                it.portGitHubRelease = !p.github_tag.empty() || !p.github_programs.empty();
                 it.portVariant = p.variant_title;
                 it.portInstalledAt = p.installed_at;
                 it.portForwarders = p.forwarder_tids;
@@ -2793,6 +2795,7 @@ brls::RecyclerCell* LibraryView::LibraryDataSource::cellForRow(brls::RecyclerFra
 
     const auto& item = parent_->sections_[index.section].items[index.row];
 
+    if (cell->statusBadge) cell->statusBadge->setFontSize(13);
     if (!cell->title || !cell->titleId || !cell->currentVersion || !cell->latestVersion || !cell->statusBadge || !cell->statusBox || !cell->cover) {
         brls::Logger::error("LibraryDataSource: one or more cell child views are NULL!");
         return cell;
@@ -2860,7 +2863,11 @@ brls::RecyclerCell* LibraryView::LibraryDataSource::cellForRow(brls::RecyclerFra
             if (cell->modBadgeBox) cell->modBadgeBox->setVisibility(brls::Visibility::GONE);
             cell->currentVersion->setText(item.currentVersion);
             cell->latestVersion->setText(item.latestVersion);
-            cell->statusBadge->setText(item.portMissingDownload ? "app/library/badge_no_update_download"_i18n :
+            const bool githubUpdated = item.portGitHubRelease &&
+                (item.portUpdateStatus == catalog::PortUpdateStatus::Older || item.portUpdateStatus == catalog::PortUpdateStatus::UpToDate);
+            cell->statusBadge->setFontSize(githubUpdated ? 11 : 13);
+            cell->statusBadge->setText(githubUpdated ? "app/ports/github_update_installed_badge"_i18n :
+                                      item.portMissingDownload ? "app/library/badge_no_update_download"_i18n :
                                       item.portKey.empty() ? "app/ports/untracked_badge"_i18n
                                                                : portUpdateStatusText(item.portUpdateStatus));
             cell->statusBadge->setTextColor(nvgRGB(255, 255, 255));
@@ -2870,6 +2877,7 @@ brls::RecyclerCell* LibraryView::LibraryDataSource::cellForRow(brls::RecyclerFra
                 case catalog::PortUpdateStatus::ReleaseChanged:
                     cell->statusBox->setBackgroundColor(nvgRGB(230, 128, 0)); break;
                 case catalog::PortUpdateStatus::UpToDate:
+                case catalog::PortUpdateStatus::Older:
                     cell->statusBox->setBackgroundColor(nvgRGB(76, 175, 80)); break;
                 default:
                     cell->statusBox->setBackgroundColor(nvgRGB(120, 120, 120)); break;
@@ -2897,15 +2905,17 @@ brls::RecyclerCell* LibraryView::LibraryDataSource::cellForRow(brls::RecyclerFra
 
             const int currentSection = static_cast<int>(index.section);
             const int currentRow = index.row;
-            cell->registerClickAction([item](brls::View*) {
-                if (!item.portKey.empty() && (item.portMissingDownload || !item.game.magnet.empty()))
+            const bool githubAvailable = !item.portKey.empty() && ui::hasGitHubPortUpdate(item.game);
+            cell->registerClickAction([item, githubAvailable](brls::View*) {
+                if (!item.portKey.empty() && (githubAvailable || item.portMissingDownload || !item.game.magnet.empty()))
                     brls::Application::pushActivity(new GameDetailView(item.game));
                 return true;
             });
-            if (!item.portKey.empty() && !item.game.magnet.empty() && portUpdateNeedsReview(item.portUpdateStatus)) {
-                cell->registerAction("app/ports/review_update_btn"_i18n, brls::ControllerButton::BUTTON_X,
-                    [item](brls::View*) {
-                        brls::Application::pushActivity(new GameDetailView(item.game));
+            if (githubAvailable || (!item.portKey.empty() && !item.game.magnet.empty() && portUpdateNeedsReview(item.portUpdateStatus))) {
+                cell->registerAction(githubAvailable ? "GitHub update" : "app/ports/review_update_btn"_i18n, brls::ControllerButton::BUTTON_X,
+                    [item, githubAvailable](brls::View*) {
+                        if (githubAvailable) ui::startGitHubPortUpdate(item.game);
+                        else brls::Application::pushActivity(new GameDetailView(item.game));
                         return true;
                     });
             } else {

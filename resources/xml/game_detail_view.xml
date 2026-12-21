@@ -11,6 +11,8 @@
             <!-- Action: Download -->
             <brls:Button id="btnDownload" text="@i18n/app/detail/download_btn" width="280px" height="48px" marginTop="15" style="primary" />
 
+            <brls:Button id="btnGitHubUpdate" text="Check GitHub update" width="280px" height="42px" marginTop="10" fontSize="16" style="primary" visibility="gone" />
+
             <!-- Retro Version / Translation / Hack Selector -->
             <brls:Button id="btnVersion" width="280px" height="44px" marginTop="10" paddingLeft="8" paddingRight="8" singleLine="true" fontSize="12" visibility="gone" />
 
@@ -34,6 +36,11 @@
 
                 <!-- Badges (Genre & Lang) -->
                 <brls:Box id="badgesBox" width="auto" height="auto" axis="row" marginBottom="15" />
+
+                <brls:Box id="githubPreviewPanel" width="auto" height="auto" axis="column" padding="14" marginBottom="16" cornerRadius="10" visibility="gone">
+                    <brls:Label id="githubPreviewTitle" fontSize="19" marginBottom="6" singleLine="true" />
+                    <brls:Label id="githubPreviewDetails" fontSize="15" singleLine="false" />
+                </brls:Box>
 
                 <!-- Metadata Block -->
                 <!-- Characteristics: two columns of caption / value, filled in code -->

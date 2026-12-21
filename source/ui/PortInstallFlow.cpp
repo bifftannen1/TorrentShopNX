@@ -11,6 +11,7 @@
 #include <map>
 #include <memory>
 #include <set>
+#include <sstream>
 
 #include "DownloadUiManager.hpp"
 #include "DownloadsView.hpp"
@@ -280,82 +281,214 @@ const catalog::GitHubPortRecipe* findGitHubPort(const Game& game, installer::Ins
 
 namespace {
 std::string githubPortReport(const catalog::GitHubPortPreparation& plan) {
-    std::string result = plan.source.repo.empty() ? std::string{} : plan.source.repo + " " + plan.version + "\n";
+    std::string result;
+    if (!plan.source.repo.empty()) result += "GitHub: " + plan.source.repo + "\n";
+    if (!plan.originalVersion.empty()) result += "Installed: " + plan.originalVersion + "\n";
+    if (!plan.version.empty()) result += "Latest: " + plan.version + "\n";
     if (!plan.error.empty()) result += plan.error + "\n";
     auto append = [&](const char* label, const std::vector<std::string>& paths) {
         if (paths.empty()) return;
         result += std::string(label) + " (" + std::to_string(paths.size()) + ")\n";
-        for (size_t i = 0; i < std::min<size_t>(paths.size(), 4); ++i) result += paths[i] + "\n";
+        for (const auto& path : paths) result += path + "\n";
     };
-    append("Executable and runtime replacements", plan.diff.replacements);
-    append("Changed or added precompiled shaders", plan.diff.shaders);
-    append("Changed or added game/other assets", plan.diff.assets);
+    append("Files to install", plan.diff.replacements);
+    append("Shader packs, binaries and manifests", plan.diff.shaders);
+    append("Bundled assets", plan.diff.assets);
     append("Configuration changes", plan.diff.configurations);
-    append("Configurations preserved per upstream instructions", plan.preservedConfigs);
-    append("Removed release files requiring review", plan.diff.removed);
-    append("Verified obsolete package files to remove", plan.diff.deletions);
-    append("Optional files retained from earlier package", plan.retainedRemoved);
+    append("Configurations preserved", plan.preservedConfigs);
+    append("Removed release files needing review", plan.diff.removed);
+    append("Verified obsolete files to remove", plan.diff.deletions);
+    append("Optional files retained", plan.retainedRemoved);
     append("Files requiring separate migration", plan.diff.unmapped);
-    append(plan.externalAssetsCompatible ? "Existing assets preserved per upstream update instructions" :
-           "External installed assets needing compatibility review", plan.externalAssets);
+    append(plan.externalAssetsCompatible ? "Existing assets preserved" : "External assets needing compatibility review", plan.externalAssets);
     if (plan.rebuildShadersOnLaunch) result += "The port regenerates its shader cache on next launch.\n";
     if (!plan.compatibilitySource.empty()) result += plan.compatibilitySource + "\n";
     append("Upstream discovery candidates", plan.candidateRepos);
     return result;
 }
 
+struct GitHubProgressUi {
+    brls::Dialog* dialog = nullptr;
+    brls::Label* stage = nullptr;
+    std::atomic<bool> cancelled{false};
+};
+
+std::shared_ptr<GitHubProgressUi> showGitHubProgress(const std::string& heading, const std::string& stage, bool cancelable = false) {
+    auto ui = std::make_shared<GitHubProgressUi>();
+    auto* box = new brls::Box(brls::Axis::COLUMN);
+    box->setWidth(kDialogWidth);
+    box->setPadding(32, 36, 32, 36);
+    box->setAlignItems(brls::AlignItems::CENTER);
+    auto* spinner = new brls::ProgressSpinner(brls::ProgressSpinnerSize::LARGE);
+    spinner->setWidth(56);
+    spinner->setHeight(56);
+    spinner->setMarginBottom(18);
+    box->addView(spinner);
+    auto* title = new brls::Label();
+    title->setText(heading);
+    title->setFontSize(24);
+    title->setMarginBottom(12);
+    box->addView(title);
+    ui->stage = new brls::Label();
+    ui->stage->setWidth(kDialogWidth - 80);
+    ui->stage->setSingleLine(false);
+    ui->stage->setIsWrapping(true);
+    ui->stage->setHorizontalAlign(brls::HorizontalAlign::CENTER);
+    ui->stage->setFontSize(18);
+    ui->stage->setText(stage);
+    box->addView(ui->stage);
+    brls::Button* cancel = nullptr;
+    if (cancelable) {
+        cancel = new brls::Button();
+        cancel->setText("Cancel check");
+        cancel->setWidth(300);
+        cancel->setHeight(42);
+        cancel->setMarginTop(22);
+        cancel->registerClickAction([weak = std::weak_ptr<GitHubProgressUi>(ui)](brls::View*) {
+            if (auto state = weak.lock()) {
+                state->cancelled.store(true);
+                if (state->stage) state->stage->setText("Cancelling check and cleaning up temporary files...");
+            }
+            return true;
+        });
+        box->addView(cancel);
+    }
+    ui->dialog = new brls::Dialog(box);
+    if (cancel) ui->dialog->setLastFocusedView(cancel);
+    ui->dialog->setCancelable(false);
+    ui->dialog->open();
+    return ui;
+}
+
+void cleanGitHubUpdate(const catalog::GitHubPortPreparation& plan) {
+    std::error_code ec;
+    for (const auto& companion : plan.companions) std::filesystem::remove(companion.download, ec);
+    for (const auto& file : plan.temporaryFiles) std::filesystem::remove(file, ec);
+    for (const auto& directory : plan.temporaryDirectories) std::filesystem::remove(directory, ec);
+    for (const auto* file : {"github-port-original.bin", "github-port-update.bin", "github-port-verify.nro"})
+        std::filesystem::remove(std::string(TSNX_CACHE_TMP) + "/" + file, ec);
+    githubUpdateRunning = false;
+}
+
+void showGitHubReport(const std::string& heading, const std::string& text,
+                      const std::string& actionLabel = "", std::function<void()> action = nullptr) {
+    std::vector<TextLine> lines{{heading, 24.0f, true}};
+    std::istringstream input(text);
+    std::string line;
+    while (std::getline(input, line)) if (!line.empty()) lines.push_back({line, 17.0f});
+    auto* scroll = new brls::ScrollingFrame();
+    scroll->setWidth(kDialogWidth);
+    scroll->setHeight(330);
+    scroll->setContentView(makeTextBox(lines));
+    auto* dialog = new brls::Dialog(scroll);
+    dialog->setCancelable(!action);
+    if (action) dialog->addButton(actionLabel, action);
+    else dialog->addButton("OK", []() {});
+    dialog->open();
+}
+
+void showPreparedGitHubUpdate(const installer::InstalledPort& port, const std::shared_ptr<catalog::GitHubPortPreparation>& plan);
+
+void showPreparedGitHubUpdate(const installer::InstalledPort& port, const std::shared_ptr<catalog::GitHubPortPreparation>& plan) {
+    const auto& diff = plan->diff;
+    std::vector<TextLine> lines{
+        {"Update ready", 25.0f, true},
+        {cleanTitle(port.title), 20.0f},
+        {plan->originalVersion + "  →  " + plan->version, 23.0f},
+        {plan->source.repo, 15.0f},
+        {std::to_string(diff.replacements.size()) + " files to install  ·  " + std::to_string(diff.shaders.size()) + " shader files  ·  " + std::to_string(diff.assets.size()) + " bundled assets", 17.0f},
+    };
+    if (!diff.deletions.empty()) lines.push_back({std::to_string(diff.deletions.size()) + " verified obsolete files to remove", 16.0f});
+    if (!diff.configurations.empty()) lines.push_back({std::to_string(diff.configurations.size()) + " configuration files to update", 16.0f});
+    if (plan->rebuildShadersOnLaunch) lines.push_back({"Shader cache will regenerate when the port launches.", 16.0f});
+    lines.push_back({"Release contents and installed files passed the compatibility checks.", 16.0f});
+    auto* dialog = new brls::Dialog(makeTextBox(lines));
+    dialog->setCancelable(false);
+    dialog->addButton("Install update", [port, plan]() {
+        auto progress = showGitHubProgress("Installing GitHub update", "Staging files, preserving existing data and recording the release");
+        brls::async([port, plan, progress]() {
+            std::vector<std::string> written;
+            std::string error;
+            const bool ok = catalog::applyPreparedGitHubPortUpdate(*plan, port, written, error);
+            cleanGitHubUpdate(*plan);
+            brls::sync([plan, progress, ok, written, error]() {
+                progress->stage = nullptr;
+                progress->dialog->close([plan, ok, written, error]() {
+                    if (ok) {
+                        showMessage("Update installed successfully\n" + plan->source.repo + "\n" + plan->originalVersion + "  →  " + plan->version + "\n" + std::to_string(written.size()) + " files installed. You can return to your library.");
+                    } else {
+                        showGitHubReport("Update installation failed", error);
+                    }
+                });
+            });
+        });
+    });
+    dialog->addButton("View changed files", [port, plan]() {
+        showGitHubReport("Release comparison", githubPortReport(*plan), "Back to update", [port, plan]() { showPreparedGitHubUpdate(port, plan); });
+    });
+    dialog->addButton("Cancel", [plan]() { cleanGitHubUpdate(*plan); });
+    dialog->open();
+}
+
 void startGenericGitHubPortUpdate(const Game& game, const std::string& repo, const std::string& tag, const std::string& program) {
     installer::InstalledPort port;
     auto& registry = installer::InstalledPorts::instance();
-    if (!registry.load(registry.keyFor(game.topic_id, game.title), port) ||
-        ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1) || g_uninstallRunning.load() || g_probeRunning.load() || githubUpdateRunning.exchange(true)) return;
-    brls::Application::notify("Comparing upstream GitHub releases...");
-    brls::async([game, port, repo, tag, program]() {
+    if (!registry.load(registry.keyFor(game.topic_id, game.title), port)) {
+        showMessage("This port is no longer registered as installed.");
+        return;
+    }
+    if (ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1) || g_uninstallRunning.load() || g_probeRunning.load() || githubUpdateRunning.exchange(true)) {
+        brls::Application::notify("Another port operation is in progress. Try again when it finishes.");
+        return;
+    }
+    auto progress = showGitHubProgress("Checking GitHub releases", "Finding the upstream repository. Large release archives can take several minutes.", true);
+    brls::async([game, port, repo, tag, program, progress]() {
         std::error_code ec;
         std::filesystem::create_directories(TSNX_CACHE_TMP, ec);
         const auto oldAsset = std::string(TSNX_CACHE_TMP) + "/github-port-original.bin";
         const auto newAsset = std::string(TSNX_CACHE_TMP) + "/github-port-update.bin";
         const auto scratch = std::string(TSNX_CACHE_TMP) + "/github-port-verify.nro";
-        catalog::GitHubPortPreparation plan;
-        if (ec) plan.error = "Cannot create temporary download directory";
-        else plan = catalog::prepareGitHubPortUpdate(port, repo, oldAsset, newAsset, scratch, tag, program);
-        std::string report = githubPortReport(plan);
-        if (plan.ready) {
-            std::vector<std::string> written;
-            std::string error;
-            if (catalog::applyPreparedGitHubPortUpdate(plan, port, written, error)) report = "GitHub update installed\n" + report;
-            else report = "GitHub update failed: " + error + "\n" + report;
-        }
-        for (const auto& companion : plan.companions) std::filesystem::remove(companion.download, ec);
-        for (const auto& file : plan.temporaryFiles) std::filesystem::remove(file,ec);
-        for (const auto& directory : plan.temporaryDirectories) std::filesystem::remove(directory,ec);
-        std::filesystem::remove(oldAsset, ec);
-        std::filesystem::remove(newAsset, ec);
-        std::filesystem::remove(scratch, ec);
-        githubUpdateRunning = false;
-        const auto candidates = plan.candidateRepos;
-        brls::sync([report, game, program, candidates]() {
-            if (candidates.size() < 2) { showMessage(report); return; }
-            showMessage(report,"Choose upstream", [game,program,candidates]() {
-                auto chosen = std::make_shared<int>(-1);
-                auto* dropdown = new brls::Dropdown("Choose GitHub project", candidates,
-                    [chosen](int selected) { *chosen = selected; },0,
-                    [game,program,candidates,chosen](int) {
-                        if (*chosen < 0 || static_cast<size_t>(*chosen) >= candidates.size()) return;
-                        const auto repo = candidates[*chosen];
-                        brls::sync([game,program,repo]() { startGenericGitHubPortUpdate(game,repo,{},program); });
-                    });
-                brls::Application::pushActivity(new brls::Activity(dropdown));
+        auto plan = std::make_shared<catalog::GitHubPortPreparation>();
+        if (ec) plan->error = "Cannot create temporary download directory";
+        else *plan = catalog::prepareGitHubPortUpdate(port, repo, oldAsset, newAsset, scratch, tag, program,
+            [progress](const std::string& stage) {
+                brls::sync([progress, stage]() { if (progress->stage && !progress->cancelled.load()) progress->stage->setText(stage); });
+            }, &progress->cancelled);
+        if (progress->cancelled.load()) plan->ready = false;
+        if (!plan->ready) cleanGitHubUpdate(*plan);
+        brls::sync([plan, port, game, program, progress]() {
+            progress->stage = nullptr;
+            progress->dialog->close([plan, port, game, program, progress]() {
+                if (progress->cancelled.load()) {
+                    if (plan->ready) cleanGitHubUpdate(*plan);
+                    brls::Application::notify("GitHub update check cancelled");
+                    return;
+                }
+                if (plan->ready) { showPreparedGitHubUpdate(port, plan); return; }
+                const auto candidates = plan->candidateRepos;
+                const std::string heading = plan->latestTagMatches ? "No newer GitHub release" : "Update needs review";
+                if (candidates.size() < 2) { showGitHubReport(heading, githubPortReport(*plan)); return; }
+                showMessage(heading + "\n" + plan->error, "Choose upstream", [game,program,candidates]() {
+                    auto chosen = std::make_shared<int>(-1);
+                    auto* dropdown = new brls::Dropdown("Choose GitHub project", candidates,
+                        [chosen](int selected) { *chosen = selected; },0,
+                        [game,program,candidates,chosen](int) {
+                            if (*chosen < 0 || static_cast<size_t>(*chosen) >= candidates.size()) return;
+                            const auto repo = candidates[*chosen];
+                            brls::sync([game,program,repo]() { startGenericGitHubPortUpdate(game,repo,{},program); });
+                        });
+                    brls::Application::pushActivity(new brls::Activity(dropdown));
+                });
             });
         });
     });
 }
 
 void showGenericGitHubPortProgram(const Game& game, const std::string& program) {
-    auto* dialog = new brls::Dialog("Check the installed port against its original and latest GitHub releases? Compatible executable, shader and bundled asset updates are installed automatically. Unverified asset migrations are reported for review.");
+    auto* dialog = new brls::Dialog(makeTextBox({{"GitHub updater", 25.0f, true}, {cleanTitle(game.title), 20.0f}, {"Check the upstream project for a newer release. The updater compares the executable, shader packs and bundled assets before you choose to install.", 18.0f}}));
     dialog->setCancelable(true);
-    dialog->addButton("Find upstream", [game, program]() { startGenericGitHubPortUpdate(game, {}, {}, program); });
-    dialog->addButton("Enter repository", [game, program]() {
+    dialog->addButton("Check for update", [game, program]() { startGenericGitHubPortUpdate(game, {}, {}, program); });
+    dialog->addButton("Choose repository manually", [game, program]() {
         installer::InstalledPort port;
         installer::InstalledPorts::instance().load(installer::InstalledPorts::keyFor(game.topic_id, game.title), port);
         const auto state = port.github_programs.find(program);
@@ -400,16 +533,21 @@ void startGitHubPortUpdate(const Game& game) {
     installer::InstalledPort port;
     std::string target;
     const auto* recipe = findGitHubPort(game, port, target);
-    if (githubUpdateRunning.load() || ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1)) return;
+    if (githubUpdateRunning.load() || ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1)) {
+        brls::Application::notify("Another port operation is in progress.");
+        return;
+    }
     if (!recipe || catalog::registeredGitHubPortNros(port).size() != 1) { showGenericGitHubPortOptions(game); return; }
-    auto* dialog = new brls::Dialog(std::string("Update from GitHub to ") + recipe->version +
-        "? This replaces the executable and the reviewed shader/configuration files." +
-        (*recipe->oldNroDigest ? std::string{} : " The original executable identity has not been verified by hash."));
+    auto* dialog = new brls::Dialog(makeTextBox({{"GitHub updater", 25.0f, true},
+        {cleanTitle(game.title), 20.0f},
+        {"Reviewed package: " + std::string(recipe->version), 18.0f},
+        {"Compare the original and latest release to review all detected changes, or install the reviewed package.", 17.0f}}));
     dialog->setCancelable(true);
-    dialog->addButton("Update", [port, target, recipe]() {
+    dialog->addButton("Compare releases", [game]() { showGenericGitHubPortOptions(game); });
+    dialog->addButton("Install reviewed package", [port, target, recipe]() {
         if (g_uninstallRunning.load() || g_probeRunning.load() || githubUpdateRunning.exchange(true)) return;
-        brls::Application::notify("Downloading GitHub port update...");
-        brls::async([port, target, recipe]() {
+        auto progress = showGitHubProgress("Installing reviewed package", "Checking GitHub and downloading the reviewed update");
+        brls::async([port, target, recipe, progress]() {
             std::string error;
             const std::string root = "https://github.com/" + std::string(recipe->repo) + "/releases/";
             const std::string url = root + "download/" + recipe->tag + "/" + recipe->asset;
@@ -438,14 +576,15 @@ void startGitHubPortUpdate(const Game& game) {
                 [&](const auto& paths) { return installer::InstalledPorts::instance().recordGitHubUpdate(port, recipe->version, paths, recipe->repo, recipe->tag); });
             std::filesystem::remove(download, ec);
             githubUpdateRunning = false;
-            brls::sync([ok, error]() {
-                auto* result = new brls::Dialog(ok ? "GitHub port update installed" : error);
-                result->addButton("OK", []() {});
-                result->open();
+            brls::sync([progress, ok, error]() {
+                progress->stage = nullptr;
+                progress->dialog->close([ok, error]() {
+                    if (ok) showMessage("GitHub update installed successfully");
+                    else showGitHubReport("Update installation failed", error);
+                });
             });
         });
     });
-    dialog->addButton("Compare releases", [game]() { showGenericGitHubPortOptions(game); });
     dialog->addButton("Cancel", []() {});
     dialog->open();
 }
@@ -591,7 +730,7 @@ std::string portUpdateStatusText(catalog::PortUpdateStatus status) {
         case catalog::PortUpdateStatus::CatalogUnavailable: return "app/library/badge_catalog_unavailable"_i18n;
         case catalog::PortUpdateStatus::NotInCatalog: return "app/library/badge_not_in_catalog"_i18n;
         case catalog::PortUpdateStatus::VersionUnavailable: return "app/library/badge_version_unavailable"_i18n;
-        case catalog::PortUpdateStatus::UpToDate: return "app/library/badge_uptodate"_i18n;
+        case catalog::PortUpdateStatus::UpToDate: return "app/ports/store_matches_badge"_i18n;
         case catalog::PortUpdateStatus::UpdateAvailable: return "app/library/badge_update"_i18n;
         case catalog::PortUpdateStatus::ReleaseChanged: return "app/ports/release_changed_badge"_i18n;
         case catalog::PortUpdateStatus::Older: return "app/ports/catalog_older_badge"_i18n;
