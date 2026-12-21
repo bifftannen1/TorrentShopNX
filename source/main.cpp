@@ -153,11 +153,10 @@ extern "C" {
         setInitialize();
         psmInitialize();
 
-        // Privileged services (hidsys, inss, lbl, nifm) are only available in Title Mode.
+        // Privileged services (hidsys, lbl, nifm) are only available in Title Mode.
         // Calling them in Applet Mode causes OS service permission failure and system crashes.
         if (!is_applet) {
             hidsysInitialize();
-            inssInitialize();
             nifmInitialize(NifmServiceType_User);
             lblInitialize();
         }
@@ -173,7 +172,6 @@ extern "C" {
             util::setBacklightOff(false);
             lblExit();
             nifmExit();
-            inssExit();
             hidsysExit();
         }
         psmExit();

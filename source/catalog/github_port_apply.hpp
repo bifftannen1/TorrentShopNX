@@ -2,6 +2,7 @@
 #include "github_port_recipe.hpp"
 #include "../utils/zip_reader.h"
 #include "../utils/hash_utils.h"
+#include "../utils/file_ops.h"
 #include <filesystem>
 #include <set>
 #include <functional>
@@ -47,9 +48,7 @@ inline bool applyGitHubPortAsset(const GitHubPortRecipe& recipe, const std::stri
     };
     if (recipe.files.empty()) {
         if (!stage(recipe.nro, [&](const std::string& out) {
-            fs::copy_file(download, out, ec);
-            if (ec) error = ec.message();
-            return !ec;
+            return util::copyFile(download, out, error);
         })) return rollback();
     } else {
         util::ZipReader zip;
@@ -80,9 +79,7 @@ inline bool applyGitHubPortAsset(const GitHubPortRecipe& recipe, const std::stri
             error = "Companion asset checksum mismatch: " + companion.relative; return rollback();
         }
         if (!stage(companion.relative, [&](const std::string& out) {
-            fs::copy_file(companion.download, out, ec);
-            if (ec) error = ec.message();
-            return !ec;
+            return util::copyFile(companion.download, out, error);
         })) return rollback();
     }
     for (const auto& removal : removals) {
