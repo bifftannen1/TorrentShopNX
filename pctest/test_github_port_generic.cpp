@@ -6,6 +6,18 @@
 using namespace catalog;
 int main(int argc, char** argv) {
     assert(githubPortRepoName("owner/repository"));
+    assert(githubPortPublisherMatches("XDASCATX", "xdascatx/DS2_switch"));
+    assert(githubPortPublisherMatches("Harbour Masters, RasulSin", "HarbourMasters/Shipwright"));
+    assert(!githubPortPublisherMatches("Unknown", "Unknown/project"));
+    assert(!githubPortPublisherMatches("XDASCATX-other", "XDASCATX/DS2_switch"));
+    const std::vector<GitHubPortSource> ds2Sources{{"hazevauks/MajulaRecomp", {}, {}, {}}, {"XDASCATX/DS2_switch", {}, {}, {}}};
+    assert(githubPortUniquePublisherRepo(ds2Sources, "XDASCATX") == "XDASCATX/DS2_switch");
+    const std::vector<GitHubPortSource> movedSources{{"NewOwner/project", {}, {}, {}, "OldOwner/project"}};
+    assert(githubPortUniquePublisherRepo(movedSources, "OldOwner") == "NewOwner/project");
+    const std::vector<GitHubPortSource> releaseAuthors{{"DifferentOwner/project", {}, {}, {}, {}, {"ListedPublisher"}}};
+    assert(githubPortUniquePublisherRepo(releaseAuthors, "ListedPublisher") == "DifferentOwner/project");
+    const std::vector<GitHubPortSource> bundleSources{{"Author/game1", {}, {}, {}}, {"Author/game2", {}, {}, {}}};
+    assert(githubPortUniquePublisherRepo(bundleSources, "Author").empty());
     assert(!githubPortRepoName("owner/../repository"));
     assert(!githubPortRepoName("https://evil/repo"));
     assert(!githubPortSafeRelative("shaders/../game_root/file"));
@@ -103,7 +115,7 @@ int main(int argc, char** argv) {
         std::ifstream in(argv[2]);
         const auto ledger = nlohmann::json::parse(in);
         std::set<std::string> topics;
-        size_t matched = 0;
+        size_t matched = 0, publisherMatched = 0;
         for (const auto& entry : ledger.at("entries")) {
             const auto topic = entry.at("topic_id").get<std::string>();
             assert(topics.insert(topic).second);
@@ -111,9 +123,16 @@ int main(int argc, char** argv) {
             assert(candidates.size() == entry.at("candidates").size());
             for (const auto& candidate : candidates) assert(githubPortRepoName(candidate.repo));
             if (!candidates.empty()) ++matched;
+            const auto publisher = githubPortLedgerPublisher(ledger, topic);
+            assert(publisher == githubPortSourceString(entry, "publisher"));
+            const auto preferred = githubPortUniquePublisherRepo(candidates, publisher);
+            if (!preferred.empty()) ++publisherMatched;
+            if (topic == "6928209") assert(preferred == "XDASCATX/DS2_switch");
+            if (topic == "6919329") assert(preferred == "antoxa2584x/nfsc-sw");
+            if (topic == "6918569") assert(preferred == "fildicio/jak-project-nx");
         }
         assert(topics.size() == ledger.at("catalog_entries").get<size_t>());
-        std::cout << "Ledger: " << topics.size() << " unique topics, " << matched << " with candidates\n";
+        std::cout << "Ledger: " << topics.size() << " unique topics, " << matched << " with candidates, " << publisherMatched << " unique publisher-selected repositories\n";
     } else if (argc == 2) {
         std::ifstream in(argv[1]);
         const auto sources = githubPortSources(nlohmann::json::parse(in));

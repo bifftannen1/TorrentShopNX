@@ -3,6 +3,7 @@
 #include "github_port_generic.hpp"
 #include "port_version.hpp"
 #include <borealis/extern/nlohmann/json.hpp>
+#include <cctype>
 
 namespace catalog {
 
@@ -11,6 +12,9 @@ struct GitHubPortSource {
     std::string marker;
     std::string asset;
     std::string title;
+    std::string formerRepo{}; // Authoritative GitHub redirect, if the repository moved.
+    std::vector<std::string> releaseAuthors{};
+    std::string publisherAlias{}; // Independently verified GitHub display name.
 };
 
 inline std::string githubPortRepoFromInput(std::string value) {
@@ -34,6 +38,71 @@ inline std::string githubPortProjectRepo(const std::string& value) {
 
 inline std::string githubPortSourceString(const nlohmann::json& item, const char* key) {
     return item.is_object() && item.contains(key) && item[key].is_string() ? item[key].get<std::string>() : std::string{};
+}
+
+// Catalog publisher names identify the port author. Match whole handles or
+// organization names only, and keep multiple repositories by the same author
+// available for file verification rather than choosing an unrelated project.
+inline std::string githubPortPublisherKey(std::string value) {
+    value = githubPortLower(value);
+    value.erase(std::remove_if(value.begin(), value.end(), [](unsigned char c) { return std::isspace(c); }), value.end());
+    if (!value.empty() && value.front() == '@') value.erase(0, 1);
+    return value;
+}
+
+inline bool githubPortPublisherMatchesName(const std::string& publisher, const std::string& name) {
+    const auto identity = githubPortPublisherKey(name);
+    if (identity.empty() || identity == "unknown") return false;
+    size_t pos = 0;
+    while (pos < publisher.size()) {
+        const auto end = publisher.find_first_of(",;", pos);
+        if (githubPortPublisherKey(publisher.substr(pos, end == std::string::npos ? end : end - pos)) == identity) return true;
+        if (end == std::string::npos) break;
+        pos = end + 1;
+    }
+    return false;
+}
+
+inline bool githubPortPublisherMatches(const std::string& publisher, const std::string& repo) {
+    return githubPortRepoName(repo) && (githubPortPublisherMatchesName(publisher, repo.substr(0, repo.find('/'))) ||
+                                       githubPortPublisherMatchesName(publisher, repo));
+}
+
+inline std::string githubPortCanonicalRepo(const nlohmann::json& root, const std::string& repo) {
+    if (!root.is_object() || !root.contains("repository_redirects") || !root["repository_redirects"].is_object()) return repo;
+    const auto canonical = githubPortSourceString(root["repository_redirects"], githubPortLower(repo).c_str());
+    return githubPortRepoName(canonical) ? canonical : repo;
+}
+
+inline std::string githubPortLedgerPublisher(const nlohmann::json& root, const std::string& topic) {
+    if (!root.is_object() || !root.contains("entries") || !root["entries"].is_array()) return {};
+    for (const auto& entry : root["entries"])
+        if (githubPortSourceString(entry, "topic_id") == topic) return githubPortSourceString(entry, "publisher");
+    return {};
+}
+
+inline std::vector<GitHubPortSource> githubPortPublisherSources(const std::vector<GitHubPortSource>& sources,
+                                                                 const std::string& publisher) {
+    std::vector<GitHubPortSource> result;
+    for (const auto& source : sources) {
+        const bool authored = std::any_of(source.releaseAuthors.begin(), source.releaseAuthors.end(), [&](const std::string& author) {
+            return githubPortPublisherMatchesName(publisher, author);
+        });
+        if (authored || githubPortPublisherMatches(publisher, source.repo) ||
+            githubPortPublisherMatches(publisher, source.formerRepo) || githubPortPublisherMatchesName(publisher, source.publisherAlias))
+            result.push_back(source);
+    }
+    return result;
+}
+
+inline std::string githubPortUniquePublisherRepo(const std::vector<GitHubPortSource>& sources,
+                                                 const std::string& publisher) {
+    std::string repo;
+    for (const auto& source : githubPortPublisherSources(sources, publisher)) {
+        if (!repo.empty() && githubPortLower(repo) != githubPortLower(source.repo)) return {};
+        repo = source.repo;
+    }
+    return repo;
 }
 
 struct GitHubPortReleaseHint {
@@ -234,8 +303,13 @@ inline std::vector<GitHubPortSource> githubPortLedgerSources(const nlohmann::jso
         if (githubPortSourceString(entry,"topic_id") != topic || !entry.contains("candidates") || !entry["candidates"].is_array()) continue;
         for (const auto& item : entry["candidates"]) {
             GitHubPortSource source{githubPortRepoFromInput(githubPortSourceString(item,"repo")),
-                githubPortSourceString(item,"marker"),githubPortSourceString(item,"asset"),githubPortSourceString(item,"title")};
+                githubPortSourceString(item,"marker"),githubPortSourceString(item,"asset"),githubPortSourceString(item,"title"),
+                githubPortSourceString(item,"former_repo")};
             if (source.repo.empty()) continue;
+            source.publisherAlias = githubPortSourceString(item, "publisher_alias");
+            if (item.contains("release_authors") && item["release_authors"].is_array())
+                for (const auto& author : item["release_authors"])
+                    if (author.is_string()) source.releaseAuthors.push_back(author.get<std::string>());
             if (!source.marker.empty() && source.marker.front() == '/') source.marker = "sdmc:" + source.marker;
             if (source.marker.rfind("sdmc:/",0) != 0 || !githubPortSafeRelative(source.marker.substr(6))) source.marker.clear();
             if (!githubPortSafeRelative(source.asset) || source.asset.find('/') != std::string::npos) source.asset.clear();

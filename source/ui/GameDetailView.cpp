@@ -1059,7 +1059,7 @@ void GameDetailView::updateGitHubPreview(const installer::InstalledPort& port, b
     const auto game = game_;
     const auto repo = port.github_repo;
     brls::async([this, alive, game, repo, installedVersion, key]() {
-        const auto result = catalog::checkGitHubPortPreview(game.topic_id, game.title, game.version, installedVersion, repo);
+        const auto result = catalog::checkGitHubPortPreview(game.topic_id, game.title, game.version, installedVersion, repo, game.publisher);
         brls::sync([this, alive, result, key]() {
             if (!alive || !*alive || githubPreviewKey_ != key) return;
             using State = catalog::GitHubPortPreview::State;

@@ -48,13 +48,19 @@ inline nlohmann::json githubPortPreviewRequest(const std::string& url) {
 inline GitHubPortPreview checkGitHubPortPreview(const std::string& topic, const std::string& title,
                                                 const std::string& storeVersion,
                                                 const std::string& installedVersion = {},
-                                                const std::string& installedRepo = {}) {
+                                                const std::string& installedRepo = {},
+                                                const std::string& publisher = {}) {
     using State = GitHubPortPreview::State;
     GitHubPortPreview result;
     static const auto hints = githubPortPreviewLedger("github-upstream-release-pairs.json");
     static const auto ledger = githubPortPreviewLedger("github-upstream-candidates.json");
+    const auto ledgerSources = githubPortLedgerSources(ledger, topic);
+    const auto actualPublisher = publisher.empty() ? githubPortLedgerPublisher(ledger, topic) : publisher;
+    const auto publisherSources = githubPortPublisherSources(ledgerSources, actualPublisher);
+    const auto publisherRepo = githubPortUniquePublisherRepo(ledgerSources, actualPublisher);
+    const auto& scopedSources = publisherSources.empty() ? ledgerSources : publisherSources;
     std::map<std::string, GitHubPortSource> candidates;
-    for (const auto& source : githubPortLedgerSources(ledger, topic))
+    for (const auto& source : scopedSources)
         candidates.emplace(githubPortLower(source.repo), source);
     std::map<std::string, std::string> reviewedRepos;
     if (hints.is_object() && hints.contains("entries") && hints["entries"].is_array()) {
@@ -62,22 +68,32 @@ inline GitHubPortPreview checkGitHubPortPreview(const std::string& topic, const 
             if (githubPortSourceString(entry, "topic_id") != topic ||
                 githubPortSourceString(entry, "catalog_version") != storeVersion) continue;
             const auto repo = githubPortSourceString(entry, "repo");
-            if (githubPortRepoName(repo)) reviewedRepos.emplace(githubPortLower(repo), repo);
+            if (githubPortRepoName(repo) && (publisherSources.empty() || candidates.count(githubPortLower(repo))))
+                reviewedRepos.emplace(githubPortLower(repo), repo);
         }
     }
+    bool publisherBundle = false;
+    if (ledger.is_object() && ledger.contains("entries"))
+        for (const auto& entry : ledger["entries"])
+            if (githubPortSourceString(entry, "topic_id") == topic) { publisherBundle = entry.value("publisher_bundle", false); break; }
     GitHubPortSource source;
-    if (githubPortRepoName(installedRepo)) source.repo = installedRepo;
-    else if (reviewedRepos.size() == 1) source.repo = reviewedRepos.begin()->second;
+    if (githubPortRepoName(installedRepo)) source.repo = githubPortCanonicalRepo(ledger, installedRepo);
+    else if (!publisherRepo.empty()) source.repo = publisherRepo;
+    else if (reviewedRepos.size() == 1 && !publisherBundle) source.repo = reviewedRepos.begin()->second;
     else if (candidates.size() == 1) source = candidates.begin()->second;
     else if (candidates.empty() && reviewedRepos.empty()) {
         const auto daily = githubPortPreviewRequest("https://raw.githubusercontent.com/StarkillerVv/switch-ports-daily/main/catalogue-data.json");
-        const auto match = githubPortFindSourceByTitle(githubPortDailySources(daily), title, {});
+        auto dailySources = githubPortDailySources(daily);
+        const auto matchingPublisher = githubPortPublisherSources(dailySources, actualPublisher);
+        const auto preferredMatch = githubPortFindSourceByTitle(matchingPublisher, title, {});
+        const auto match = preferredMatch ? preferredMatch : githubPortFindSourceByTitle(dailySources, title, {});
         if (match) source = *match;
     }
     if (source.repo.empty()) {
         if (candidates.size() > 1 || reviewedRepos.size() > 1) {
             result.state = State::Review;
-            result.explanation = "Multiple upstream repositories: ";
+            result.explanation = publisherBundle ? "Projects in this bundle: " :
+                (!publisherSources.empty() ? "Repositories matching the listed publisher: " : "Multiple upstream repositories: ");
             bool first = true;
             for (const auto& candidate : candidates) {
                 if (!first) result.explanation += ", ";
@@ -90,7 +106,7 @@ inline GitHubPortPreview checkGitHubPortPreview(const std::string& topic, const 
                 result.explanation += candidate.second;
                 first = false;
             }
-            result.explanation += ". Installed file verification selects the correct project.";
+            result.explanation += ". Updates are checked per installed executable.";
         } else result.explanation = "No matching upstream GitHub project has been identified yet.";
         return result;
     }

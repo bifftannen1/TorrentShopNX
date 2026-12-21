@@ -337,22 +337,6 @@
     },
     {
       "topic_id": "6919329",
-      "repo": "antoxa2584x/nfsuc-sw",
-      "catalog_version": "0.2.3",
-      "old_tag": "v0.2.3",
-      "old_asset": "nfscx.zip",
-      "new_tag": "v0.2.4",
-      "new_asset": "nfscx.zip",
-      "old_sha256": "sha256:d6168595d087f57765adb6aaabb300ef15c80501fb802fe1e03ca39b7a8515e7",
-      "new_sha256": "sha256:6063a36766bc29ad948ac21d0e9cacb775c7c7b38174cc2a0704582e73419bca",
-      "old_hash_origin": "github_published",
-      "new_hash_origin": "github_published",
-      "old_nro_hashes": {
-        "nfscx.nro": "6714d28d0fcde524698f8e8e44bc4d1b99a3cc1968219f9305e9ec435d43c5bb"
-      }
-    },
-    {
-      "topic_id": "6919329",
       "repo": "antoxa2584x/nfsc-sw",
       "catalog_version": "0.2.3",
       "old_tag": "v0.2.3",
@@ -724,7 +708,7 @@
     },
     {
       "topic_id": "6703457",
-      "repo": "Wohlstand/TheXTech",
+      "repo": "TheXTech/TheXTech",
       "catalog_version": "1.3.7.3",
       "old_tag": "v1.3.7.3",
       "old_asset": "thextech-switch-v1.3.7.3.zip",
@@ -1273,7 +1257,7 @@
     },
     {
       "topic_id": "6119528",
-      "repo": "faithvoid/VoyagerNX",
+      "repo": "cyberiainteraktiv/VoyagerNX",
       "catalog_version": "0.8",
       "old_tag": "v0.8.0",
       "old_asset": "VoyagerNX-0.8.0.zip",

@@ -100,7 +100,7 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
                                                       const std::string& originalPath, const std::string& replacementPath,
                                                       const std::string& verifyPath, const std::string& explicitTag = {}, const std::string& selectedProgram = {},
                                                       const std::function<void(const std::string&)>& progress = {},
-                                                      const std::atomic<bool>* cancelFlag = nullptr) {
+                                                      const std::atomic<bool>* cancelFlag = nullptr, const std::string& publisher = {}) {
     GitHubPortPreparation plan;
     auto fail = [&](const std::string& error) { plan.error = error; return plan; };
     auto stage = [&](const std::string& text) { if (progress) progress(text); };
@@ -128,6 +128,22 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     if (!explicitRepo.empty() && preferred.empty()) return fail("Enter a GitHub owner/repository URL");
     if (preferred.empty()) preferred = githubPortReviewedRepo(hintData,port.topic_id,port.version,
                                                                githubPortBasename(nros.front()),installedHash);
+    std::ifstream ledger("romfs:/ports/github-upstream-candidates.json",std::ios::binary);
+#ifndef __SWITCH__
+    if (!ledger) ledger.open("resources/ports/github-upstream-candidates.json",std::ios::binary);
+#endif
+    const auto ledgerData = ledger ? nlohmann::json::parse(ledger,nullptr,false) : nlohmann::json{};
+    const auto ledgerSources = githubPortLedgerSources(ledgerData,port.topic_id);
+    const auto actualPublisher = publisher.empty() ? githubPortLedgerPublisher(ledgerData,port.topic_id) : publisher;
+    preferred = githubPortCanonicalRepo(ledgerData, preferred);
+    const auto publisherSources = githubPortPublisherSources(ledgerSources,actualPublisher);
+    if (preferred.empty()) {
+        if (!plan.independentProgram) preferred = githubPortUniquePublisherRepo(ledgerSources,actualPublisher);
+        if (preferred.empty()) {
+            const auto marker = githubPortFindSource(publisherSources,nros.front(),{});
+            if (marker) preferred = marker->repo;
+        }
+    }
     net::HttpClient http;
     http.setCancelFlag(cancelFlag);
     http.setMaxResponseBytes(8 * 1024 * 1024);
@@ -150,6 +166,7 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     auto index = http.httpGet(GitHubPortIndexUrl);
     auto sources = index.status_code == 200
         ? githubPortSources(nlohmann::json::parse(index.body, nullptr, false)) : std::vector<GitHubPortSource>{};
+    for (auto& source : sources) source.repo = githubPortCanonicalRepo(ledgerData, source.repo);
     // Prefer exact marker identity from the port-curated source; only expand
     // to the two homebrew catalogs if it cannot resolve the program.
     auto candidate = githubPortFindSource(sources, nros.front(), preferred);
@@ -158,6 +175,7 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
             auto response = http.httpGet(source.first);
             if (response.status_code != 200) continue;
             auto more = githubPortHomebrewSources(nlohmann::json::parse(response.body,nullptr,false),source.second);
+            for (auto& item : more) item.repo = githubPortCanonicalRepo(ledgerData, item.repo);
             sources.insert(sources.end(),more.begin(),more.end());
         }
         candidate = githubPortFindSource(sources,nros.front(),preferred);
@@ -166,16 +184,13 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
         auto daily = http.httpGet(GitHubPortDailyUrl);
         if (daily.status_code == 200) {
             auto more = githubPortDailySources(nlohmann::json::parse(daily.body,nullptr,false));
+            for (auto& item : more) item.repo = githubPortCanonicalRepo(ledgerData, item.repo);
             sources.insert(sources.end(),more.begin(),more.end());
         }
         candidate = githubPortFindSourceByTitle(sources,port.title,preferred);
     }
     if (!candidate) {
-        std::ifstream ledger("romfs:/ports/github-upstream-candidates.json",std::ios::binary);
-#ifndef __SWITCH__
-        if (!ledger) ledger.open("resources/ports/github-upstream-candidates.json",std::ios::binary);
-#endif
-        const auto candidates = ledger ? githubPortLedgerSources(nlohmann::json::parse(ledger,nullptr,false),port.topic_id) : std::vector<GitHubPortSource>{};
+        const auto& candidates = ledgerSources;
         candidate = githubPortFindSource(candidates,nros.front(),preferred);
         std::map<std::string,GitHubPortSource> unique;
         for (const auto& source : candidates) {
