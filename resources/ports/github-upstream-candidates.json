@@ -12,7 +12,8 @@
       "version": "3.2.0",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "traumzip"
+      "publisher": "traumzip",
+      "title_id": "01001CD475D56000"
     },
     {
       "topic_id": "6951720",
@@ -20,7 +21,8 @@
       "version": "1.0.0",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "Unknown"
+      "publisher": "Unknown",
+      "title_id": "01004850314E0000"
     },
     {
       "topic_id": "6949678",
@@ -28,7 +30,8 @@
       "version": "2.0.1",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "traumzip"
+      "publisher": "traumzip",
+      "title_id": "0100289584648000"
     },
     {
       "topic_id": "6947711",
@@ -63,6 +66,11 @@
           "repository_status": "public",
           "release_authors": [
             "xsaja"
+          ],
+          "release_tags": [
+            "v2.0.0",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -101,6 +109,11 @@
           "repository_status": "public",
           "release_authors": [
             "KazekiKitten"
+          ],
+          "release_tags": [
+            "v0.3.0",
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -131,6 +144,9 @@
           "repository_status": "public",
           "release_authors": [
             "aks796"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -161,6 +177,9 @@
           "repository_status": "public",
           "release_authors": [
             "Vasin228"
+          ],
+          "release_tags": [
+            "p310-notel"
           ]
         }
       ],
@@ -183,6 +202,11 @@
           "repository_status": "public",
           "release_authors": [
             "maafeu"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -213,6 +237,12 @@
           "repository_status": "public",
           "release_authors": [
             "kyokoxdev"
+          ],
+          "release_tags": [
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         },
         {
@@ -226,6 +256,9 @@
           "repository_status": "public",
           "release_authors": [
             "GreenieSparkles"
+          ],
+          "release_tags": [
+            "v325"
           ]
         },
         {
@@ -282,6 +315,16 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.10.3-r2",
+            "v1.10.3",
+            "v0.1.5",
+            "v0.1.4",
+            "v0.1.3",
+            "v0.1.2",
+            "v0.1.1",
+            "v0.1.0"
           ]
         },
         {
@@ -313,6 +356,11 @@
           "repository_status": "public",
           "release_authors": [
             "aks796"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -351,6 +399,12 @@
           "repository_status": "public",
           "release_authors": [
             "HDErick"
+          ],
+          "release_tags": [
+            "1.1.1",
+            "1.1.0",
+            "1.0.0",
+            "0.1.0"
           ]
         },
         {
@@ -364,6 +418,13 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "2026-11-26_v2",
+            "2026-11-23",
+            "2026-11-16_v2",
+            "2026-11-16",
+            "2026-11-15"
           ]
         },
         {
@@ -385,6 +446,10 @@
           "repository_status": "public",
           "release_authors": [
             "AlvaroEPena"
+          ],
+          "release_tags": [
+            "Release-1.1.0",
+            "Release-1"
           ]
         },
         {
@@ -406,6 +471,29 @@
           "repository_status": "public",
           "release_authors": [
             "HDErick"
+          ],
+          "release_tags": [
+            "0.5.1",
+            "0.4.3",
+            "0.4.2",
+            "0.4.1",
+            "0.3.4",
+            "0.3.3",
+            "0.3.2",
+            "0.3.1",
+            "0.2.5",
+            "0.2.4",
+            "0.2.3",
+            "0.2.2",
+            "0.0.1"
+          ],
+          "catalog_release_aliases": [
+            {
+              "version": "Beta 3.4",
+              "tag": "0.3.4",
+              "exact": true,
+              "url": "https://github.com/HDErick/BO2-Requiem-NX/releases/tag/0.3.4"
+            }
           ]
         }
       ],
@@ -436,6 +524,10 @@
           "repository_status": "public",
           "release_authors": [
             "FurryLilManChild"
+          ],
+          "release_tags": [
+            "MP2-nx-0.5.1",
+            "MP2-nx-0.5.0"
           ]
         }
       ],
@@ -466,6 +558,9 @@
           "repository_status": "public",
           "release_authors": [
             "siiiimooooon"
+          ],
+          "release_tags": [
+            "v1.0.1"
           ]
         }
       ],
@@ -496,6 +591,12 @@
           "repository_status": "public",
           "release_authors": [
             "BanhMi93P"
+          ],
+          "release_tags": [
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -527,6 +628,14 @@
           "release_authors": [
             "gerisson1996",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "1.4",
+            "launcher-latest",
+            "v1.3",
+            "v1.2",
+            "v1.1",
+            "v1.0"
           ]
         },
         {
@@ -540,6 +649,10 @@
           "repository_status": "public",
           "release_authors": [
             "zqzhuhai-commits"
+          ],
+          "release_tags": [
+            "v1.2",
+            "v0.1.0-test.1"
           ]
         }
       ],
@@ -570,6 +683,11 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -600,6 +718,12 @@
           "repository_status": "public",
           "release_authors": [
             "HDErick"
+          ],
+          "release_tags": [
+            "1.1.1",
+            "1.1.0",
+            "1.0.0",
+            "0.1.0"
           ]
         },
         {
@@ -613,6 +737,13 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "2026-11-26_v2",
+            "2026-11-23",
+            "2026-11-16_v2",
+            "2026-11-16",
+            "2026-11-15"
           ]
         },
         {
@@ -634,6 +765,10 @@
           "repository_status": "public",
           "release_authors": [
             "AlvaroEPena"
+          ],
+          "release_tags": [
+            "Release-1.1.0",
+            "Release-1"
           ]
         },
         {
@@ -655,10 +790,26 @@
           "repository_status": "public",
           "release_authors": [
             "HDErick"
+          ],
+          "release_tags": [
+            "0.5.1",
+            "0.4.3",
+            "0.4.2",
+            "0.4.1",
+            "0.3.4",
+            "0.3.3",
+            "0.3.2",
+            "0.3.1",
+            "0.2.5",
+            "0.2.4",
+            "0.2.3",
+            "0.2.2",
+            "0.0.1"
           ]
         }
       ],
-      "publisher": "Unknown"
+      "publisher": "Unknown",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6939263",
@@ -685,6 +836,14 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "v1.0.3.1",
+            "v1.0.3",
+            "v1.0.2.1",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -723,6 +882,10 @@
           "repository_status": "public",
           "release_authors": [
             "markaurel13"
+          ],
+          "release_tags": [
+            "0.5.0",
+            "0.4.0"
           ]
         },
         {
@@ -763,6 +926,9 @@
           "repository_status": "public",
           "release_authors": [
             "xsaja"
+          ],
+          "release_tags": [
+            "v0.1.0"
           ]
         }
       ],
@@ -793,6 +959,12 @@
           "repository_status": "public",
           "release_authors": [
             "marmota94"
+          ],
+          "release_tags": [
+            "v1.2.0",
+            "v1.1.0",
+            "v1.0.0",
+            "v0.3.0"
           ]
         },
         {
@@ -808,6 +980,12 @@
           "repository_status": "public",
           "release_authors": [
             "marmota94"
+          ],
+          "release_tags": [
+            "v1.2.0",
+            "v1.1.0",
+            "v1.0.0",
+            "v0.3.0"
           ]
         }
       ],
@@ -838,6 +1016,11 @@
           "repository_status": "public",
           "release_authors": [
             "surblazer"
+          ],
+          "release_tags": [
+            "v0.1.2",
+            "v0.1.1",
+            "v0.1.0"
           ]
         }
       ],
@@ -868,6 +1051,10 @@
           "repository_status": "public",
           "release_authors": [
             "Zumoly"
+          ],
+          "release_tags": [
+            "v0.1.1",
+            "v0.1.0"
           ]
         }
       ],
@@ -898,6 +1085,12 @@
           "repository_status": "public",
           "release_authors": [
             "rashevskyv"
+          ],
+          "release_tags": [
+            "switch-0.431.bd9f83f",
+            "switch-0.310.c728c58",
+            "switch-0.303.fdae3aa",
+            "switch-0.297.5be467e"
           ]
         }
       ],
@@ -928,6 +1121,14 @@
           "repository_status": "public",
           "release_authors": [
             "rashevskyv"
+          ],
+          "release_tags": [
+            "v0.316.7794b47",
+            "v0.311.c41cf75",
+            "v0.292.6e2c091",
+            "v0.285",
+            "shots-1",
+            "gamedata"
           ]
         }
       ],
@@ -958,6 +1159,10 @@
           "repository_status": "public",
           "release_authors": [
             "panalexeu"
+          ],
+          "release_tags": [
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -988,6 +1193,19 @@
           "repository_status": "public",
           "release_authors": [
             "infriker"
+          ],
+          "release_tags": [
+            "v1.0.8",
+            "v1.0.7",
+            "v1.0.6",
+            "v1.0.5",
+            "v1.0.4",
+            "v1.0.4-exp.2",
+            "v1.0.4-exp.1",
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -1026,6 +1244,11 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -1064,6 +1287,15 @@
           "repository_status": "public",
           "release_authors": [
             "recomp-nx"
+          ],
+          "release_tags": [
+            "0.3.0",
+            "0.2.0",
+            "0.1.4",
+            "0.1.3",
+            "0.1.2",
+            "0.1.1",
+            "0.1.0"
           ]
         }
       ],
@@ -1086,6 +1318,11 @@
           "repository_status": "public",
           "release_authors": [
             "penettrator"
+          ],
+          "release_tags": [
+            "v0.3.0",
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -1108,10 +1345,16 @@
           "repository_status": "public",
           "release_authors": [
             "ETCHDEV"
+          ],
+          "release_tags": [
+            "v0.1.6",
+            "v0.1.1",
+            "v0.1.0"
           ]
         }
       ],
-      "publisher": "Unknown"
+      "publisher": "Unknown",
+      "title_id": "0100F2A7E5C20000"
     },
     {
       "topic_id": "6936783",
@@ -1130,6 +1373,17 @@
           "repository_status": "public",
           "release_authors": [
             "adumah"
+          ],
+          "release_tags": [
+            "v0.33.0-preview.4-switch"
+          ],
+          "catalog_release_aliases": [
+            {
+              "version": "0.33.0",
+              "tag": "v0.33.0-preview.4-switch",
+              "exact": false,
+              "url": "https://github.com/adumah/lookingglass-nx/releases/tag/v0.33.0-preview.4-switch"
+            }
           ]
         },
         {
@@ -1162,7 +1416,8 @@
           "repository_status": "public"
         }
       ],
-      "publisher": "Unknown"
+      "publisher": "Unknown",
+      "title_id": "0100F2A7E5C10000"
     },
     {
       "topic_id": "6936716",
@@ -1189,6 +1444,11 @@
           "repository_status": "public",
           "release_authors": [
             "cznn999"
+          ],
+          "release_tags": [
+            "v0.50",
+            "v0.20",
+            "v0.10"
           ]
         },
         {
@@ -1237,6 +1497,17 @@
           "repository_status": "public",
           "release_authors": [
             "VasilkovND"
+          ],
+          "release_tags": [
+            "v1.0.1",
+            "v1.0.0"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "717ae41",
+              "sha": "717ae41deaf9c22059d6f27a0376d18cb443ca43",
+              "url": "https://github.com/VasilkovND/ds3-nx/commit/717ae41deaf9c22059d6f27a0376d18cb443ca43"
+            }
           ]
         }
       ],
@@ -1267,6 +1538,12 @@
           "repository_status": "public",
           "release_authors": [
             "zhtipu"
+          ],
+          "release_tags": [
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         },
         {
@@ -1288,6 +1565,11 @@
           "repository_status": "public",
           "release_authors": [
             "zhtipu"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -1319,6 +1601,13 @@
           "repository_status": "public",
           "release_authors": [
             "markaurel13"
+          ],
+          "release_tags": [
+            "1.5.1",
+            "1.3.0",
+            "1.2.0",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -1376,6 +1665,9 @@
           "repository_status": "public",
           "release_authors": [
             "VasilkovND"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         },
         {
@@ -1389,6 +1681,21 @@
           "repository_status": "public",
           "release_authors": [
             "zqzhuhai-commits"
+          ],
+          "release_tags": [
+            "ds2-localization-tool-20261023",
+            "v0.3.8-zh-autosplash-test",
+            "v0.3.8-l3-zh-hd-test",
+            "v0.3.7-zh-controller-test",
+            "v0.3.6-xiao-fan",
+            "v0.3.5-xiao-fan",
+            "v0.3.5-jit-startup",
+            "v0.3.4-clock-diagnostic",
+            "v0.3.3-partial-hd-diagnostic",
+            "v0.3.2-development",
+            "v0.3.2",
+            "ds2-xiao-fan-icon-20261023",
+            "ds2-chinese-dat-test-20261023"
           ]
         }
       ],
@@ -1419,6 +1726,15 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.0.6",
+            "v1.0.5",
+            "v1.0.4",
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -1449,10 +1765,15 @@
           "repository_status": "public",
           "release_authors": [
             "adumah"
+          ],
+          "release_tags": [
+            "v0.2-beta",
+            "v0.1-beta"
           ]
         }
       ],
-      "publisher": "adumah"
+      "publisher": "adumah",
+      "title_id": "01006EF5FC842000"
     },
     {
       "topic_id": "6933547",
@@ -1471,6 +1792,27 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.5.8",
+            "v0.5.7",
+            "v0.5.6",
+            "v0.5.5",
+            "v0.5.4",
+            "v0.5.3",
+            "v0.5.2",
+            "v0.5.1",
+            "v0.5.0",
+            "v0.4.0",
+            "v0.3.1",
+            "v0.3.0",
+            "v0.2.4",
+            "v0.2.3",
+            "v0.2.2",
+            "v0.2.1",
+            "v0.2.0",
+            "v0.1.1",
+            "v0.1.0"
           ]
         }
       ],
@@ -1501,6 +1843,13 @@
           "repository_status": "public",
           "release_authors": [
             "Meluxz"
+          ],
+          "release_tags": [
+            "v0.3.2",
+            "v0.3.1",
+            "v0.3.0",
+            "v0.2.2",
+            "v0.2.1"
           ]
         }
       ],
@@ -1531,6 +1880,12 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.3.0",
+            "v1.2.0",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -1561,6 +1916,13 @@
           "repository_status": "public",
           "release_authors": [
             "liartes"
+          ],
+          "release_tags": [
+            "0.0.7",
+            "0.0.6",
+            "0.0.5",
+            "0.0.4",
+            "0.0.3"
           ]
         },
         {
@@ -1584,6 +1946,9 @@
           "repository_status": "public",
           "release_authors": [
             "KostinKD"
+          ],
+          "release_tags": [
+            "v1.10.0-access1"
           ]
         },
         {
@@ -1605,10 +1970,18 @@
           "repository_status": "public",
           "release_authors": [
             "XDASCATX"
+          ],
+          "release_tags": [
+            "v121",
+            "v104"
+          ],
+          "release_asset_title_ids": [
+            "0100D52000560000"
           ]
         }
       ],
-      "publisher": "XDASCATX"
+      "publisher": "XDASCATX",
+      "title_id": "0100D52000560000"
     },
     {
       "topic_id": "6920865",
@@ -1636,6 +2009,28 @@
           "release_authors": [
             "Pulpparty",
             "depende3000"
+          ],
+          "release_tags": [
+            "v1.3.0",
+            "v1.2.2",
+            "v1.2.1",
+            "v1.2.0",
+            "v1.1.0",
+            "v1.1.0-rc.2",
+            "v1.0.1-rc.1",
+            "v1.0.1-test.3",
+            "v1.0.1-test.2",
+            "v1.0.1-test.1",
+            "v1.0.0",
+            "v0.4.7",
+            "v0.4.6",
+            "v0.4.4",
+            "v0.4.3",
+            "v0.4.2",
+            "v0.4.1",
+            "v0.3.0",
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -1679,6 +2074,23 @@
             "cadihowley",
             "lotharsm",
             "sev-"
+          ],
+          "release_tags": [
+            "v2026.4.0",
+            "v2026.3.0",
+            "v2026.2.0",
+            "v2026.1.0",
+            "v2.9.1",
+            "v2.9.0",
+            "v2.8.1",
+            "v2.8.0",
+            "v2.7.1",
+            "v2.7.0",
+            "v2.6.1",
+            "v2.6.0",
+            "v2.5.1",
+            "v2.5.0",
+            "v2.2-docs"
           ]
         }
       ],
@@ -1709,6 +2121,10 @@
           "repository_status": "archived",
           "release_authors": [
             "fungalspores"
+          ],
+          "release_tags": [
+            "v0.3.0",
+            "v0.2.0"
           ]
         }
       ],
@@ -1739,6 +2155,12 @@
           "repository_status": "public",
           "release_authors": [
             "VasilkovND"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.0.0",
+            "v0.8.1",
+            "v0.8.0"
           ]
         }
       ],
@@ -1769,6 +2191,11 @@
           "repository_status": "public",
           "release_authors": [
             "tuancapoo"
+          ],
+          "release_tags": [
+            "v0.2.2",
+            "v0.2.1",
+            "v0.2.0"
           ]
         },
         {
@@ -1790,6 +2217,10 @@
           "repository_status": "public",
           "release_authors": [
             "Spawnn-7"
+          ],
+          "release_tags": [
+            "v1.0",
+            "v0.4"
           ]
         },
         {
@@ -1824,6 +2255,23 @@
             "cadihowley",
             "lotharsm",
             "sev-"
+          ],
+          "release_tags": [
+            "v2026.4.0",
+            "v2026.3.0",
+            "v2026.2.0",
+            "v2026.1.0",
+            "v2.9.1",
+            "v2.9.0",
+            "v2.8.1",
+            "v2.8.0",
+            "v2.7.1",
+            "v2.7.0",
+            "v2.6.1",
+            "v2.6.0",
+            "v2.5.1",
+            "v2.5.0",
+            "v2.2-docs"
           ]
         }
       ],
@@ -1854,6 +2302,18 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v0.8.1",
+            "v0.8.0",
+            "v0.7.6",
+            "v0.7.5",
+            "v0.7.1",
+            "v0.6.9",
+            "v0.6.8",
+            "v0.6.7",
+            "v0.6.5",
+            "v0.6.0"
           ]
         }
       ],
@@ -1911,6 +2371,19 @@
           "repository_status": "public",
           "release_authors": [
             "VasilkovND"
+          ],
+          "release_tags": [
+            "v1.3.0",
+            "v1.2.5",
+            "v1.2.4",
+            "v1.2.3",
+            "v1.2.2",
+            "v1.2.1",
+            "v1.2.0",
+            "v1.1.0",
+            "v1.0.5",
+            "v1.0.4",
+            "v1.0.3"
           ]
         },
         {
@@ -1924,6 +2397,9 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.4"
           ]
         }
       ],
@@ -1954,6 +2430,14 @@
           "repository_status": "public",
           "release_authors": [
             "kabba536"
+          ],
+          "release_tags": [
+            "v163-master-edition",
+            "v75-performance",
+            "v158-best-build-stable",
+            "v128-quality-540p-preview",
+            "v35-performance",
+            "v50-quality-rc1"
           ]
         }
       ],
@@ -1984,6 +2468,10 @@
           "repository_status": "public",
           "release_authors": [
             "lemasterxar5"
+          ],
+          "release_tags": [
+            "1.1.0",
+            "1.0.0"
           ]
         }
       ],
@@ -2014,6 +2502,10 @@
           "repository_status": "public",
           "release_authors": [
             "hazevauks"
+          ],
+          "release_tags": [
+            "v0.1.5",
+            "v0.1.0"
           ]
         },
         {
@@ -2035,6 +2527,9 @@
           "repository_status": "public",
           "release_authors": [
             "VasilkovND"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         },
         {
@@ -2048,6 +2543,21 @@
           "repository_status": "public",
           "release_authors": [
             "zqzhuhai-commits"
+          ],
+          "release_tags": [
+            "ds2-localization-tool-20261023",
+            "v0.3.8-zh-autosplash-test",
+            "v0.3.8-l3-zh-hd-test",
+            "v0.3.7-zh-controller-test",
+            "v0.3.6-xiao-fan",
+            "v0.3.5-xiao-fan",
+            "v0.3.5-jit-startup",
+            "v0.3.4-clock-diagnostic",
+            "v0.3.3-partial-hd-diagnostic",
+            "v0.3.2-development",
+            "v0.3.2",
+            "ds2-xiao-fan-icon-20261023",
+            "ds2-chinese-dat-test-20261023"
           ]
         }
       ],
@@ -2078,6 +2588,13 @@
           "repository_status": "public",
           "release_authors": [
             "bshurikan"
+          ],
+          "release_tags": [
+            "v1.1.3",
+            "v1.1.2",
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -2110,6 +2627,9 @@
           "repository_status": "public",
           "release_authors": [
             "TopTools69"
+          ],
+          "release_tags": [
+            "v1.1.0"
           ]
         },
         {
@@ -2123,6 +2643,9 @@
           "repository_status": "public",
           "release_authors": [
             "TopTools69"
+          ],
+          "release_tags": [
+            "v1.1.0"
           ]
         }
       ],
@@ -2153,6 +2676,16 @@
           "repository_status": "public",
           "release_authors": [
             "DomazinUS"
+          ],
+          "release_tags": [
+            "RC1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "1d12337",
+              "sha": "1d123371fdf8c9cb33c54ca05677df2c3c458e0f",
+              "url": "https://github.com/DomazinUS/CBFD-Switch/commit/1d123371fdf8c9cb33c54ca05677df2c3c458e0f"
+            }
           ]
         }
       ],
@@ -2183,6 +2716,12 @@
           "repository_status": "public",
           "release_authors": [
             "gitgarage"
+          ],
+          "release_tags": [
+            "v0.4.0",
+            "v0.3.0",
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -2213,6 +2752,14 @@
           "repository_status": "public",
           "release_authors": [
             "cutarev"
+          ],
+          "release_tags": [
+            "v0.06",
+            "v0.05",
+            "v0.04",
+            "v0.03",
+            "v0.02",
+            "v0.01"
           ]
         },
         {
@@ -2234,6 +2781,9 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v1.0"
           ]
         }
       ],
@@ -2256,6 +2806,14 @@
           "repository_status": "public",
           "release_authors": [
             "r4lix"
+          ],
+          "release_tags": [
+            "v1.2.1",
+            "v1.2.0",
+            "v1.1.2",
+            "v1.1.1",
+            "v1.1.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -2287,6 +2845,17 @@
           "release_authors": [
             "Ad0ky",
             "depende3000"
+          ],
+          "release_tags": [
+            "v1.2.0_NX",
+            "v1.1.0A_NX",
+            "v1.1.0_NX",
+            "v1.1.0-pre2_NX",
+            "v1.1.0-pre1_NX",
+            "v1.0.6E_NX",
+            "v1.0.6D_NX",
+            "v1.0.6_NX",
+            "v0.9.65_switch"
           ]
         }
       ],
@@ -2317,6 +2886,11 @@
           "repository_status": "public",
           "release_authors": [
             "lemasterxar5"
+          ],
+          "release_tags": [
+            "1.2.1",
+            "1.2.0",
+            "1.0.0"
           ]
         },
         {
@@ -2330,6 +2904,12 @@
           "repository_status": "archived",
           "release_authors": [
             "fungalspores"
+          ],
+          "release_tags": [
+            "v1.5.0",
+            "v1.4.0",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -2360,6 +2940,11 @@
           "repository_status": "public",
           "release_authors": [
             "lemasterxar5"
+          ],
+          "release_tags": [
+            "1.2.1",
+            "1.2.0",
+            "1.0.0"
           ]
         },
         {
@@ -2373,6 +2958,12 @@
           "repository_status": "archived",
           "release_authors": [
             "fungalspores"
+          ],
+          "release_tags": [
+            "v1.5.0",
+            "v1.4.0",
+            "v1.1.0",
+            "v1.0.0"
           ]
         },
         {
@@ -2386,10 +2977,20 @@
           "repository_status": "public",
           "release_authors": [
             "penettrator"
+          ],
+          "release_tags": [
+            "v1.1",
+            "v1.0",
+            "v0.5.0",
+            "v0.4.0",
+            "v0.3.0",
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
-      "publisher": "Unknown"
+      "publisher": "Unknown",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6922832",
@@ -2416,6 +3017,11 @@
           "repository_status": "public",
           "release_authors": [
             "lemasterxar5"
+          ],
+          "release_tags": [
+            "1.2.1",
+            "1.2.0",
+            "1.0.0"
           ]
         },
         {
@@ -2429,10 +3035,17 @@
           "repository_status": "archived",
           "release_authors": [
             "fungalspores"
+          ],
+          "release_tags": [
+            "v1.5.0",
+            "v1.4.0",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
-      "publisher": "Unknown"
+      "publisher": "Unknown",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6922682",
@@ -2459,6 +3072,9 @@
           "repository_status": "archived",
           "release_authors": [
             "hazevauks"
+          ],
+          "release_tags": [
+            "v0.1.0"
           ]
         }
       ],
@@ -2489,6 +3105,12 @@
           "repository_status": "public",
           "release_authors": [
             "antoxa2584x"
+          ],
+          "release_tags": [
+            "v0.2.1",
+            "v0.2.0",
+            "v0.1.1",
+            "v0.1"
           ]
         }
       ],
@@ -2519,6 +3141,9 @@
           "repository_status": "public",
           "release_authors": [
             "seamusduncmcgrath"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         },
         {
@@ -2540,6 +3165,9 @@
           "repository_status": "public",
           "release_authors": [
             "r4lix"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         },
         {
@@ -2561,6 +3189,12 @@
           "repository_status": "public",
           "release_authors": [
             "HDErick"
+          ],
+          "release_tags": [
+            "1.1.1",
+            "1.1.0",
+            "1.0.0",
+            "0.1.0"
           ]
         },
         {
@@ -2574,6 +3208,13 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "2026-11-26_v2",
+            "2026-11-23",
+            "2026-11-16_v2",
+            "2026-11-16",
+            "2026-11-15"
           ]
         },
         {
@@ -2587,6 +3228,14 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.2.0",
+            "v0.1.7-zh-preview",
+            "v0.1.6-zh-preview",
+            "v0.1.5-zh-preview",
+            "v0.1.4-zh-preview",
+            "v0.1.0-zh-preview"
           ]
         }
       ],
@@ -2609,6 +3258,24 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "build-11",
+            "build-10",
+            "build-8",
+            "build-7",
+            "build-6",
+            "build-5",
+            "build-4",
+            "build-3",
+            "build-2"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "136c258",
+              "sha": "136c25849ea0204ae8acbcc4f1897cfbfdbef4e9",
+              "url": "https://github.com/nx-mod/haloce-nx/commit/136c25849ea0204ae8acbcc4f1897cfbfdbef4e9"
+            }
           ]
         },
         {
@@ -2632,6 +3299,20 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "build-144",
+            "build-143",
+            "build-142",
+            "build-141",
+            "build-140"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "136c258",
+              "sha": "136c25849ea0204ae8acbcc4f1897cfbfdbef4e9",
+              "url": "https://github.com/thelinkin3000/SlipstreamCE/commit/136c25849ea0204ae8acbcc4f1897cfbfdbef4e9"
+            }
           ]
         }
       ],
@@ -2662,10 +3343,16 @@
           "repository_status": "public",
           "release_authors": [
             "digdat0"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0-beta"
           ]
         }
       ],
-      "publisher": "digdat0, ACreTeam"
+      "publisher": "digdat0, ACreTeam",
+      "title_id": "0100EF6A65972000"
     },
     {
       "topic_id": "6921901",
@@ -2692,6 +3379,12 @@
           "repository_status": "public",
           "release_authors": [
             "jean-treves"
+          ],
+          "release_tags": [
+            "v1.1.2",
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -2722,6 +3415,44 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.4.189",
+            "v0.4.165",
+            "v0.3.157",
+            "v0.3.155",
+            "v0.3.153",
+            "v0.2.146",
+            "v0.2.144",
+            "v0.2.142",
+            "v0.2.139",
+            "v0.2.137",
+            "v0.2.135",
+            "v0.1.94",
+            "v0.1.93",
+            "v0.1.90",
+            "v0.1.89",
+            "v0.1.87",
+            "v0.1.84",
+            "v0.1.80",
+            "v0.1.78",
+            "v0.1.71",
+            "v0.1.65",
+            "v0.1.44",
+            "v0.1.34",
+            "v0.1.29",
+            "v0.1.28",
+            "v0.1.26",
+            "v0.1.25",
+            "v0.1.22",
+            "v0.1.18",
+            "v0.1.15",
+            "v0.1.13",
+            "v0.1.11",
+            "v0.1.9",
+            "v0.1.7",
+            "v0.1.4",
+            "v0.1.3"
           ]
         },
         {
@@ -2735,6 +3466,9 @@
           "repository_status": "public",
           "release_authors": [
             "SlyC00per"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         },
         {
@@ -2775,6 +3509,12 @@
           "repository_status": "public",
           "release_authors": [
             "antoxa2584x"
+          ],
+          "release_tags": [
+            "v0.2.4",
+            "v0.2.1",
+            "v0.2",
+            "v0.1"
           ]
         },
         {
@@ -2815,6 +3555,9 @@
           "repository_status": "public",
           "release_authors": [
             "R-drg"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         },
         {
@@ -2855,6 +3598,10 @@
           "repository_status": "public",
           "release_authors": [
             "markaurel13"
+          ],
+          "release_tags": [
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -2885,6 +3632,20 @@
           "repository_status": "public",
           "release_authors": [
             "cutarev"
+          ],
+          "release_tags": [
+            "v1.03",
+            "v1.02",
+            "v1.01",
+            "v1.00",
+            "v0.66",
+            "v0.65",
+            "v0.64",
+            "v0.63",
+            "v0.62",
+            "v0.61",
+            "v0.60",
+            "v0.55"
           ]
         },
         {
@@ -2906,6 +3667,11 @@
           "repository_status": "public",
           "release_authors": [
             "DerilDX"
+          ],
+          "release_tags": [
+            "1.2.0",
+            "v1.0.0",
+            "1.1.0"
           ]
         },
         {
@@ -2938,6 +3704,18 @@
           "repository_status": "public",
           "release_authors": [
             "DevZer0D4Y"
+          ],
+          "release_tags": [
+            "switch-R1",
+            "android-R1",
+            "R6-beta.1",
+            "R5-beta.2",
+            "R5-beta.1",
+            "R4",
+            "R5_FINAL",
+            "R3",
+            "R2",
+            "R1"
           ]
         }
       ],
@@ -2968,6 +3746,13 @@
           "repository_status": "public",
           "release_authors": [
             "mrOt4"
+          ],
+          "release_tags": [
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0",
+            "v0.1.0"
           ]
         },
         {
@@ -2989,6 +3774,9 @@
           "repository_status": "public",
           "release_authors": [
             "souldbminerr"
+          ],
+          "release_tags": [
+            "0.1.0-nx"
           ]
         }
       ],
@@ -3019,6 +3807,9 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -3049,6 +3840,14 @@
           "repository_status": "public",
           "release_authors": [
             "xflipperkast"
+          ],
+          "release_tags": [
+            "v1.0.5",
+            "v1.0.4",
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -3079,6 +3878,13 @@
           "repository_status": "public",
           "release_authors": [
             "antoxa2584x"
+          ],
+          "release_tags": [
+            "v0.4.0",
+            "v0.3.3",
+            "v0.3.2",
+            "v0.2",
+            "v0.1"
           ]
         }
       ],
@@ -3090,27 +3896,6 @@
       "version": "test-1 59f1ba2",
       "state": "discovery_candidates",
       "candidates": [
-        {
-          "repo": "Thorhax/Cannonball-NX-Modern",
-          "title": "OutRun",
-          "source": "portzone-index.json",
-          "marker": "sdmc:/switch/Cannonball_Switch/Cannonball_Switch.nro",
-          "asset": "cannonball_switch_build.zip",
-          "name": "cannonball-nx-modern",
-          "evidence": "named title component",
-          "switchports": [
-            {
-              "url": "https://github.com/robzilla10001/SwitchPorts/blob/main/README.md#L431",
-              "title": "OutRun",
-              "version": "1.08-nx",
-              "status": "listed"
-            }
-          ],
-          "repository_status": "public",
-          "release_authors": [
-            "Thorhax"
-          ]
-        },
         {
           "repo": "r4dius/outrun2-decomp",
           "title": "Outrun 2006: Coast 2 Coast",
@@ -3130,10 +3915,28 @@
           "repository_status": "public",
           "release_authors": [
             "r4dius"
+          ],
+          "release_tags": [
+            "0.9",
+            "test-1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "59f1ba2",
+              "sha": "59f1ba23d60464201e7be393af61538a22cb4949",
+              "url": "https://github.com/r4dius/outrun2-decomp/commit/59f1ba23d60464201e7be393af61538a22cb4949"
+            }
           ]
         }
       ],
-      "publisher": "antoxa2584x"
+      "publisher": "antoxa2584x",
+      "rejected_candidates": [
+        {
+          "repo": "Thorhax/Cannonball-NX-Modern",
+          "reason": "Different game or engine, according to upstream repository description.",
+          "source": "https://api.github.com/repos/Thorhax/Cannonball-NX-Modern"
+        }
+      ]
     },
     {
       "topic_id": "6919724",
@@ -3160,6 +3963,11 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.2.0",
+            "v1.1.0",
+            "v1.0.0"
           ]
         },
         {
@@ -3181,6 +3989,10 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.0.1",
+            "v1.0.0"
           ]
         },
         {
@@ -3202,6 +4014,85 @@
           "repository_status": "public",
           "release_authors": [
             "jacquesdupontd"
+          ],
+          "release_tags": [
+            "switch-v0.5.5",
+            "vcop2-v0.1.1",
+            "vcop-v0.2.5",
+            "timecrs2-v0.1.4",
+            "timecris-v0.2.5",
+            "scud-v0.2.7",
+            "hotd-v0.1.4",
+            "dirtdash-v0.1.6",
+            "daytona-v0.2.5",
+            "v0.2.14",
+            "v0.2.13",
+            "scud-android-v0.2.3",
+            "pc-v0.1.14",
+            "dirtdash-android-v0.1.1",
+            "daytona-android-v0.1.1",
+            "android-v0.1.3",
+            "vcop2-v0.1.0",
+            "switch-v0.5.4",
+            "v0.2.8",
+            "vcop-v0.2.4",
+            "timecrs2-v0.1.3",
+            "timecris-v0.2.4",
+            "scud-v0.2.3",
+            "scud-v0.2.2",
+            "hotd-v0.1.3",
+            "dirtdash-v0.1.5",
+            "daytona-v0.2.1",
+            "scud-pc-v0.2.2",
+            "scud-v0.2.1",
+            "scud-android-v0.2.2",
+            "scud-v0.2.0",
+            "timecrs2-v0.1.2",
+            "scud-v0.1.7",
+            "scud-pc-v0.1.1",
+            "scud-android-v0.1.0",
+            "daytona-v0.2.0",
+            "daytona-v0.1.11",
+            "dirtdash-android-v0.1.0",
+            "daytona-v0.1.9",
+            "daytona-v0.1.10",
+            "daytona-android-v0.1.0",
+            "v0.2.7",
+            "vcop-v0.2.3",
+            "timecrs2-v0.1.1",
+            "timecris-v0.2.3",
+            "pc-v0.1.7",
+            "hotd-v0.1.2",
+            "dirtdash-v0.1.4",
+            "daytona-v0.1.8",
+            "daytona-v0.1.7",
+            "dirtdash-v0.1.3",
+            "dirtdash-v0.1.2",
+            "vcop-v0.2.2",
+            "timecrs2-v0.1.0",
+            "hotd-v0.1.1",
+            "timecris-v0.2.2",
+            "hotd-v0.1.0",
+            "v0.2.6",
+            "vcop-v0.2.1",
+            "vcop-v0.2.0",
+            "vcop-v0.1.0",
+            "timecris-v0.2.1",
+            "timecris-v0.2.0",
+            "android-v0.1.2",
+            "v0.2.5",
+            "v0.2.4",
+            "mac-v0.1.0",
+            "linux-v0.1.1",
+            "linux-v0.1.0",
+            "android-v0.1.1",
+            "android-v0.1.0",
+            "v0.2.3",
+            "switch-v0.5.3",
+            "switch-v0.5.1",
+            "v0.2.2",
+            "v0.2.1",
+            "v0.2.0"
           ]
         },
         {
@@ -3223,6 +4114,17 @@
           "repository_status": "public",
           "release_authors": [
             "toniisound"
+          ],
+          "release_tags": [
+            "1.5.3",
+            "1.5.2",
+            "1.5.1",
+            "1.5.0",
+            "1.4.0",
+            "1.3.1",
+            "1.3.0",
+            "1.2.1",
+            "1.0"
           ]
         }
       ],
@@ -3253,6 +4155,10 @@
           "repository_status": "public",
           "release_authors": [
             "R-drg"
+          ],
+          "release_tags": [
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -3283,6 +4189,19 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "v1.0.8",
+            "v1.0.7",
+            "v1.0.6",
+            "v1.0.5",
+            "v1.0.4",
+            "v1.0.3.1",
+            "v1.0.3",
+            "v1.0.2.1",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         },
         {
@@ -3304,6 +4223,13 @@
           "repository_status": "public",
           "release_authors": [
             "FurryLilManChild"
+          ],
+          "release_tags": [
+            "SonicAdventureRe-NX-1.0.0",
+            "SonicAdventureRe-NX-0.5.4",
+            "SonicAdventureRe-NX-0.5.2",
+            "SonicAdventureRe-NX-0.5.1",
+            "SonicAdventureRe-NX-0.5.0"
           ]
         }
       ],
@@ -3336,6 +4262,13 @@
           "repository_status": "public",
           "release_authors": [
             "antoxa2584x"
+          ],
+          "release_tags": [
+            "v0.2.4",
+            "v0.2.3",
+            "v0.2.1",
+            "v0.2",
+            "v0.1"
           ]
         },
         {
@@ -3357,6 +4290,21 @@
           "repository_status": "public",
           "release_authors": [
             "Kaays"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.0.1",
+            "v1.0.0",
+            "v0.7.0",
+            "v0.6.1",
+            "v0.6.0",
+            "v0.5.0",
+            "v0.4.7",
+            "v0.4.5",
+            "v0.4.0",
+            "v0.3.0",
+            "v0.2.0",
+            "v0.1.0"
           ]
         },
         {
@@ -3370,6 +4318,13 @@
           "repository_status": "public",
           "release_authors": [
             "antoxa2584x"
+          ],
+          "release_tags": [
+            "v0.2.4",
+            "v0.2.3",
+            "v0.2.1",
+            "v0.2",
+            "v0.1"
           ]
         },
         {
@@ -3391,10 +4346,17 @@
           "repository_status": "public",
           "release_authors": [
             "zofo007"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.1.0-collectors-beta.1",
+            "v1.0.0",
+            "v1.0.0-collectors-beta.1"
           ]
         }
       ],
-      "publisher": "antoxa2584x"
+      "publisher": "antoxa2584x",
+      "title_id": "0100000000000000"
     },
     {
       "topic_id": "6918569",
@@ -3413,6 +4375,20 @@
           "repository_status": "public",
           "release_authors": [
             "fildicio"
+          ],
+          "release_tags": [
+            "v.1.1.4-Beta-deko3D",
+            "v.1.1.3-Beta-deko3D",
+            "v.1.1.2-Beta-deko3D",
+            "v1.0-jak1",
+            "v1.1.1-Beta"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "7e9f022",
+              "sha": "7e9f022adf0e9636d99ec2badfa663878cd9fd12",
+              "url": "https://github.com/fildicio/jak-project-nx/commit/7e9f022adf0e9636d99ec2badfa663878cd9fd12"
+            }
           ]
         },
         {
@@ -3426,6 +4402,10 @@
           "repository_status": "public",
           "release_authors": [
             "Ahmadsouri"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.0.0"
           ]
         },
         {
@@ -3449,6 +4429,20 @@
           "repository_status": "public",
           "release_authors": [
             "fildicio"
+          ],
+          "release_tags": [
+            "v.1.1.4-Beta-deko3D",
+            "v.1.1.3-Beta-deko3D",
+            "v.1.1.2-Beta-deko3D",
+            "v1.0-jak1",
+            "v1.1.1-Beta"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "7e9f022",
+              "sha": "7e9f022adf0e9636d99ec2badfa663878cd9fd12",
+              "url": "https://github.com/fildicio/jak-project-nx/commit/7e9f022adf0e9636d99ec2badfa663878cd9fd12"
+            }
           ]
         }
       ],
@@ -3485,6 +4479,14 @@
           "repository_status": "archived",
           "release_authors": [
             "nebadasSwifty"
+          ],
+          "release_tags": [
+            "v0.3.0",
+            "v0.2.1",
+            "v0.2.0",
+            "v0.1.3",
+            "v0.1.2",
+            "v0.1.0"
           ]
         },
         {
@@ -3498,6 +4500,12 @@
           "repository_status": "public",
           "release_authors": [
             "The1Day"
+          ],
+          "release_tags": [
+            "v0.1.2.1",
+            "v0.1.2",
+            "v0.1.1",
+            "v0.1.0"
           ]
         }
       ],
@@ -3528,6 +4536,16 @@
           "repository_status": "public",
           "release_authors": [
             "bshurikan"
+          ],
+          "release_tags": [
+            "v1.1.2d",
+            "switch-port-generator",
+            "v1.1.2c",
+            "v1.1.2b",
+            "v1.1.2",
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -3558,6 +4576,10 @@
           "repository_status": "public",
           "release_authors": [
             "DomazinUS"
+          ],
+          "release_tags": [
+            "RC7",
+            "RC6"
           ]
         },
         {
@@ -3579,6 +4601,9 @@
           "repository_status": "public",
           "release_authors": [
             "1weell"
+          ],
+          "release_tags": [
+            "main"
           ]
         }
       ],
@@ -3609,6 +4634,15 @@
           "repository_status": "public",
           "release_authors": [
             "liartes"
+          ],
+          "release_tags": [
+            "v1.0.6",
+            "v1.0.5",
+            "v1.0.4",
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         },
         {
@@ -3630,6 +4664,15 @@
           "repository_status": "public",
           "release_authors": [
             "GreenSwampDweller"
+          ],
+          "release_tags": [
+            "1.2.1",
+            "1.2.0",
+            "1.1.1",
+            "1.1.0",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -3660,6 +4703,12 @@
           "repository_status": "public",
           "release_authors": [
             "aks796"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -3690,6 +4739,12 @@
           "repository_status": "public",
           "release_authors": [
             "aks796"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -3711,6 +4766,11 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -3741,6 +4801,13 @@
           "repository_status": "public",
           "release_authors": [
             "artslay"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -3781,6 +4848,21 @@
           "repository_status": "public",
           "release_authors": [
             "antoxa2584x"
+          ],
+          "release_tags": [
+            "v0.6.0",
+            "v0.5.13",
+            "v0.5.9",
+            "v0.5.8",
+            "v0.5",
+            "v0.5.6",
+            "v0.4.5",
+            "v0.4.3",
+            "v0.4",
+            "v0.3.5",
+            "v0.3",
+            "v.0.2",
+            "v0.1"
           ]
         }
       ],
@@ -3811,6 +4893,10 @@
           "repository_status": "public",
           "release_authors": [
             "artslay"
+          ],
+          "release_tags": [
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -3841,6 +4927,16 @@
           "repository_status": "public",
           "release_authors": [
             "SantiBros"
+          ],
+          "release_tags": [
+            "v0.4.0",
+            "v0.3.2",
+            "v0.3.1",
+            "v0.3.0",
+            "v0.2.8",
+            "v0.2.7",
+            "v0.2.6",
+            "v0.2.5"
           ]
         }
       ],
@@ -3871,6 +4967,11 @@
           "repository_status": "public",
           "release_authors": [
             "ipungsx"
+          ],
+          "release_tags": [
+            "0.2.2",
+            "0.2.1",
+            "0.2.0"
           ]
         },
         {
@@ -3892,6 +4993,10 @@
           "repository_status": "public",
           "release_authors": [
             "JohnUzoka"
+          ],
+          "release_tags": [
+            "switch-v0.2.0",
+            "switch-v0.1.0"
           ]
         },
         {
@@ -3913,6 +5018,10 @@
           "repository_status": "public",
           "release_authors": [
             "the-deshpande"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.0.0"
           ]
         },
         {
@@ -3934,6 +5043,9 @@
           "repository_status": "public",
           "release_authors": [
             "VasilkovND"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         },
         {
@@ -3947,6 +5059,21 @@
           "repository_status": "public",
           "release_authors": [
             "zqzhuhai-commits"
+          ],
+          "release_tags": [
+            "ds2-localization-tool-20261023",
+            "v0.3.8-zh-autosplash-test",
+            "v0.3.8-l3-zh-hd-test",
+            "v0.3.7-zh-controller-test",
+            "v0.3.6-xiao-fan",
+            "v0.3.5-xiao-fan",
+            "v0.3.5-jit-startup",
+            "v0.3.4-clock-diagnostic",
+            "v0.3.3-partial-hd-diagnostic",
+            "v0.3.2-development",
+            "v0.3.2",
+            "ds2-xiao-fan-icon-20261023",
+            "ds2-chinese-dat-test-20261023"
           ]
         },
         {
@@ -3970,10 +5097,14 @@
           "repository_status": "public",
           "release_authors": [
             "Eladerino"
+          ],
+          "release_tags": [
+            "v1.3.0"
           ]
         }
       ],
-      "publisher": "Unknown"
+      "publisher": "Unknown",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6910675",
@@ -4000,6 +5131,9 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.1.8"
           ]
         },
         {
@@ -4040,6 +5174,10 @@
           "repository_status": "public",
           "release_authors": [
             "worthis"
+          ],
+          "release_tags": [
+            "1.0.1.0",
+            "1.0.0.0"
           ]
         }
       ],
@@ -4070,6 +5208,10 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.0.1",
+            "v1.0.0"
           ]
         },
         {
@@ -4091,6 +5233,9 @@
           "repository_status": "public",
           "release_authors": [
             "boraeskicioglu"
+          ],
+          "release_tags": [
+            "0.1"
           ]
         }
       ],
@@ -4121,6 +5266,15 @@
           "repository_status": "public",
           "release_authors": [
             "kandowontu2"
+          ],
+          "release_tags": [
+            "v0.0.8.8.3",
+            "v0.0.8.8.2",
+            "v0.0.8.8.1",
+            "v0.0.8.8",
+            "v0.0.8.7",
+            "v0.0.8.6",
+            "v0.0.8"
           ]
         }
       ],
@@ -4151,6 +5305,12 @@
           "repository_status": "public",
           "release_authors": [
             "1timewire1"
+          ],
+          "release_tags": [
+            "1.2.0",
+            "1.1.0",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -4181,6 +5341,12 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v1.01.0",
+            "v1.00.92",
+            "v1.00.91",
+            "v1.0.0"
           ]
         }
       ],
@@ -4211,6 +5377,9 @@
           "repository_status": "public",
           "release_authors": [
             "aks796"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -4241,6 +5410,13 @@
           "repository_status": "public",
           "release_authors": [
             "1timewire1"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -4263,6 +5439,9 @@
           "repository_status": "public",
           "release_authors": [
             "Electr0Whale"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         },
         {
@@ -4284,6 +5463,21 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.5.2",
+            "1.5.1",
+            "1.5.0",
+            "1.4.4",
+            "1.4.3",
+            "1.4.2",
+            "1.4.1",
+            "1.4.0",
+            "1.3.1",
+            "1.3.0",
+            "1.2.0",
+            "1.1.0",
+            "1.0.0"
           ]
         }
       ],
@@ -4314,6 +5508,9 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         },
         {
@@ -4327,6 +5524,11 @@
           "repository_status": "public",
           "release_authors": [
             "Hahalegend"
+          ],
+          "release_tags": [
+            "v1.1.1-v0.111.1",
+            "v1.1.0-v0.111.1",
+            "mesa-sdk-26.2.4"
           ]
         }
       ],
@@ -4349,10 +5551,15 @@
           "repository_status": "public",
           "release_authors": [
             "LoLrD"
+          ],
+          "release_tags": [
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
-      "publisher": "M0jso, ParalympicsProd, Lapsus$"
+      "publisher": "M0jso, ParalympicsProd, Lapsus$",
+      "title_id": "0100B00B51230000"
     },
     {
       "topic_id": "6898155",
@@ -4379,6 +5586,9 @@
           "repository_status": "public",
           "release_authors": [
             "boraeskicioglu"
+          ],
+          "release_tags": [
+            "v0.1.46"
           ]
         }
       ],
@@ -4409,6 +5619,10 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -4439,6 +5653,9 @@
           "repository_status": "public",
           "release_authors": [
             "PalindromicBreadLoaf"
+          ],
+          "release_tags": [
+            "v1.0.1-switch"
           ]
         }
       ],
@@ -4469,6 +5686,12 @@
           "repository_status": "archived",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -4490,6 +5713,10 @@
           "repository_status": "public",
           "release_authors": [
             "6eone6"
+          ],
+          "release_tags": [
+            "v2.2.0",
+            "v2.1.0"
           ]
         }
       ],
@@ -4520,6 +5747,11 @@
           "repository_status": "archived",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -4550,6 +5782,10 @@
           "repository_status": "public",
           "release_authors": [
             "boraeskicioglu"
+          ],
+          "release_tags": [
+            "1.2.1-nx",
+            "1.2.0-nx"
           ]
         }
       ],
@@ -4580,6 +5816,9 @@
           "repository_status": "archived",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -4610,6 +5849,10 @@
           "repository_status": "public",
           "release_authors": [
             "DI4VOLO-dev"
+          ],
+          "release_tags": [
+            "v0.2",
+            "v0.1"
           ]
         }
       ],
@@ -4640,6 +5883,108 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.4.18",
+            "v0.4.17",
+            "v0.4.16",
+            "v0.4.15",
+            "v0.4.14",
+            "v0.4.13",
+            "v0.4.12",
+            "v0.4.11",
+            "v0.4.10",
+            "v0.4.9",
+            "v0.4.8",
+            "v0.4.7",
+            "v0.4.6",
+            "v0.4.5",
+            "v0.4.4",
+            "v0.4.3",
+            "v0.4.2",
+            "v0.4.1",
+            "v0.4.0",
+            "v0.3.99",
+            "v0.3.98",
+            "v0.3.97",
+            "v0.3.96",
+            "v0.3.95",
+            "v0.3.94",
+            "v0.3.93",
+            "v0.3.92",
+            "v0.3.91",
+            "v0.3.90",
+            "v0.3.89",
+            "v0.3.88",
+            "v0.3.87",
+            "v0.3.86",
+            "v0.3.85",
+            "v0.3.84",
+            "v0.3.83",
+            "v0.3.82",
+            "v0.3.81",
+            "v0.3.80",
+            "v0.3.79",
+            "v0.3.78",
+            "v0.3.77",
+            "v0.3.76",
+            "v0.3.75",
+            "v0.3.74",
+            "v0.3.73",
+            "v0.3.72",
+            "v0.3.71",
+            "v0.3.70",
+            "v0.3.69",
+            "v0.3.68",
+            "v0.3.67",
+            "v0.3.66",
+            "v0.3.65",
+            "v0.3.64",
+            "v0.3.63",
+            "v0.3.62",
+            "v0.3.61",
+            "v0.3.60",
+            "v0.3.59",
+            "v0.3.58",
+            "v0.3.57",
+            "v0.3.56",
+            "v0.3.55",
+            "v0.3.54",
+            "v0.3.53",
+            "v0.3.52",
+            "v0.3.51",
+            "v0.3.50",
+            "v0.3.49",
+            "v0.3.48",
+            "v0.3.47",
+            "v0.3.46",
+            "v0.3.45",
+            "v0.3.44",
+            "v0.3.43",
+            "v0.3.42",
+            "v0.3.41",
+            "v0.3.40",
+            "v0.3.39",
+            "v0.3.38",
+            "v0.3.37",
+            "v0.3.36",
+            "v0.3.35",
+            "v0.3.34",
+            "v0.3.33",
+            "v0.3.32",
+            "v0.3.31",
+            "v0.3.30",
+            "v0.3.29",
+            "v0.3.28",
+            "v0.3.27",
+            "v0.3.26",
+            "v0.3.25",
+            "v0.3.23",
+            "v0.3.22",
+            "v0.3.21",
+            "v0.3.20",
+            "v0.3.19",
+            "v0.3.18"
           ]
         }
       ],
@@ -4670,6 +6015,23 @@
           "repository_status": "public",
           "release_authors": [
             "timschneeb"
+          ],
+          "release_tags": [
+            "9.3.2-nx1",
+            "9.3.1-nx3",
+            "9.3.1-nx2",
+            "9.3.1-nx1",
+            "9.3.0-nx1",
+            "9.2.3-nx5",
+            "9.2.3-nx4",
+            "9.2.3-nx3",
+            "9.2.3-nx2",
+            "9.2.3-nx1",
+            "9.1.1-nx5",
+            "9.1.1-nx4",
+            "9.1.1-nx3",
+            "9.1.1-nx2",
+            "9.1.1-nx1"
           ]
         },
         {
@@ -4688,6 +6050,63 @@
             "garrettjoecox",
             "leggettc18",
             "serprex"
+          ],
+          "release_tags": [
+            "9.3.3",
+            "9.3.2",
+            "9.3.1",
+            "9.3.0",
+            "9.2.3",
+            "9.2.2",
+            "9.2.1",
+            "9.2.0",
+            "9.1.2",
+            "9.1.1",
+            "9.1.0",
+            "9.0.5",
+            "9.0.4",
+            "9.0.3",
+            "9.0.2",
+            "9.0.1",
+            "9.0.0",
+            "let-it-snow-2024",
+            "8.0.6",
+            "8.0.5",
+            "8.0.4",
+            "8.0.3-letitsnow",
+            "8.0.3",
+            "8.0.2",
+            "8.0.1",
+            "8.0.0",
+            "7.1.1",
+            "7.1.0",
+            "7.0.2",
+            "7.0.1",
+            "7.0.0",
+            "6.1.2",
+            "6.1.1-aprilfools",
+            "6.1.1",
+            "6.1.0",
+            "6.0.0",
+            "5.1.4",
+            "5.1.3",
+            "5.1.2",
+            "5.1.1",
+            "5.1.0",
+            "5.0.2",
+            "5.0.1",
+            "5.0.0",
+            "4.0.5",
+            "4.0.4",
+            "4.0.3",
+            "4.0.2",
+            "4.0.1",
+            "4.0.0",
+            "3.0.2",
+            "3.0.1",
+            "3.0.0",
+            "2.0.0",
+            "1.0.0"
           ]
         }
       ],
@@ -4718,6 +6137,9 @@
           "repository_status": "public",
           "release_authors": [
             "delsonazevedo"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -4748,6 +6170,9 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -4778,6 +6203,11 @@
           "repository_status": "public",
           "release_authors": [
             "digdat0"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0-beta"
           ]
         },
         {
@@ -4799,6 +6229,21 @@
           "repository_status": "public",
           "release_authors": [
             "PalindromicBreadLoaf"
+          ],
+          "release_tags": [
+            "v3.0.0-RC1",
+            "v2.2.3-RC1",
+            "v2.2.2",
+            "v2.2.1",
+            "v2.2.0",
+            "v2.1.0-RC1",
+            "v2.0.0",
+            "v2.0.0-RC1",
+            "v1.3.0-RC1",
+            "v1.2.2",
+            "v1.2.1",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -4830,10 +6275,27 @@
           "release_authors": [
             "NaGaa95",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "1.3.6",
+            "1.3.5",
+            "1.3.4",
+            "1.3.3",
+            "1.3.2",
+            "1.3.1",
+            "1.3.0",
+            "shader-packs",
+            "1.2.0",
+            "1.1.3",
+            "1.1.2",
+            "1.1.1",
+            "1.1.0",
+            "1.0.0"
           ]
         }
       ],
-      "publisher": "NaGaa95"
+      "publisher": "NaGaa95",
+      "title_id": "01007D5508F1D000"
     },
     {
       "topic_id": "6870845",
@@ -4860,6 +6322,15 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.6",
+            "1.0.5",
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -4873,6 +6344,9 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v1.1.0"
           ]
         }
       ],
@@ -4903,6 +6377,11 @@
           "repository_status": "public",
           "release_authors": [
             "PalindromicBreadLoaf"
+          ],
+          "release_tags": [
+            "1.1.0",
+            "1.0.3",
+            "1.0.1"
           ]
         }
       ],
@@ -4935,7 +6414,12 @@
             "YoshiCrystal9"
           ],
           "publisher_alias": "YoshiCrystal",
-          "publisher_alias_evidence": "https://api.github.com/users/YoshiCrystal9"
+          "publisher_alias_evidence": "https://api.github.com/users/YoshiCrystal9",
+          "release_tags": [
+            "4.0.0",
+            "3.0.2",
+            "1.1.2"
+          ]
         },
         {
           "repo": "reflex909/2ship2harkinian-Switch",
@@ -4956,6 +6440,18 @@
           "repository_status": "public",
           "release_authors": [
             "reflex909"
+          ],
+          "release_tags": [
+            "switch-5.0.1-v7.3",
+            "switch-5.0.1-v7.2",
+            "switch-5.0.1-v7",
+            "switch-5.0.1-v6",
+            "switch-5.0.1-v3",
+            "switch-5.0.1-v2",
+            "switch-5.0.0-v3",
+            "switch-5.0.0-v1",
+            "v4.0.2-switch.1",
+            "v4.0.2-charlie-nx"
           ]
         },
         {
@@ -4969,6 +6465,9 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v1.0.2"
           ]
         },
         {
@@ -4982,6 +6481,10 @@
           "repository_status": "public",
           "release_authors": [
             "Dima353"
+          ],
+          "release_tags": [
+            "4.0.0",
+            "3.0.2"
           ]
         }
       ],
@@ -5012,6 +6515,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -5033,6 +6542,11 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "release2",
+            "release"
           ]
         },
         {
@@ -5047,6 +6561,26 @@
           "release_authors": [
             "Berny23",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v1.3.7",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.3",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3.0",
+            "v1.2.1",
+            "v1.2.0",
+            "v1.1.0",
+            "v1.0.6",
+            "v1.0.5",
+            "v1.0.4",
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -5077,6 +6611,10 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.8.0-R2",
+            "1.8.0"
           ]
         }
       ],
@@ -5107,6 +6645,13 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -5137,6 +6682,11 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -5158,6 +6708,10 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -5179,6 +6733,11 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -5202,6 +6761,10 @@
           "repository_status": "public",
           "release_authors": [
             "SebastianArevalo94"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.0.0"
           ]
         },
         {
@@ -5252,6 +6815,22 @@
           "repository_status": "archived",
           "release_authors": [
             "uyjulian"
+          ],
+          "release_tags": [
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7",
+            "v1.6.1",
+            "v1.6",
+            "v1.5",
+            "v1.4",
+            "v1.3",
+            "v1.2",
+            "v1.1",
+            "v1.0"
           ]
         },
         {
@@ -5265,10 +6844,15 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
-      "publisher": "BerenNK"
+      "publisher": "BerenNK",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6596251",
@@ -5305,6 +6889,9 @@
           "repository_status": "public",
           "release_authors": [
             "shooterspps"
+          ],
+          "release_tags": [
+            "prerelease-3"
           ]
         },
         {
@@ -5326,6 +6913,18 @@
           "repository_status": "public",
           "release_authors": [
             "JohnJames29"
+          ],
+          "release_tags": [
+            "V3",
+            "Prerelease-2"
+          ],
+          "catalog_release_aliases": [
+            {
+              "version": "Prerelease 2",
+              "tag": "Prerelease-2",
+              "exact": true,
+              "url": "https://github.com/JohnJames29/duckstation-nx/releases/tag/Prerelease-2"
+            }
           ]
         }
       ],
@@ -5356,6 +6955,9 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v0.7.0"
           ]
         },
         {
@@ -5377,6 +6979,16 @@
           "repository_status": "public",
           "release_authors": [
             "ZenoArrows"
+          ],
+          "release_tags": [
+            "v0.6.1",
+            "v0.6",
+            "v0.5",
+            "v0.4",
+            "v0.4-vita",
+            "v0.3",
+            "v0.2",
+            "v0.1"
           ]
         }
       ],
@@ -5407,6 +7019,9 @@
           "repository_status": "public",
           "release_authors": [
             "delsonazevedo"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         },
         {
@@ -5421,6 +7036,10 @@
           "release_authors": [
             "github-actions[bot]",
             "toniisound"
+          ],
+          "release_tags": [
+            "v1.1.1",
+            "1.1.0"
           ]
         }
       ],
@@ -5451,6 +7070,10 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -5481,6 +7104,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -5511,6 +7140,11 @@
           "repository_status": "public",
           "release_authors": [
             "digdat0"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0-beta"
           ]
         },
         {
@@ -5524,6 +7158,9 @@
           "repository_status": "public",
           "release_authors": [
             "rashevskyv"
+          ],
+          "release_tags": [
+            "v1.0.3-ua.1"
           ]
         },
         {
@@ -5545,6 +7182,30 @@
           "repository_status": "public",
           "release_authors": [
             "teclilla18"
+          ],
+          "release_tags": [
+            "v0.15.5",
+            "v0.14.4",
+            "v0.14.2",
+            "v0.14.1",
+            "v0.14.0",
+            "v0.13.7",
+            "v0.13.6",
+            "v0.13.5",
+            "v0.13.0",
+            "v0.12.1",
+            "v0.12.0",
+            "v0.11.0",
+            "v0.10.2",
+            "v0.10.1",
+            "v0.10.0",
+            "v0.9.0",
+            "v0.9.0-switch2-alpha.3",
+            "v0.8.7-switch2-alpha.2",
+            "v0.8.6-switch2-alpha.1",
+            "v0.8.3",
+            "v0.8.2",
+            "v0.8.1"
           ]
         },
         {
@@ -5558,6 +7219,17 @@
           "repository_status": "public",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "vita-1.7",
+            "switch-1.3",
+            "vita-1.6",
+            "switch-1.2",
+            "switch-1.1",
+            "switch-1.0",
+            "vita-1.5.1",
+            "vita-1.5",
+            "vita-1.4"
           ]
         },
         {
@@ -5579,6 +7251,10 @@
           "repository_status": "public",
           "release_authors": [
             "barelyagamer"
+          ],
+          "release_tags": [
+            "v1.1",
+            "v1.0"
           ]
         },
         {
@@ -5600,6 +7276,20 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.2.5",
+            "1.2.4",
+            "1.2.3",
+            "1.2.2",
+            "1.2.1",
+            "1.2.0",
+            "1.1.0",
+            "1.0.4",
+            "1.0.3-v2",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -5621,6 +7311,13 @@
           "repository_status": "public",
           "release_authors": [
             "PalindromicBreadLoaf"
+          ],
+          "release_tags": [
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.0",
+            "v1.0.0-rc2",
+            "v1.0.0-rc1"
           ]
         },
         {
@@ -5636,6 +7333,26 @@
           "repository_status": "public",
           "release_authors": [
             "danfromtico"
+          ],
+          "release_tags": [
+            "0.8.2",
+            "0.8.1",
+            "0.8.0",
+            "0.7.9",
+            "0.7.8",
+            "0.7.7",
+            "0.7.6",
+            "0.7.5",
+            "0.7.4",
+            "0.7.3",
+            "0.7.2",
+            "0.7.1",
+            "0.7.0",
+            "0.6.0",
+            "0.5.0",
+            "0.4.0-alpha",
+            "0.3.0-alpha",
+            "alpha"
           ]
         }
       ],
@@ -5666,6 +7383,13 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -5687,6 +7411,11 @@
           "repository_status": "public",
           "release_authors": [
             "rashevskyv"
+          ],
+          "release_tags": [
+            "v0.8.265",
+            "v0.8.200",
+            "v0.8.128"
           ]
         }
       ],
@@ -5710,6 +7439,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -5740,6 +7553,9 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
+          ],
+          "release_tags": [
+            "1.2-nx1"
           ]
         }
       ],
@@ -5770,6 +7586,10 @@
           "repository_status": "public",
           "release_authors": [
             "JohnUzoka"
+          ],
+          "release_tags": [
+            "switch-v0.2.0",
+            "switch-v0.1.0"
           ]
         },
         {
@@ -5783,7 +7603,8 @@
           "repository_status": "public"
         }
       ],
-      "publisher": "NaGaa95, PalindromicBreadLoaf"
+      "publisher": "NaGaa95, PalindromicBreadLoaf",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6367428",
@@ -5810,6 +7631,34 @@
           "repository_status": "public",
           "release_authors": [
             "delsonazevedo"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
+          ]
+        },
+        {
+          "repo": "snesrev/smw",
+          "title": "Super Mario World",
+          "source": "https://github.com/snesrev/smw/commit/f9897730759c1084b2c1ec1fdaacff57d4483cd2",
+          "marker": "",
+          "asset": "",
+          "name": "",
+          "evidence": "Exact catalog commit f989773; commit tree includes src/platform/switch.",
+          "repository_status": "public",
+          "release_authors": [
+            "snesrev"
+          ],
+          "release_tags": [
+            "v0.1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "f989773",
+              "sha": "f9897730759c1084b2c1ec1fdaacff57d4483cd2",
+              "url": "https://github.com/snesrev/smw/commit/f9897730759c1084b2c1ec1fdaacff57d4483cd2"
+            }
           ]
         }
       ],
@@ -5840,6 +7689,15 @@
           "repository_status": "public",
           "release_authors": [
             "Alexgg1014"
+          ],
+          "release_tags": [
+            "v1.3.0",
+            "v1.2.2",
+            "v1.2.1",
+            "v1.2.0",
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.0"
           ]
         },
         {
@@ -5871,6 +7729,9 @@
           "repository_status": "public",
           "release_authors": [
             "snesrev"
+          ],
+          "release_tags": [
+            "v0.3"
           ]
         }
       ],
@@ -5902,6 +7763,11 @@
           "release_authors": [
             "MegaMech",
             "PurpleHato"
+          ],
+          "release_tags": [
+            "1.0.0",
+            "0.9.9.1",
+            "0.9.9"
           ]
         }
       ],
@@ -5924,6 +7790,18 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
+          ],
+          "release_tags": [
+            "nx4.11pre-2",
+            "nx4.11pre-1",
+            "nx4.7.1-1",
+            "nx4.6pre-7",
+            "nx4.4pre-6",
+            "nx4.3pre-5",
+            "nx4.3pre-4",
+            "nx4.2pre-3",
+            "nx4.2pre-1",
+            "nx4.2pre-2"
           ]
         }
       ],
@@ -5954,6 +7832,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -5975,6 +7859,15 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.6",
+            "1.0.5",
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -6006,6 +7899,10 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -6019,6 +7916,9 @@
           "repository_status": "public",
           "release_authors": [
             "r4lix"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         }
       ],
@@ -6050,6 +7950,13 @@
           "release_authors": [
             "KiritoDv",
             "Malkierian"
+          ],
+          "release_tags": [
+            "3.0.0",
+            "2.0.0",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -6073,6 +7980,10 @@
           "repository_status": "public",
           "release_authors": [
             "Dima353"
+          ],
+          "release_tags": [
+            "1.1",
+            "1.0"
           ]
         }
       ],
@@ -6103,6 +8014,11 @@
           "repository_status": "public",
           "release_authors": [
             "digdat0"
+          ],
+          "release_tags": [
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0-beta"
           ]
         },
         {
@@ -6124,6 +8040,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -6154,6 +8076,11 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.11",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -6184,7 +8111,15 @@
           "repository_status": "public",
           "release_authors": [
             "KranKRival"
-          ]
+          ],
+          "release_tags": [
+            "1.2.1",
+            "1.2.0",
+            "1.0.0"
+          ],
+          "catalog_project_match": true,
+          "catalog_project_evidence": "Catalog names OpenJazzNX; project explicitly ports OpenJazz to Switch.",
+          "catalog_project_source": "https://api.github.com/repos/KranKRival/OpenJazzNX"
         },
         {
           "repo": "AlisterT/openjazz",
@@ -6198,6 +8133,16 @@
           "release_authors": [
             "carstene1ns",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "continuous",
+            "20260301",
+            "20260218",
+            "20240919",
+            "20231028",
+            "20190106",
+            "20180522",
+            "20171024"
           ]
         }
       ],
@@ -6228,10 +8173,20 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.4.4-nx.7",
+            "v0.4.4-nx.6",
+            "v0.4.4-nx.5",
+            "v0.4.4-nx.4",
+            "v0.4.4-nx.3",
+            "v0.4.4-nx.2",
+            "v0.4.4-nx.1"
           ]
         }
       ],
-      "publisher": "amydevs"
+      "publisher": "amydevs",
+      "title_id": "01009E85B2FB2000"
     },
     {
       "topic_id": "6857505",
@@ -6258,6 +8213,35 @@
           "repository_status": "public",
           "release_authors": [
             "HayatoG"
+          ],
+          "release_tags": [
+            "switch-v1.4.3-20260702",
+            "switch-v1.4.2-20260624",
+            "switch-v1.4.1-opt-20260620",
+            "switch-v1.4.1-20260619",
+            "switch-v1.4.1-20260618",
+            "switch-2026-06-04",
+            "switch-2026-06-02-msgfix"
+          ],
+          "catalog_release_aliases": [
+            {
+              "version": "1.4.1.0",
+              "tag": "switch-v1.4.1-opt-20260620",
+              "exact": false,
+              "url": "https://github.com/HayatoG/dusklight/releases/tag/switch-v1.4.1-opt-20260620"
+            },
+            {
+              "version": "1.4.1.0",
+              "tag": "switch-v1.4.1-20260619",
+              "exact": false,
+              "url": "https://github.com/HayatoG/dusklight/releases/tag/switch-v1.4.1-20260619"
+            },
+            {
+              "version": "1.4.1.0",
+              "tag": "switch-v1.4.1-20260618",
+              "exact": false,
+              "url": "https://github.com/HayatoG/dusklight/releases/tag/switch-v1.4.1-20260618"
+            }
           ]
         },
         {
@@ -6279,6 +8263,24 @@
           "repository_status": "public",
           "release_authors": [
             "Alexgg1014"
+          ],
+          "release_tags": [
+            "v1.2.1",
+            "v1.2.0",
+            "v1.2.0-beta.1",
+            "v1.1.6",
+            "v1.1.5",
+            "v1.1.4",
+            "v1.1.3",
+            "v1.1.2",
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0",
+            "v1.0.0-beta.2",
+            "v1.0.0-beta.1"
           ]
         },
         {
@@ -6300,10 +8302,15 @@
           "repository_status": "public",
           "release_authors": [
             "souldbminerr"
+          ],
+          "release_tags": [
+            "v2.0.0-nx2",
+            "v2.0.0"
           ]
         }
       ],
-      "publisher": "TwilitRealm, givethesourceplox"
+      "publisher": "TwilitRealm, givethesourceplox",
+      "title_id": "0100AAA1E1BE1000"
     },
     {
       "topic_id": "6886936",
@@ -6330,6 +8337,11 @@
           "repository_status": "public",
           "release_authors": [
             "worthis"
+          ],
+          "release_tags": [
+            "1.1.4",
+            "1.1.3",
+            "1.1.1"
           ]
         }
       ],
@@ -6360,6 +8372,13 @@
           "repository_status": "public",
           "release_authors": [
             "SirSamael"
+          ],
+          "release_tags": [
+            "v0.7.0",
+            "v0.6.5",
+            "v0.6.0",
+            "v0.5.0-beta",
+            "v0.1.0"
           ]
         }
       ],
@@ -6390,6 +8409,28 @@
           "repository_status": "public",
           "release_authors": [
             "RohanBhattacharyya"
+          ],
+          "release_tags": [
+            "v1.1",
+            "v1.0.5",
+            "v1.0.4",
+            "v1.0.3",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0",
+            "v0.4.0-beta",
+            "v1.0-rc-2",
+            "v0.3.7-beta",
+            "v0.3.6-beta",
+            "v0.3.5-beta",
+            "v0.3.4-alpha",
+            "v0.3.3-alpha",
+            "v0.3.2-alpha",
+            "v0.3.1-alpha",
+            "v0.3.0-alpha",
+            "v1.0-rc-1",
+            "v0.2.0-alpha",
+            "v0.1-alpha"
           ]
         }
       ],
@@ -6412,6 +8453,9 @@
           "repository_status": "public",
           "release_authors": [
             "wwwklopar"
+          ],
+          "release_tags": [
+            "v0.6"
           ]
         },
         {
@@ -6425,6 +8469,10 @@
           "repository_status": "public",
           "release_authors": [
             "Axolat000"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -6448,6 +8496,13 @@
           "release_authors": [
             "fgsfdsfgs",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "continuous-switch_newer",
+            "continuous-psvita",
+            "continuous",
+            "v0.20-nx2",
+            "v0.20-nx1"
           ]
         },
         {
@@ -6470,6 +8525,12 @@
           "release_authors": [
             "a1batross",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "continuous",
+            "continuous-unvendoring",
+            "continuous-new_vgui_support_api",
+            "v0.20"
           ]
         }
       ],
@@ -6492,6 +8553,17 @@
           "repository_status": "archived",
           "release_authors": [
             "htv04"
+          ],
+          "release_tags": [
+            "v1.1.0-beta.2-1",
+            "april-fools-dos-2",
+            "v1.1.0-beta.2",
+            "v1.1.0-beta.1",
+            "v1.0.1",
+            "v1.0.0",
+            "v1.0.0-beta.3",
+            "v1.0.0-beta.2",
+            "v1.0.0-beta.1"
           ]
         }
       ],
@@ -6522,6 +8594,9 @@
           "repository_status": "public",
           "release_authors": [
             "delsonazevedo"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         },
         {
@@ -6536,6 +8611,10 @@
           "release_authors": [
             "github-actions[bot]",
             "toniisound"
+          ],
+          "release_tags": [
+            "v1.1.1",
+            "1.1.0"
           ]
         }
       ],
@@ -6561,6 +8640,48 @@
           "release_authors": [
             "Wohlstand",
             "ds-sloth"
+          ],
+          "release_tags": [
+            "v1.7.4.3",
+            "v1.7.4.2-hotfix",
+            "v1.7.4.1",
+            "v1.7.4",
+            "v1.3.7.3-1",
+            "v1.3.7.3",
+            "v1.3.7.2-1",
+            "v1.3.7.2",
+            "v1.3.7.1-2",
+            "v1.3.7.1-1",
+            "v1.3.7.1",
+            "v1.3.7-hotfix2",
+            "v1.3.7-hotfix1",
+            "v1.3.7",
+            "v1.3.7-beta",
+            "v1.3.6.6",
+            "v1.3.6.5",
+            "v1.3.6.4",
+            "v1.3.6.3",
+            "v1.3.6.2",
+            "v1.3.6.1",
+            "v1.3.6.1-beta",
+            "v1.3.6",
+            "v1.3.5.3-1",
+            "v1.3.5.3",
+            "v1.3.5.2-1",
+            "v1.3.5.2",
+            "v1.3.5.1",
+            "v1.3.5",
+            "v1.3-pre-alpha",
+            "v1.3",
+            "v.1.3.4",
+            "v1.3.3.1",
+            "v1.3.3",
+            "v1.3.2.4",
+            "v1.3.2.3",
+            "v1.3.2.2",
+            "1.3.2.1",
+            "1.3.2",
+            "1.3.1"
           ]
         }
       ],
@@ -6591,6 +8712,11 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v1.00b-r3",
+            "v1.00b-r2",
+            "v1.00b-r1"
           ]
         }
       ],
@@ -6614,6 +8740,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -6644,6 +8854,26 @@
           "repository_status": "public",
           "release_authors": [
             "rsn8887"
+          ],
+          "release_tags": [
+            "1.15",
+            "1.14",
+            "1.13",
+            "1.12",
+            "v1.11",
+            "1.10",
+            "1.9switch",
+            "1.9",
+            "1.8",
+            "1.7",
+            "1.6",
+            "1.5",
+            "1.4",
+            "1.3",
+            "1.2",
+            "1.1",
+            "1.0",
+            "0.9"
           ]
         }
       ],
@@ -6674,6 +8904,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "0.83.0.4",
+            "0.83.0.3",
+            "0.83.0.2",
+            "0.83.0"
           ]
         }
       ],
@@ -6704,6 +8940,12 @@
           "repository_status": "public",
           "release_authors": [
             "capsterx"
+          ],
+          "release_tags": [
+            "v0.8r3",
+            "v0.8r2",
+            "v0.8rc1.1",
+            "v0.8rc1"
           ]
         }
       ],
@@ -6734,6 +8976,9 @@
           "repository_status": "public",
           "release_authors": [
             "delsonazevedo"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -6764,6 +9009,10 @@
           "repository_status": "public",
           "release_authors": [
             "ryandeering"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -6794,6 +9043,10 @@
           "repository_status": "public",
           "release_authors": [
             "ryandeering"
+          ],
+          "release_tags": [
+            "v1.1.0",
+            "v1.0.0"
           ]
         },
         {
@@ -6815,6 +9068,12 @@
           "repository_status": "public",
           "release_authors": [
             "ryandeering"
+          ],
+          "release_tags": [
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.1",
+            "v1.0.0"
           ]
         }
       ],
@@ -6845,6 +9104,12 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
+          ],
+          "release_tags": [
+            "0.46.0-nx4",
+            "0.46.0-nx3",
+            "0.46.0-nx2",
+            "0.46.0-nx1"
           ]
         },
         {
@@ -6866,6 +9131,9 @@
           "repository_status": "public",
           "release_authors": [
             "seamusduncmcgrath"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -6915,6 +9183,27 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.3.2",
+            "1.3.1",
+            "1.3.0",
+            "1.2.2",
+            "1.2.1",
+            "1.2.0",
+            "1.1.2",
+            "1.1.1",
+            "1.1.0",
+            "1.0.9",
+            "1.0.8",
+            "1.0.7",
+            "1.0.6",
+            "1.0.5",
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -6928,6 +9217,9 @@
           "repository_status": "public",
           "release_authors": [
             "r4lix"
+          ],
+          "release_tags": [
+            "1.1.0"
           ]
         }
       ],
@@ -6960,6 +9252,84 @@
             "fheroes2-deploy",
             "github-actions[bot]",
             "ihhub"
+          ],
+          "release_tags": [
+            "1.1.18",
+            "1.1.17",
+            "1.1.16",
+            "1.1.15",
+            "1.1.14",
+            "1.1.13",
+            "1.1.12",
+            "1.1.11",
+            "1.1.10",
+            "1.1.9",
+            "fheroes2-emscripten-sdl2_dev",
+            "fheroes2-emscripten-sdl2-mt_dev",
+            "1.1.8",
+            "1.1.7",
+            "1.1.6",
+            "1.1.5",
+            "1.1.4",
+            "1.1.3",
+            "1.1.2",
+            "1.1.1",
+            "1.1.0",
+            "1.0.13",
+            "1.0.12",
+            "1.0.11",
+            "1.0.10",
+            "1.0.9",
+            "1.0.8",
+            "1.0.7",
+            "1.0.6",
+            "1.0.5",
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0",
+            "0.9.21",
+            "fheroes2-android",
+            "0.9.20",
+            "0.9.19",
+            "0.9.18",
+            "0.9.17",
+            "0.9.16",
+            "0.9.15",
+            "0.9.14",
+            "0.9.13",
+            "0.9.12",
+            "0.9.11",
+            "0.9.10",
+            "0.9.9",
+            "0.9.8",
+            "0.9.7",
+            "0.9.6",
+            "fheroes2-switch-sdl2_dev",
+            "0.9.5",
+            "0.9.4",
+            "0.9.3",
+            "0.9.2",
+            "fheroes2-psv-sdl2_dev",
+            "0.9.1",
+            "0.9",
+            "0.8.4",
+            "0.8.3",
+            "0.8.2",
+            "0.8.1",
+            "0.8",
+            "0.7",
+            "fheroes2-linux-arm-sdl2_dev",
+            "fheroes2-linux-arm-sdl1_dev",
+            "fheroes2-osx-sdl1_dev",
+            "fheroes2-windows-x86-SDL2",
+            "fheroes2-windows-x86-SDL1",
+            "fheroes2-windows-x64-SDL2",
+            "fheroes2-windows-x64-SDL1",
+            "fheroes2-osx-sdl2_dev",
+            "fheroes2-linux-sdl2_dev",
+            "fheroes2-linux-sdl1_dev"
           ]
         }
       ],
@@ -6990,6 +9360,13 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -7003,6 +9380,12 @@
           "repository_status": "public",
           "release_authors": [
             "MinecraftMyGamr"
+          ],
+          "release_tags": [
+            "v0.6.9",
+            "v0.6.8",
+            "v0.6.7",
+            "v0.6.6"
           ]
         }
       ],
@@ -7026,6 +9409,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -7048,6 +9515,30 @@
           "repository_status": "public",
           "release_authors": [
             "Jonathan8520"
+          ],
+          "release_tags": [
+            "v2.1.3",
+            "v2.1.2",
+            "v2.1.1",
+            "v2.1.0",
+            "v2.0.2",
+            "v2.0.1",
+            "v2.0.0",
+            "v1.9.0",
+            "v1.8.0",
+            "v1.7.0",
+            "v1.6.0",
+            "v1.5.1",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.4.0",
+            "v1.3.1",
+            "v1.3.0",
+            "v1.2.1",
+            "v1.2.0",
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -7080,6 +9571,22 @@
           "repository_status": "archived",
           "release_authors": [
             "uyjulian"
+          ],
+          "release_tags": [
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7",
+            "v1.6.1",
+            "v1.6",
+            "v1.5",
+            "v1.4",
+            "v1.3",
+            "v1.2",
+            "v1.1",
+            "v1.0"
           ]
         },
         {
@@ -7093,6 +9600,10 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -7116,6 +9627,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -7146,6 +9741,13 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -7159,6 +9761,14 @@
           "repository_status": "public",
           "release_authors": [
             "g-brrzzn"
+          ],
+          "release_tags": [
+            "v0.6.0",
+            "v0.5.0",
+            "v0.4.0",
+            "v0.3.0",
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -7210,6 +9820,22 @@
           "repository_status": "archived",
           "release_authors": [
             "uyjulian"
+          ],
+          "release_tags": [
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7",
+            "v1.6.1",
+            "v1.6",
+            "v1.5",
+            "v1.4",
+            "v1.3",
+            "v1.2",
+            "v1.1",
+            "v1.0"
           ]
         },
         {
@@ -7223,6 +9849,10 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -7253,6 +9883,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -7275,6 +9911,48 @@
           "repository_status": "public",
           "release_authors": [
             "endrift"
+          ],
+          "release_tags": [
+            "0.10.5",
+            "0.10.4",
+            "0.10.3",
+            "0.10.2",
+            "0.10.1",
+            "0.10.0",
+            "0.9.3",
+            "0.9.2",
+            "0.9.1",
+            "0.9.0",
+            "0.8.4",
+            "0.8.3",
+            "0.8.2",
+            "0.8.1",
+            "0.8.0",
+            "0.8-b1",
+            "0.7.3",
+            "0.7.2",
+            "0.7.1",
+            "0.7.0",
+            "0.7-b1",
+            "0.6.3",
+            "0.6.2",
+            "0.6.1",
+            "0.6.0",
+            "0.6-b1",
+            "medusa-a2",
+            "medusa-a1",
+            "0.5.2",
+            "0.5.1",
+            "0.5.0",
+            "0.4.1",
+            "0.4.0",
+            "0.3.2",
+            "0.3.1",
+            "0.3.0",
+            "0.2.1",
+            "0.2.0",
+            "0.1.1",
+            "0.1.0"
           ]
         }
       ],
@@ -7305,6 +9983,21 @@
           "repository_status": "public",
           "release_authors": [
             "capsterx"
+          ],
+          "release_tags": [
+            "v0-r6",
+            "v0-r5",
+            "vcnc-redalert-v0-r4",
+            "v0-r3",
+            "v0-r2",
+            "v0-r1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "d7522ee",
+              "sha": "d7522ee83c62c042467171c80b7316d7b261dbfa",
+              "url": "https://github.com/capsterx-switch/Vanilla-Conquer/commit/d7522ee83c62c042467171c80b7316d7b261dbfa"
+            }
           ]
         }
       ],
@@ -7335,6 +10028,13 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -7357,6 +10057,12 @@
           "repository_status": "public",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "1.1-nx",
+            "1.0-nx",
+            "1.3",
+            "1.2"
           ]
         },
         {
@@ -7389,6 +10095,25 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
+          ],
+          "release_tags": [
+            "nx4.11pre-2",
+            "nx4.11pre-1",
+            "nx4.7.1-1",
+            "nx4.6pre-7",
+            "nx4.4pre-6",
+            "nx4.3pre-5",
+            "nx4.3pre-4",
+            "nx4.2pre-3",
+            "nx4.2pre-1",
+            "nx4.2pre-2"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "26f3c47",
+              "sha": "26f3c47b68c02308bcff46d8b72ad70cfc764124",
+              "url": "https://github.com/fgsfdsfgs/gzdoom/commit/26f3c47b68c02308bcff46d8b72ad70cfc764124"
+            }
           ]
         }
       ],
@@ -7420,6 +10145,13 @@
           "release_authors": [
             "KiritoDv",
             "Malkierian"
+          ],
+          "release_tags": [
+            "3.0.0",
+            "2.0.0",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -7460,6 +10192,12 @@
           "repository_status": "public",
           "release_authors": [
             "mariob0y"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.0"
           ]
         },
         {
@@ -7483,6 +10221,9 @@
           "repository_status": "public",
           "release_authors": [
             "aarvsn"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         }
       ],
@@ -7513,6 +10254,9 @@
           "repository_status": "public",
           "release_authors": [
             "delsonazevedo"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         },
         {
@@ -7534,6 +10278,9 @@
           "repository_status": "public",
           "release_authors": [
             "FurryLilManChild"
+          ],
+          "release_tags": [
+            "CTDC-nx-0.5.0"
           ]
         }
       ],
@@ -7564,6 +10311,17 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
+          ],
+          "release_tags": [
+            "r2",
+            "r1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "0b4c73a",
+              "sha": "0b4c73a6b87a1517a62dc7588f037f06d331bf9b",
+              "url": "https://github.com/fgsfdsfgs/unreal_nx/commit/0b4c73a6b87a1517a62dc7588f037f06d331bf9b"
+            }
           ]
         }
       ],
@@ -7602,6 +10360,10 @@
           "repository_status": "public",
           "release_authors": [
             "FurryLilManChild"
+          ],
+          "release_tags": [
+            "S4ep2-XBLA-nx-0.5.1",
+            "S4ep2-XBLA-nx-0.5.0"
           ]
         },
         {
@@ -7623,6 +10385,10 @@
           "repository_status": "public",
           "release_authors": [
             "boraeskicioglu"
+          ],
+          "release_tags": [
+            "s4ep2_nx-0.2",
+            "s4ep2_nx-0.1"
           ]
         }
       ],
@@ -7646,6 +10412,13 @@
           "release_authors": [
             "fgsfdsfgs",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "continuous-switch_newer",
+            "continuous-psvita",
+            "continuous",
+            "v0.20-nx2",
+            "v0.20-nx1"
           ]
         },
         {
@@ -7668,6 +10441,12 @@
           "release_authors": [
             "a1batross",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "continuous",
+            "continuous-unvendoring",
+            "continuous-new_vgui_support_api",
+            "v0.20"
           ]
         }
       ],
@@ -7698,6 +10477,18 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "a48f2dd",
+              "sha": "a48f2ddd037bde509a03d62f6f27fde2d8a32a8c",
+              "url": "https://github.com/NaGaa95/max_nx_v2.1.131/commit/a48f2ddd037bde509a03d62f6f27fde2d8a32a8c"
+            }
           ]
         }
       ],
@@ -7728,6 +10519,11 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -7758,6 +10554,11 @@
           "repository_status": "public",
           "release_authors": [
             "simplePsyduck"
+          ],
+          "release_tags": [
+            "v1.1.2",
+            "v1.0",
+            "pre-release"
           ]
         },
         {
@@ -7779,6 +10580,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -7809,6 +10616,10 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.0",
+            "0.0.4"
           ]
         }
       ],
@@ -7831,6 +10642,33 @@
           "repository_status": "public",
           "release_authors": [
             "jtothebell"
+          ],
+          "release_tags": [
+            "v0.0.2.20",
+            "v0.0.2.19",
+            "v0.0.2.18",
+            "v0.0.2.17",
+            "v0.0.2.16",
+            "v0.0.2.15",
+            "v0.0.2.14",
+            "v0.0.2.13",
+            "v0.0.2.12",
+            "v0.0.2.11",
+            "v0.0.2.10",
+            "v0.0.2.9",
+            "v0.0.2.8",
+            "v0.0.2.7",
+            "v0.0.2.6",
+            "v0.0.2.5",
+            "v0.0.2.4",
+            "v0.0.2.3a",
+            "v0.0.2.3",
+            "v0.0.2.2",
+            "v0.0.2.1",
+            "v0.0.2",
+            "v0.0.1.2",
+            "v0.0.1.1",
+            "v0.0.1"
           ]
         }
       ],
@@ -7888,6 +10726,11 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -7912,6 +10755,23 @@
             "cadihowley",
             "lotharsm",
             "sev-"
+          ],
+          "release_tags": [
+            "v2026.4.0",
+            "v2026.3.0",
+            "v2026.2.0",
+            "v2026.1.0",
+            "v2.9.1",
+            "v2.9.0",
+            "v2.8.1",
+            "v2.8.0",
+            "v2.7.1",
+            "v2.7.0",
+            "v2.6.1",
+            "v2.6.0",
+            "v2.5.1",
+            "v2.5.0",
+            "v2.2-docs"
           ]
         }
       ],
@@ -7923,19 +10783,6 @@
       "version": "1.0.1",
       "state": "discovery_candidates",
       "candidates": [
-        {
-          "repo": "dguenther/alephone-switch",
-          "title": "Marathon",
-          "source": "switch-ports-daily.json",
-          "marker": "",
-          "asset": "",
-          "name": "",
-          "evidence": "named title component",
-          "repository_status": "public",
-          "release_authors": [
-            "dguenther"
-          ]
-        },
         {
           "repo": "ChanseyIsTheBest/MarathonRecomp-NX",
           "title": "",
@@ -7955,10 +10802,20 @@
           "repository_status": "public",
           "release_authors": [
             "ChanseyIsTheBest"
+          ],
+          "release_tags": [
+            "1.0.3"
           ]
         }
       ],
-      "publisher": "NaGaa95, sonicnext-dev"
+      "publisher": "NaGaa95, sonicnext-dev",
+      "rejected_candidates": [
+        {
+          "repo": "dguenther/alephone-switch",
+          "reason": "Different game or engine, according to upstream repository description.",
+          "source": "https://api.github.com/repos/dguenther/alephone-switch"
+        }
+      ]
     },
     {
       "topic_id": "5808664",
@@ -7977,6 +10834,16 @@
           "repository_status": "public",
           "release_authors": [
             "ArcDelta"
+          ],
+          "release_tags": [
+            "7.2.1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "b7a5937",
+              "sha": "b7a59372c28bb7a5fdc1a453ef5df113a0656aae",
+              "url": "https://github.com/ArcDelta/melonDS/commit/b7a59372c28bb7a5fdc1a453ef5df113a0656aae"
+            }
           ]
         },
         {
@@ -7990,6 +10857,22 @@
           "repository_status": "archived",
           "release_authors": [
             "Hydr8gon"
+          ],
+          "release_tags": [
+            "0.8.3",
+            "0.8.2",
+            "0.7.4-2",
+            "0.7.4",
+            "0.7.3",
+            "0.7.2",
+            "0.7.1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "b7a5937",
+              "sha": "b7a59372c28bb7a5fdc1a453ef5df113a0656aae",
+              "url": "https://github.com/Hydr8gon/melonDS/commit/b7a59372c28bb7a5fdc1a453ef5df113a0656aae"
+            }
           ]
         }
       ],
@@ -8020,6 +10903,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8050,6 +10939,11 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8099,6 +10993,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8121,6 +11021,9 @@
           "repository_status": "public",
           "release_authors": [
             "DrakonPL"
+          ],
+          "release_tags": [
+            "1.1"
           ]
         }
       ],
@@ -8144,6 +11047,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -8167,6 +11154,13 @@
           "release_authors": [
             "fgsfdsfgs",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "continuous-switch_newer",
+            "continuous-psvita",
+            "continuous",
+            "v0.20-nx2",
+            "v0.20-nx1"
           ]
         },
         {
@@ -8189,6 +11183,12 @@
           "release_authors": [
             "a1batross",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "continuous",
+            "continuous-unvendoring",
+            "continuous-new_vgui_support_api",
+            "v0.20"
           ]
         }
       ],
@@ -8219,6 +11219,11 @@
           "repository_status": "public",
           "release_authors": [
             "DerilDX"
+          ],
+          "release_tags": [
+            "1.2.0",
+            "v1.0.0",
+            "1.1.0"
           ]
         }
       ],
@@ -8249,6 +11254,9 @@
           "repository_status": "public",
           "release_authors": [
             "capsterx"
+          ],
+          "release_tags": [
+            "pre-release"
           ]
         },
         {
@@ -8262,6 +11270,12 @@
           "repository_status": "public",
           "release_authors": [
             "g-brrzzn"
+          ],
+          "release_tags": [
+            "v1.2.0",
+            "v1.1.0",
+            "v1.0.0",
+            "v0.1.0"
           ]
         },
         {
@@ -8302,6 +11316,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8332,6 +11352,9 @@
           "repository_status": "public",
           "release_authors": [
             "jackazz86"
+          ],
+          "release_tags": [
+            "fw21+"
           ]
         },
         {
@@ -8353,6 +11376,10 @@
           "repository_status": "public",
           "release_authors": [
             "alexart878"
+          ],
+          "release_tags": [
+            "1.1-NX",
+            "1.0-NX"
           ]
         }
       ],
@@ -8385,6 +11412,22 @@
           "repository_status": "archived",
           "release_authors": [
             "uyjulian"
+          ],
+          "release_tags": [
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7",
+            "v1.6.1",
+            "v1.6",
+            "v1.5",
+            "v1.4",
+            "v1.3",
+            "v1.2",
+            "v1.1",
+            "v1.0"
           ]
         },
         {
@@ -8398,6 +11441,10 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -8428,6 +11475,53 @@
           "repository_status": "public",
           "release_authors": [
             "Alexgg1014"
+          ],
+          "release_tags": [
+            "v2.0.2",
+            "v2.0.1",
+            "v2.0.0",
+            "v1.5.1",
+            "v1.5.0",
+            "v1.4.18",
+            "v1.4.17",
+            "v1.4.16",
+            "v1.4.15",
+            "v1.4.14",
+            "v1.4.13",
+            "v1.4.12",
+            "v1.4.11",
+            "v1.4.10",
+            "v1.4.9",
+            "v1.4.8",
+            "v1.4.7",
+            "v1.4.6",
+            "v1.4.5",
+            "v1.4.4",
+            "v1.4.3",
+            "v1.4.2",
+            "v1.4.1",
+            "v1.4.0",
+            "v1.3.9",
+            "v1.3.74",
+            "v1.3.8",
+            "v1.3.73",
+            "v1.3.72",
+            "v1.3.71",
+            "v1.3.7",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.3",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3.0",
+            "v1.0.2",
+            "v1.0.1",
+            "v1.0.0",
+            "v1.0.0-test1",
+            "v0.1.2",
+            "v0.1.1",
+            "v0.1.0"
           ]
         },
         {
@@ -8449,6 +11543,13 @@
           "repository_status": "public",
           "release_authors": [
             "HayatoG"
+          ],
+          "release_tags": [
+            "switch-v0.2.5",
+            "switch-v0.2.4",
+            "switch-v0.2.3",
+            "switch-v0.2.2",
+            "switch-v0.2.1"
           ]
         }
       ],
@@ -8479,6 +11580,11 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
+          ],
+          "release_tags": [
+            "psvita2",
+            "psvita1",
+            "nx1"
           ]
         }
       ],
@@ -8509,6 +11615,11 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8566,6 +11677,9 @@
           "repository_status": "public",
           "release_authors": [
             "jamyaro"
+          ],
+          "release_tags": [
+            "v0.1.0"
           ]
         }
       ],
@@ -8596,6 +11710,14 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.5",
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8618,6 +11740,88 @@
           "repository_status": "public",
           "release_authors": [
             "UnknownShadow200"
+          ],
+          "release_tags": [
+            "1.4.0",
+            "1.3.9",
+            "1.3.8",
+            "1.3.7",
+            "1.3.6",
+            "1.3.5",
+            "1.3.4",
+            "1.3.3",
+            "1.3.2",
+            "1.3.1",
+            "1.3.0",
+            "1.2.9",
+            "1.2.8",
+            "1.2.7",
+            "1.2.6",
+            "1.2.5",
+            "1.2.4",
+            "1.2.3",
+            "1.2.2",
+            "1.2.1",
+            "1.2.0",
+            "1.1.9",
+            "1.1.8",
+            "1.1.7",
+            "1.1.6",
+            "1.1.5",
+            "1.1.4",
+            "1.1.3",
+            "1.1.2",
+            "1.1.1",
+            "1.0.9",
+            "1.0.8",
+            "1.0.7",
+            "1.0.6",
+            "1.0.5",
+            "1.0.4",
+            "1.0.3.0",
+            "1.0.2.0",
+            "1.0.1.0",
+            "1.0.0.0",
+            "0.99.9.99",
+            "0.99.9.98",
+            "0.99.9.97",
+            "0.99.9.96",
+            "0.99.9.95",
+            "0.99.9.94",
+            "0.99.9.93",
+            "0.99.9.92",
+            "0.99.9.91",
+            "0.99.9.9",
+            "0.99.9.8",
+            "0.99.9.5",
+            "0.99.9.4",
+            "0.99.9.3",
+            "0.99.9.1",
+            "0.99.9",
+            "0.99.6",
+            "0.99.5",
+            "0.99.4",
+            "0.99.2",
+            "0.99.1",
+            "0.99.0",
+            "0.98.9",
+            "0.98.8",
+            "0.98.7",
+            "0.98.6",
+            "0.98.5",
+            "0.98.3",
+            "0.98.2",
+            "0.98.1",
+            "0.98",
+            "0.97",
+            "0.96",
+            "0.95",
+            "0.91",
+            "0.8",
+            "0.7",
+            "0.6",
+            "0.5",
+            "0.4"
           ]
         }
       ],
@@ -8648,6 +11852,11 @@
           "repository_status": "public",
           "release_authors": [
             "GlitchedDeveloper"
+          ],
+          "release_tags": [
+            "1.0.4",
+            "1.0.3",
+            "1.0.2"
           ]
         },
         {
@@ -8669,6 +11878,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8699,6 +11914,9 @@
           "repository_status": "public",
           "release_authors": [
             "boraeskicioglu"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         }
       ],
@@ -8729,6 +11947,16 @@
           "repository_status": "public",
           "release_authors": [
             "souldbminerr"
+          ],
+          "release_tags": [
+            "r28-nx1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "95fc859",
+              "sha": "95fc8599932044f3e16d63637aa644d89b0b6cb8",
+              "url": "https://github.com/souldbminerr/0ad-switch/commit/95fc8599932044f3e16d63637aa644d89b0b6cb8"
+            }
           ]
         }
       ],
@@ -8759,6 +11987,11 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8789,6 +12022,10 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v0.93.3-nx",
+            "v0.93.2-nx"
           ]
         },
         {
@@ -8810,6 +12047,11 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
+          ],
+          "release_tags": [
+            "v0.3.0-nx",
+            "v0.2.0-nx",
+            "v0.1.0-nx"
           ]
         },
         {
@@ -8831,10 +12073,14 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v8.21-nx"
           ]
         }
       ],
-      "publisher": "Activision"
+      "publisher": "Activision",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6877807",
@@ -8861,6 +12107,11 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         },
         {
@@ -8882,6 +12133,12 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -8907,6 +12164,23 @@
             "Akaricchi",
             "github-actions[bot]",
             "laochailan"
+          ],
+          "release_tags": [
+            "v1.4.6",
+            "v1.4.5",
+            "v1.4.4",
+            "v1.4.3",
+            "v1.4.2",
+            "v1.4.1",
+            "v1.4",
+            "v1.4-dokomi2023-preview-dl",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2",
+            "v1.1.2",
+            "v1.1.1",
+            "v1.1"
           ]
         }
       ],
@@ -8930,6 +12204,31 @@
           "release_authors": [
             "Ghabry",
             "carstene1ns"
+          ],
+          "release_tags": [
+            "0.8.1.1",
+            "0.8.1",
+            "0.8",
+            "0.7.0",
+            "0.6.2.3",
+            "0.6.2.2",
+            "0.6.2.1",
+            "0.6.2",
+            "0.6.1",
+            "0.6.0",
+            "0.5.4",
+            "0.5.3",
+            "0.5.2",
+            "0.5.1",
+            "0.5.0",
+            "0.4.1",
+            "0.4.0",
+            "0.3.2",
+            "0.3.1",
+            "0.3",
+            "0.2.2",
+            "0.2.1",
+            "0.2"
           ]
         }
       ],
@@ -8952,6 +12251,12 @@
           "repository_status": "public",
           "release_authors": [
             "Cpasjuste"
+          ],
+          "release_tags": [
+            "v3.0.7087-2",
+            "v3.0.7087",
+            "v4704",
+            "v4702"
           ]
         }
       ],
@@ -8974,6 +12279,11 @@
           "repository_status": "public",
           "release_authors": [
             "KranKRival"
+          ],
+          "release_tags": [
+            "1.3.2",
+            "1.3.1",
+            "1.3.0"
           ]
         }
       ],
@@ -8996,6 +12306,19 @@
           "repository_status": "public",
           "release_authors": [
             "djmuted"
+          ],
+          "release_tags": [
+            "beta4",
+            "beta3",
+            "beta2",
+            "beta1"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "682f074",
+              "sha": "682f074d8a7b5b2ac664b4bbf23bf5f8862e11aa",
+              "url": "https://github.com/djmuted/ClawSwitch/commit/682f074d8a7b5b2ac664b4bbf23bf5f8862e11aa"
+            }
           ]
         },
         {
@@ -9014,7 +12337,14 @@
               "status": "archived_or_dead"
             }
           ],
-          "repository_status": "public"
+          "repository_status": "public",
+          "catalog_commit_matches": [
+            {
+              "identifier": "682f074",
+              "sha": "682f074d8a7b5b2ac664b4bbf23bf5f8862e11aa",
+              "url": "https://github.com/rsn8887/OpenClaw/commit/682f074d8a7b5b2ac664b4bbf23bf5f8862e11aa"
+            }
+          ]
         }
       ],
       "publisher": "djmuted, pjasicek"
@@ -9046,6 +12376,10 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "diagnostic-49209465820-1",
+            "diagnostic-49208566847-1"
           ]
         }
       ],
@@ -9068,6 +12402,10 @@
           "repository_status": "public",
           "release_authors": [
             "Cpasjuste"
+          ],
+          "release_tags": [
+            "v1.5",
+            "v1.4"
           ]
         }
       ],
@@ -9090,6 +12428,17 @@
           "repository_status": "public",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "vita-1.7",
+            "switch-1.3",
+            "vita-1.6",
+            "switch-1.2",
+            "switch-1.1",
+            "switch-1.0",
+            "vita-1.5.1",
+            "vita-1.5",
+            "vita-1.4"
           ]
         }
       ],
@@ -9112,6 +12461,18 @@
           "repository_status": "public",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "switch-0.3.1",
+            "switch-1.0",
+            "vita-1.0"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "aaf428c",
+              "sha": "aaf428c0189374c57875e2ed371c36731c169e52",
+              "url": "https://github.com/usineur/f2bgl/commit/aaf428c0189374c57875e2ed371c36731c169e52"
+            }
           ]
         }
       ],
@@ -9142,6 +12503,9 @@
           "repository_status": "public",
           "release_authors": [
             "rsn8887"
+          ],
+          "release_tags": [
+            "1.02"
           ]
         }
       ],
@@ -9165,6 +12529,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -9195,6 +12643,15 @@
           "repository_status": "public",
           "release_authors": [
             "McKay42"
+          ],
+          "release_tags": [
+            "v33.14",
+            "v33.10",
+            "v33.00",
+            "v31.08",
+            "v29.31",
+            "v29.3",
+            "v29.2"
           ]
         }
       ],
@@ -9225,6 +12682,10 @@
           "repository_status": "public",
           "release_authors": [
             "NaGaa95"
+          ],
+          "release_tags": [
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -9247,6 +12708,33 @@
           "repository_status": "public",
           "release_authors": [
             "RedTopper"
+          ],
+          "release_tags": [
+            "3.9.1",
+            "3.9.0",
+            "build/1.1.0",
+            "miyoo-libs",
+            "build/1.0.0",
+            "3.8.3",
+            "3.8.2",
+            "3.7.0",
+            "3.6.1",
+            "3.6.0",
+            "3.5.0",
+            "3.4.0",
+            "3.3.0",
+            "3.2.0",
+            "3.1.0",
+            "3.0.0",
+            "2.1.1",
+            "2.1.0",
+            "2.0.1",
+            "1.1.1",
+            "1.1",
+            "1.0",
+            "0.3",
+            "0.2",
+            "0.1"
           ]
         },
         {
@@ -9260,6 +12748,9 @@
           "repository_status": "public",
           "release_authors": [
             "r4lix"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         }
       ],
@@ -9282,6 +12773,30 @@
           "repository_status": "public",
           "release_authors": [
             "AJenbo"
+          ],
+          "release_tags": [
+            "1.5.5",
+            "1.5.4",
+            "1.5.3",
+            "1.5.2",
+            "1.5.1",
+            "1.5.0",
+            "1.4.1",
+            "1.4.0",
+            "1.3.0",
+            "1.2.1",
+            "1.2.0",
+            "1.1.0",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0.0",
+            "0.5.0",
+            "0.4.0",
+            "0.3.1",
+            "0.3.0",
+            "0.2.0",
+            "0.1.0"
           ]
         },
         {
@@ -9303,6 +12818,14 @@
           "repository_status": "public",
           "release_authors": [
             "lantus"
+          ],
+          "release_tags": [
+            "0.95",
+            "0.94",
+            "0.93",
+            "0.92",
+            "0.91",
+            "0.9"
           ]
         },
         {
@@ -9324,10 +12847,15 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.6.1-nx",
+            "v1.6.0-nx"
           ]
         }
       ],
-      "publisher": "Unknown"
+      "publisher": "Unknown",
+      "title_id": "0100573AB6818000"
     },
     {
       "topic_id": "6227949",
@@ -9346,6 +12874,9 @@
           "repository_status": "public",
           "release_authors": [
             "MDashK"
+          ],
+          "release_tags": [
+            "v1.9.2-nsw"
           ]
         },
         {
@@ -9359,6 +12890,9 @@
           "repository_status": "public",
           "release_authors": [
             "MDashK"
+          ],
+          "release_tags": [
+            "v2.9.2-nsw"
           ]
         }
       ],
@@ -9383,6 +12917,26 @@
           "release_authors": [
             "cybercom684",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v0.10.1",
+            "v0.10.0",
+            "v0.9.0",
+            "v0.8.0",
+            "v0.7.0",
+            "v0.6.1",
+            "v0.6.0",
+            "v0.5.2",
+            "v0.5.1",
+            "v0.4.9.181_STABLE",
+            "v0.4.9.131_STABLE",
+            "v0.4.3.833_STABLE",
+            "v0.4.3.826_STABLE",
+            "v0.4.3.781",
+            "v0.4.3.700",
+            "v0.4.3.550",
+            "v0.4.3.400",
+            "v0.4.1.105"
           ]
         }
       ],
@@ -9405,6 +12959,23 @@
           "repository_status": "public",
           "release_authors": [
             "Craftyawesome"
+          ],
+          "release_tags": [
+            "v2.2.15-r4-switch",
+            "v2.2.15-r3-switch",
+            "persona-1.3.6-r2-switch",
+            "v2.2.15-r2-switch",
+            "v2.2.15-switch",
+            "v2.2.14-r2-switch",
+            "v2.2.14-switch",
+            "v2.2.13-r6",
+            "v2.2.13-r5",
+            "persona-1.3.6-switch",
+            "v2.2.13-r4",
+            "v2.2.13-r3",
+            "v2.2.13-fix",
+            "v2.2.12",
+            "v2.2.11"
           ]
         },
         {
@@ -9418,10 +12989,15 @@
           "repository_status": "public",
           "release_authors": [
             "P-AS"
+          ],
+          "release_tags": [
+            "v2.2.13",
+            "v2.2.11"
           ]
         }
       ],
-      "publisher": "Joseph14078"
+      "publisher": "Joseph14078",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6667003",
@@ -9448,7 +13024,20 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
-          ]
+          ],
+          "release_tags": [
+            "ci-dev-build"
+          ],
+          "catalog_commit_matches": [
+            {
+              "identifier": "2ff8819",
+              "sha": "2ff88192657456be8d784fb56681f291a603cf98",
+              "url": "https://github.com/perfect-dark-pc-port/perfect_dark/commit/2ff88192657456be8d784fb56681f291a603cf98"
+            }
+          ],
+          "catalog_project_match": true,
+          "catalog_project_evidence": "Catalog commit is shared with the development fork; official project publishes pd-arm64-nswitch.zip and release author matches catalog publisher.",
+          "catalog_project_source": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/tag/ci-dev-build"
         },
         {
           "repo": "fgsfdsfgs/perfect_dark_port",
@@ -9458,7 +13047,14 @@
           "asset": "",
           "name": "",
           "evidence": "exact title or explicitly labelled alias",
-          "repository_status": "public"
+          "repository_status": "public",
+          "catalog_commit_matches": [
+            {
+              "identifier": "2ff8819",
+              "sha": "2ff88192657456be8d784fb56681f291a603cf98",
+              "url": "https://github.com/fgsfdsfgs/perfect_dark_port/commit/2ff88192657456be8d784fb56681f291a603cf98"
+            }
+          ]
         }
       ],
       "publisher": "Nintendo, fgsfdsfgs, Ryan Dwyer"
@@ -9480,6 +13076,11 @@
           "repository_status": "public",
           "release_authors": [
             "headshot2017"
+          ],
+          "release_tags": [
+            "v0.1.1b",
+            "v0.1.1a",
+            "v0.1.1"
           ]
         },
         {
@@ -9496,6 +13097,22 @@
             "Benau",
             "auriamg",
             "deveee"
+          ],
+          "release_tags": [
+            "1.5",
+            "1.5-rc2",
+            "1.5-rc1",
+            "1.5-beta1",
+            "1.4",
+            "1.4-rc1",
+            "preview",
+            "1.3",
+            "1.3-rc1",
+            "1.2",
+            "1.1",
+            "1.0",
+            "0.9.3",
+            "0.9.2"
           ]
         }
       ],
@@ -9518,6 +13135,9 @@
           "repository_status": "public",
           "release_authors": [
             "LittlePlanetCD"
+          ],
+          "release_tags": [
+            "origins-update"
           ]
         }
       ],
@@ -9540,6 +13160,18 @@
           "repository_status": "public",
           "release_authors": [
             "fgsfdsfgs"
+          ],
+          "release_tags": [
+            "nx4.11pre-2",
+            "nx4.11pre-1",
+            "nx4.7.1-1",
+            "nx4.6pre-7",
+            "nx4.4pre-6",
+            "nx4.3pre-5",
+            "nx4.3pre-4",
+            "nx4.2pre-3",
+            "nx4.2pre-1",
+            "nx4.2pre-2"
           ]
         }
       ],
@@ -9570,6 +13202,9 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v2026-nx"
           ]
         },
         {
@@ -9583,6 +13218,11 @@
           "repository_status": "public",
           "release_authors": [
             "m4xw"
+          ],
+          "release_tags": [
+            "0.0.3",
+            "0.0.2",
+            "0.0.1"
           ]
         }
       ],
@@ -9594,7 +13234,8 @@
       "version": "21.04.2022",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "DarkAkuma"
+      "publisher": "DarkAkuma",
+      "title_id": "01004B9000498000"
     },
     {
       "topic_id": "5880658",
@@ -9613,6 +13254,10 @@
           "repository_status": "archived",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "0.4.0git-2",
+            "0.4.0git-1"
           ]
         }
       ],
@@ -9624,7 +13269,8 @@
       "version": "1.0.0",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "RR16 Studio"
+      "publisher": "RR16 Studio",
+      "title_id": "0100CD00CD000000"
     },
     {
       "topic_id": "6870779",
@@ -9670,6 +13316,10 @@
           "repository_status": "public",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "switch-1.0",
+            "1.4"
           ]
         }
       ],
@@ -9700,6 +13350,9 @@
           "repository_status": "public",
           "release_authors": [
             "Wander-Eule"
+          ],
+          "release_tags": [
+            "v1.0"
           ]
         },
         {
@@ -9721,6 +13374,23 @@
           "repository_status": "public",
           "release_authors": [
             "rsn8887"
+          ],
+          "release_tags": [
+            "v1.07-switch",
+            "v1.06-switch",
+            "v1.05-switch",
+            "v1.04-switch",
+            "v1.03-switch",
+            "v1.02-switch",
+            "v1.01-switch"
+          ],
+          "catalog_release_aliases": [
+            {
+              "version": "1.06",
+              "tag": "v1.06-switch",
+              "exact": true,
+              "url": "https://github.com/rsn8887/OpenRCT2/releases/tag/v1.06-switch"
+            }
           ]
         }
       ],
@@ -9743,6 +13413,20 @@
           "repository_status": "public",
           "release_authors": [
             "Chrscool8"
+          ],
+          "release_tags": [
+            "v0.012",
+            "v0.011",
+            "v0.010",
+            "v0.009",
+            "v0.008",
+            "v0.007",
+            "v0.006",
+            "v0.005",
+            "v0.004",
+            "v0.003",
+            "v0.002",
+            "v0.001"
           ]
         }
       ],
@@ -9766,6 +13450,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -9788,6 +13556,16 @@
           "repository_status": "public",
           "release_authors": [
             "Craftyawesome"
+          ],
+          "release_tags": [
+            "v2.4-r2-switch",
+            "v2.4-switch",
+            "v2.3-r6-switch",
+            "v2.3-r5-switch",
+            "v2.3-r4-switch",
+            "v2.3-r3-switch",
+            "v2.3-r2",
+            "v2.3"
           ]
         }
       ],
@@ -9829,6 +13607,11 @@
           "repository_status": "public",
           "release_authors": [
             "rohit-n"
+          ],
+          "release_tags": [
+            "v1.2",
+            "v1.1",
+            "v1"
           ]
         }
       ],
@@ -9861,6 +13644,9 @@
           "repository_status": "public",
           "release_authors": [
             "Alexandre-Ale"
+          ],
+          "release_tags": [
+            "ApotrisNX"
           ]
         }
       ],
@@ -9883,6 +13669,18 @@
           "repository_status": "public",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "0.2.9d",
+            "0.2.9",
+            "0.2.8",
+            "0.2.7",
+            "0.2.6",
+            "0.2.5",
+            "0.2.4",
+            "0.2.3",
+            "0.2.2",
+            "0.2.0"
           ]
         },
         {
@@ -9896,6 +13694,12 @@
           "repository_status": "public",
           "release_authors": [
             "MaximLopez"
+          ],
+          "release_tags": [
+            "0.2.9",
+            "0.2.5",
+            "alpha",
+            "Alpha"
           ]
         }
       ],
@@ -9926,6 +13730,10 @@
           "repository_status": "public",
           "release_authors": [
             "sonicdcer"
+          ],
+          "release_tags": [
+            "v2.0.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -9956,6 +13764,9 @@
           "repository_status": "public",
           "release_authors": [
             "D-Official"
+          ],
+          "release_tags": [
+            "FIX-9"
           ]
         }
       ],
@@ -9978,6 +13789,9 @@
           "repository_status": "public",
           "release_authors": [
             "dguenther"
+          ],
+          "release_tags": [
+            "v0.1.0"
           ]
         }
       ],
@@ -10002,6 +13816,90 @@
             "github-actions[bot]",
             "hrydgard",
             "unknownbrackets"
+          ],
+          "release_tags": [
+            "v2.0.1",
+            "v2.0",
+            "v1.20.4",
+            "v1.20.3",
+            "v1.20.2",
+            "v1.20.1",
+            "v1.20",
+            "v1.19.3",
+            "v1.19.2",
+            "v1.19.1",
+            "v1.19",
+            "v1.18.1",
+            "v1.18",
+            "v1.17.1",
+            "v1.17",
+            "v1.16.6",
+            "v1.16.5",
+            "v1.16.4",
+            "v1.16.3",
+            "v1.16.2",
+            "v1.16.1",
+            "v1.16",
+            "v1.15.4",
+            "v1.15.3",
+            "v1.15.2",
+            "v1.15.1",
+            "v1.15",
+            "v1.14.4",
+            "v1.14.3",
+            "v1.14.2",
+            "v1.14.1",
+            "v1.14",
+            "v1.13.2",
+            "v1.13.1b",
+            "v1.13.1",
+            "v1.13",
+            "v1.12.3",
+            "v1.12.2",
+            "v1.12.1",
+            "v1.12",
+            "v1.11",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10",
+            "v1.9",
+            "v1.8.0",
+            "v1.7.1",
+            "v1.7",
+            "v1.6.3",
+            "v1.6.2",
+            "v1.6.1",
+            "v1.6",
+            "v1.5.4",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1",
+            "v1.2",
+            "v1.1.1",
+            "v1.1.0",
+            "v1.0.1",
+            "v1.0",
+            "v0.9.9.1",
+            "v0.9.9",
+            "v0.9.8",
+            "v0.9.7.2",
+            "v0.9.7.1",
+            "v0.9.7",
+            "v0.9.6",
+            "v0.9.5",
+            "v0.9.1",
+            "v0.9",
+            "v0.8.1",
+            "v0.8",
+            "v0.7.6",
+            "v0.7.5",
+            "v0.7",
+            "v0.6.1",
+            "v0.6",
+            "v0.5",
+            "v0.4",
+            "v0.3.1"
           ]
         }
       ],
@@ -10024,6 +13922,11 @@
           "repository_status": "public",
           "release_authors": [
             "TooTallNate"
+          ],
+          "release_tags": [
+            "v1.2.0",
+            "v1.1.0",
+            "v1.0.0"
           ]
         },
         {
@@ -10039,6 +13942,11 @@
           "repository_status": "public",
           "release_authors": [
             "BernardoGiordano"
+          ],
+          "release_tags": [
+            "1.1.0",
+            "1.0.0-1",
+            "1.0.0"
           ]
         },
         {
@@ -10053,6 +13961,84 @@
           "release_authors": [
             "TooTallNate",
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "v1.0.0-beta.8",
+            "v1.0.0-beta.7",
+            "v1.0.0-beta.6",
+            "v1.0.0-beta.5",
+            "v1.0.0-beta.4",
+            "v1.0.0-beta.3",
+            "v1.0.0-beta.2",
+            "v1.0.0-beta.1",
+            "v1.0.0-beta.0",
+            "v0.0.70",
+            "v0.0.69",
+            "v0.0.68",
+            "v0.0.67",
+            "v0.0.66",
+            "v0.0.65",
+            "v0.0.64",
+            "v0.0.63",
+            "v0.0.62",
+            "v0.0.61",
+            "v0.0.60",
+            "v0.0.59",
+            "v0.0.58",
+            "v0.0.57",
+            "v0.0.56",
+            "v0.0.55",
+            "v0.0.54",
+            "v0.0.53",
+            "v0.0.52",
+            "v0.0.51",
+            "v0.0.50",
+            "v0.0.49",
+            "v0.0.48",
+            "v0.0.47",
+            "v0.0.46",
+            "v0.0.45",
+            "v0.0.44",
+            "v0.0.43",
+            "v0.0.41",
+            "v0.0.40",
+            "v0.0.39",
+            "v0.0.38",
+            "v0.0.37",
+            "v0.0.36",
+            "v0.0.35",
+            "v0.0.34",
+            "v0.0.33",
+            "v0.0.32",
+            "v0.0.31",
+            "v0.0.30",
+            "v0.0.29",
+            "v0.0.28",
+            "v0.0.27",
+            "v0.0.26",
+            "v0.0.25",
+            "v0.0.24",
+            "v0.0.23",
+            "v0.0.22",
+            "v0.0.21",
+            "v0.0.20",
+            "v0.0.19",
+            "v0.0.18",
+            "v0.0.17",
+            "v0.0.16",
+            "v0.0.15",
+            "v0.0.14",
+            "v0.0.13",
+            "v0.0.12",
+            "v0.0.11",
+            "v0.0.10",
+            "v0.0.9",
+            "v0.0.8",
+            "v0.0.7",
+            "v0.0.6",
+            "v0.0.5",
+            "v0.0.4",
+            "v0.0.1"
           ]
         }
       ],
@@ -10083,6 +14069,10 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v2.2-nx",
+            "v2.1-nx"
           ]
         },
         {
@@ -10096,10 +14086,15 @@
           "repository_status": "public",
           "release_authors": [
             "keeganatorr"
+          ],
+          "release_tags": [
+            "1.0",
+            "untagged-c2fca3b3d81127d7a7c0"
           ]
         }
       ],
-      "publisher": "FreeDO team, JohnnyDude"
+      "publisher": "FreeDO team, JohnnyDude",
+      "publisher_bundle": true
     },
     {
       "topic_id": "6123104",
@@ -10126,6 +14121,12 @@
           "repository_status": "public",
           "release_authors": [
             "averne"
+          ],
+          "release_tags": [
+            "Release_1.1.1-NX3",
+            "Release_1.1.1-NX2",
+            "Release_1.1.1-NX1",
+            "Release_1.1.1"
           ]
         }
       ],
@@ -10150,6 +14151,13 @@
           "repository_status": "public",
           "release_authors": [
             "faithvoid"
+          ],
+          "release_tags": [
+            "Untold",
+            "SealedBite",
+            "PocketTactics",
+            "TitanTactics",
+            "HuntForTheShadowRider"
           ]
         }
       ],
@@ -10172,6 +14180,12 @@
           "repository_status": "public",
           "release_authors": [
             "Mayo0x0"
+          ],
+          "release_tags": [
+            "v1.2",
+            "v1.1",
+            "v1.0-New_Icon",
+            "v1.0"
           ]
         }
       ],
@@ -10183,7 +14197,8 @@
       "version": "20.10.22",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "Василий Двоеглазов, Phlox @YoPhlox"
+      "publisher": "Василий Двоеглазов, Phlox @YoPhlox",
+      "title_id": "01004B9000490000"
     },
     {
       "topic_id": "5883501",
@@ -10202,6 +14217,9 @@
           "repository_status": "public",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "406"
           ]
         }
       ],
@@ -10224,6 +14242,12 @@
           "repository_status": "public",
           "release_authors": [
             "8f00ff"
+          ],
+          "release_tags": [
+            "devkitpro",
+            "0.8.0.85-v1",
+            "0.8.0-85",
+            "0.8.0.85"
           ]
         }
       ],
@@ -10246,6 +14270,17 @@
           "repository_status": "public",
           "release_authors": [
             "Leerp-debug"
+          ],
+          "release_tags": [
+            "v26.07.12.1_(1.0_Switch)"
+          ],
+          "catalog_release_aliases": [
+            {
+              "version": "1.0.0",
+              "tag": "v26.07.12.1_(1.0_Switch)",
+              "exact": false,
+              "url": "https://github.com/Leerp-debug/Sonic3AIR-Switch-Modern/releases/tag/v26.07.12.1_(1.0_Switch)"
+            }
           ]
         },
         {
@@ -10267,6 +14302,10 @@
           "repository_status": "public",
           "release_authors": [
             "fm360"
+          ],
+          "release_tags": [
+            "v26.03.28.0-switch-rel2",
+            "v26.03.28.0-switch-rel1"
           ]
         }
       ],
@@ -10289,6 +14328,9 @@
           "repository_status": "public",
           "release_authors": [
             "MDashK"
+          ],
+          "release_tags": [
+            "v1.1.2.1-nsw"
           ]
         }
       ],
@@ -10319,6 +14361,12 @@
           "repository_status": "public",
           "release_authors": [
             "clamintus"
+          ],
+          "release_tags": [
+            "v0.3.1",
+            "v0.3",
+            "v0.2",
+            "v0.1"
           ]
         },
         {
@@ -10333,6 +14381,15 @@
           "release_authors": [
             "pengcai6",
             "wetor"
+          ],
+          "release_tags": [
+            "v21.2.1",
+            "v21.2.0",
+            "v21.1.0",
+            "V2.0.2",
+            "V2.0",
+            "1.0",
+            "1.1fix"
           ]
         }
       ],
@@ -10355,6 +14412,12 @@
           "repository_status": "public",
           "release_authors": [
             "HarryPeach"
+          ],
+          "release_tags": [
+            "1.2",
+            "1.1.1",
+            "1.1",
+            "1.0"
           ]
         }
       ],
@@ -10377,6 +14440,30 @@
           "repository_status": "public",
           "release_authors": [
             "sacredbanana"
+          ],
+          "release_tags": [
+            "4.4.1",
+            "4.4.0",
+            "4.3.0-1",
+            "4.2.1",
+            "4.2.0",
+            "4.1.8",
+            "4.1.7",
+            "4.1.6",
+            "4.1.5",
+            "4.1.4",
+            "4.1.3",
+            "4.1.2",
+            "4.1.1",
+            "4.1.0",
+            "4.0.1",
+            "4.0.0",
+            "3.2.2",
+            "3.2.1",
+            "3.2.0",
+            "3.1.2",
+            "3.1.1",
+            "3.1.0"
           ]
         }
       ],
@@ -10399,6 +14486,10 @@
           "repository_status": "public",
           "release_authors": [
             "alexart878"
+          ],
+          "release_tags": [
+            "1.1-NX",
+            "1.0-NX"
           ]
         }
       ],
@@ -10421,6 +14512,15 @@
           "repository_status": "public",
           "release_authors": [
             "capsterx"
+          ],
+          "release_tags": [
+            "v0.4.3-luajit",
+            "v0.4.2-luajit",
+            "v0.4.1-luajit",
+            "v0.4-luajit-1.6.4",
+            "v0.4-1.6.4",
+            "v0.3-1.6.4",
+            "v0.2-1.6.4"
           ]
         }
       ],
@@ -10443,6 +14543,10 @@
           "repository_status": "public",
           "release_authors": [
             "NakedDeath"
+          ],
+          "release_tags": [
+            "0.0.2",
+            "0.0.1"
           ]
         },
         {
@@ -10464,6 +14568,9 @@
           "repository_status": "public",
           "release_authors": [
             "alexart878"
+          ],
+          "release_tags": [
+            "1.0-NX"
           ]
         }
       ],
@@ -10513,6 +14620,10 @@
           "repository_status": "public",
           "release_authors": [
             "brendongl"
+          ],
+          "release_tags": [
+            "v1.1.0-test1",
+            "v1.0.0"
           ]
         },
         {
@@ -10526,7 +14637,15 @@
           "repository_status": "public",
           "release_authors": [
             "p-sam"
-          ]
+          ],
+          "release_tags": [
+            "2.0.0-nx5",
+            "2.0.0-nx4",
+            "2.0.0-nx3"
+          ],
+          "catalog_project_match": true,
+          "catalog_project_evidence": "Original p-sam repository release author explicitly announces project moved to retronx-team.",
+          "catalog_project_source": "https://github.com/p-sam/supermariowar-nx/releases/tag/archived"
         },
         {
           "repo": "p-sam/supermariowar-nx",
@@ -10539,6 +14658,11 @@
           "repository_status": "archived",
           "release_authors": [
             "p-sam"
+          ],
+          "release_tags": [
+            "archived",
+            "2.0.0-nx2",
+            "2.0.0-nx1"
           ]
         },
         {
@@ -10579,6 +14703,13 @@
           "repository_status": "public",
           "release_authors": [
             "rsn8887"
+          ],
+          "release_tags": [
+            "v1.04-Switch",
+            "v1.03-switch",
+            "v1.02-switch",
+            "v1.01-switch",
+            "v1.00-switch"
           ]
         }
       ],
@@ -10601,6 +14732,9 @@
           "repository_status": "public",
           "release_authors": [
             "LittlePlanetCD"
+          ],
+          "release_tags": [
+            "origins-update"
           ]
         },
         {
@@ -10620,6 +14754,40 @@
             }
           ],
           "repository_status": "unavailable (GitHub API 404)"
+        },
+        {
+          "repo": "usineur/rvm_soniccd",
+          "title": "Sonic CD (rvm soniccd)",
+          "source": "https://github.com/usineur/rvm_soniccd/releases/tag/0.7.5-nx2",
+          "marker": "",
+          "asset": "soniccd.nro",
+          "name": "",
+          "evidence": "Catalog explicitly names rvm soniccd and version 0.7.5. Official Nintendo Switch NRO releases 0.7.5-nx1 and nx2.",
+          "repository_status": "public",
+          "release_authors": [
+            "usineur"
+          ],
+          "release_tags": [
+            "0.7.5-nx2",
+            "0.7.5-nx1"
+          ],
+          "catalog_release_aliases": [
+            {
+              "version": "0.7.5",
+              "tag": "0.7.5-nx1",
+              "exact": false,
+              "url": "https://github.com/usineur/rvm_soniccd/releases/tag/0.7.5-nx1"
+            },
+            {
+              "version": "0.7.5",
+              "tag": "0.7.5-nx2",
+              "exact": false,
+              "url": "https://github.com/usineur/rvm_soniccd/releases/tag/0.7.5-nx2"
+            }
+          ],
+          "catalog_project_match": true,
+          "catalog_project_evidence": "The catalog explicitly names rvm soniccd; its release names and executable match Sonic CD 0.7.5 for Switch.",
+          "catalog_project_source": "https://github.com/usineur/rvm_soniccd/releases/tag/0.7.5-nx2"
         }
       ],
       "publisher": "usineur0"
@@ -10649,6 +14817,14 @@
           "repository_status": "public",
           "release_authors": [
             "capsterx"
+          ],
+          "release_tags": [
+            "v1.7.0-switchr1.5",
+            "v1.7.0-switchr1.4",
+            "v1.7.0-switchr1.3",
+            "v1.7.0-switchr1.2",
+            "v1.7.0-switchr1.1",
+            "v1.7.0-switchr1"
           ]
         }
       ],
@@ -10660,7 +14836,8 @@
       "version": "1.0.0",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "CodeLabs Interactive Media"
+      "publisher": "CodeLabs Interactive Media",
+      "title_id": "01004C3470490000"
     },
     {
       "topic_id": "6230876",
@@ -10679,10 +14856,17 @@
           "repository_status": "public",
           "release_authors": [
             "MD-Wade"
+          ],
+          "release_tags": [
+            "release"
+          ],
+          "release_asset_title_ids": [
+            "0100010108489500"
           ]
         }
       ],
-      "publisher": "MD-Wade"
+      "publisher": "MD-Wade",
+      "title_id": "0100010108489000"
     },
     {
       "topic_id": "6713804",
@@ -10709,6 +14893,9 @@
           "repository_status": "public",
           "release_authors": [
             "theflippedbit"
+          ],
+          "release_tags": [
+            "v1.0.0"
           ]
         }
       ],
@@ -10747,6 +14934,74 @@
           "repository_status": "public",
           "release_authors": [
             "deathkiller"
+          ],
+          "release_tags": [
+            "3.9.0",
+            "3.8.0",
+            "3.7.0",
+            "3.6.0",
+            "3.5.0",
+            "3.4.0",
+            "3.3.0",
+            "3.2.0",
+            "3.1.0",
+            "3.0.0",
+            "2.9.1",
+            "2.9.0",
+            "2.8.0",
+            "2.7.0",
+            "2.6.0",
+            "2.5.0",
+            "2.4.1",
+            "2.4.0",
+            "2.3.0",
+            "2.2.2",
+            "2.2.1",
+            "2.2.0",
+            "2.1.0",
+            "2.0.0",
+            "1.9.1",
+            "1.9.0",
+            "1.8.0",
+            "1.7.0",
+            "1.6.0",
+            "1.5.0",
+            "1.4.0",
+            "1.3.0",
+            "1.2.0",
+            "1.1.0",
+            "1.0.0",
+            "0.7.3",
+            "0.7.2",
+            "0.7.1",
+            "0.7.0",
+            "0.6.8",
+            "0.6.7",
+            "0.6.6",
+            "0.6.5",
+            "0.6.4",
+            "0.6.3",
+            "0.6.2",
+            "0.6.1",
+            "0.6.0",
+            "0.5.9",
+            "0.5.8.1",
+            "0.5.8",
+            "0.5.7",
+            "0.5.6",
+            "0.5.5",
+            "0.5.4",
+            "0.5.3.2",
+            "0.5.3",
+            "0.5.2",
+            "0.5.1",
+            "0.5.0",
+            "0.4.9",
+            "0.4.8",
+            "0.4.7",
+            "0.4.6",
+            "0.4.5",
+            "0.4.4"
           ]
         }
       ],
@@ -10769,6 +15024,11 @@
           "repository_status": "public",
           "release_authors": [
             "dimag0g"
+          ],
+          "release_tags": [
+            "v0.3.0",
+            "v0.2.0",
+            "v0.1.0"
           ]
         }
       ],
@@ -10791,6 +15051,9 @@
           "repository_status": "public",
           "release_authors": [
             "LittlePlanetCD"
+          ],
+          "release_tags": [
+            "v1.1"
           ]
         }
       ],
@@ -10814,6 +15077,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -10836,6 +15183,19 @@
           "repository_status": "public",
           "release_authors": [
             "XProger"
+          ],
+          "release_tags": [
+            "latest",
+            "20190109",
+            "20181026",
+            "20180716",
+            "20180531",
+            "20180524",
+            "20180520",
+            "20180226",
+            "20170424",
+            "20161126",
+            "20161104"
           ]
         }
       ],
@@ -10866,6 +15226,9 @@
           "repository_status": "public",
           "release_authors": [
             "aks796"
+          ],
+          "release_tags": [
+            "1.0.0"
           ]
         },
         {
@@ -10881,6 +15244,9 @@
           "repository_status": "public",
           "release_authors": [
             "TheLogicMaster"
+          ],
+          "release_tags": [
+            "v2.0"
           ]
         },
         {
@@ -10896,6 +15262,9 @@
           "repository_status": "public",
           "release_authors": [
             "TheLogicMaster"
+          ],
+          "release_tags": [
+            "1.6"
           ]
         },
         {
@@ -10909,6 +15278,9 @@
           "repository_status": "public",
           "release_authors": [
             "TheLogicMaster"
+          ],
+          "release_tags": [
+            "v1.4.3"
           ]
         },
         {
@@ -10942,6 +15314,13 @@
           "repository_status": "public",
           "release_authors": [
             "capsterx"
+          ],
+          "release_tags": [
+            "v0.8.2-r5",
+            "v0.8.2-r4",
+            "v0.8.2-r3",
+            "v0.8.2-r2",
+            "v0.8.2-r1"
           ]
         }
       ],
@@ -10964,6 +15343,9 @@
           "repository_status": "public",
           "release_authors": [
             "dimag0g"
+          ],
+          "release_tags": [
+            "v0.61-switch"
           ]
         },
         {
@@ -10985,6 +15367,9 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v0.58.6-nx"
           ]
         },
         {
@@ -11006,6 +15391,9 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v0.58.6-nx"
           ]
         }
       ],
@@ -11030,6 +15418,16 @@
           "repository_status": "public",
           "release_authors": [
             "faithvoid"
+          ],
+          "release_tags": [
+            "v0.8.5.1",
+            "v0.8.5",
+            "v0.8.4",
+            "v0.8.3",
+            "v0.8.2.1",
+            "v0.8.2",
+            "v0.8.1",
+            "v0.8.0"
           ]
         }
       ],
@@ -11090,6 +15488,9 @@
           "repository_status": "public",
           "release_authors": [
             "usineur"
+          ],
+          "release_tags": [
+            "1.3-nx1"
           ]
         }
       ],
@@ -11131,6 +15532,9 @@
           "repository_status": "public",
           "release_authors": [
             "LittlePlanetCD"
+          ],
+          "release_tags": [
+            "origins-update"
           ]
         },
         {
@@ -11171,6 +15575,91 @@
           "repository_status": "public",
           "release_authors": [
             "rsn8887"
+          ],
+          "release_tags": [
+            "2.12",
+            "2.11",
+            "2.10",
+            "2.00",
+            "1.99",
+            "1.98",
+            "1.97",
+            "1.96",
+            "1.95",
+            "1.94",
+            "1.93",
+            "1.92",
+            "1.91",
+            "1.90",
+            "1.89",
+            "1.88",
+            "1.87",
+            "1.86",
+            "1.85",
+            "1.84",
+            "1.83",
+            "1.82",
+            "1.81",
+            "1.80",
+            "1.79",
+            "1.78",
+            "1.77",
+            "1.76",
+            "1.75",
+            "1.74",
+            "1.73",
+            "1.72switch",
+            "1.72",
+            "1.71",
+            "1.70",
+            "1.69",
+            "1.68fix",
+            "1.67",
+            "1.66",
+            "1.65",
+            "1.64",
+            "1.63",
+            "1.62",
+            "1.60",
+            "1.59",
+            "1.58",
+            "1.57",
+            "1.56",
+            "1.54",
+            "1.53",
+            "1.52",
+            "1.51",
+            "1.50",
+            "1.49",
+            "1.48",
+            "1.47",
+            "1.46",
+            "1.45",
+            "1.44",
+            "1.43",
+            "1.42",
+            "1.41",
+            "1.40",
+            "1.39",
+            "1.38",
+            "1.37",
+            "1.36",
+            "1.35",
+            "1.34",
+            "1.33",
+            "1.32",
+            "1.31",
+            "1.30",
+            "1.28",
+            "1.27",
+            "1.26",
+            "1.25",
+            "1.24",
+            "1.23",
+            "1.22",
+            "1.21",
+            "1.1",
+            "1.0"
           ]
         }
       ],
@@ -11190,7 +15679,8 @@
       "version": "1.1.1",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "GameMaker Studio 2"
+      "publisher": "GameMaker Studio 2",
+      "title_id": "010053504C4B0000"
     },
     {
       "topic_id": "6168767",
@@ -11210,6 +15700,90 @@
           "release_authors": [
             "LibretroAdmin",
             "inactive123"
+          ],
+          "release_tags": [
+            "v1.22.2",
+            "v1.22.1",
+            "v1.22.0",
+            "v1.21.0",
+            "v1.20.0",
+            "v1.19.1",
+            "v1.19.0",
+            "v1.18.0",
+            "v1.17.0",
+            "v1.16.0.3",
+            "v1.16.0.2",
+            "v1.16.0.1",
+            "v1.16.0",
+            "v1.15.0",
+            "v1.14.0",
+            "v1.13.0",
+            "v1.12.0",
+            "v1.11.1",
+            "v1.11.0",
+            "v1.10.3",
+            "v1.10.2",
+            "v1.10.1",
+            "v1.10.0",
+            "v1.9.14",
+            "v1.9.13.2",
+            "v1.9.13.1",
+            "v1.9.13",
+            "v1.9.12",
+            "v1.9.11",
+            "v1.9.10",
+            "v1.9.9",
+            "v1.9.8",
+            "v1.9.7",
+            "v1.9.6",
+            "v1.9.5",
+            "v1.9.4",
+            "v1.9.3",
+            "v1.9.2",
+            "v1.9.1",
+            "v1.9.0",
+            "v1.8.9",
+            "v1.8.8",
+            "v1.8.7",
+            "v1.8.6",
+            "v1.8.5",
+            "v1.8.4",
+            "v1.8.3",
+            "v1.8.2",
+            "v1.8.1",
+            "v1.8.0",
+            "v1.7.9.2",
+            "v1.7.9",
+            "v1.7.8.4",
+            "v1.7.8.3",
+            "v1.7.8",
+            "v1.7.7",
+            "v1.7.6",
+            "v1.7.5",
+            "v1.7.4",
+            "v1.7.3",
+            "v1.7.2",
+            "v1.7.1",
+            "v1.7.0",
+            "v1.6.9",
+            "v1.6.8",
+            "v1.6.7",
+            "v1.6.6",
+            "v1.6.4",
+            "1.6.3",
+            "v1.6.1.2",
+            "v1.6.1",
+            "v1.6.0",
+            "v1.5.0",
+            "v1.4.1",
+            "v1.3.6",
+            "v1.3.5",
+            "v1.3.4",
+            "v1.3.2",
+            "v1.3.1",
+            "v1.3",
+            "v1.2.2",
+            "v1.2.1"
           ]
         }
       ],
@@ -11248,6 +15822,17 @@
           "repository_status": "public",
           "release_authors": [
             "rsn8887"
+          ],
+          "release_tags": [
+            "v1.07-switch",
+            "v1.06-switch",
+            "v1.05-switch",
+            "v1.04-switch",
+            "v1.03-switch",
+            "v1.02-switch",
+            "v1.01-switch",
+            "v1.0-switch",
+            "v1.0-wip"
           ]
         }
       ],
@@ -11270,6 +15855,23 @@
           "repository_status": "public",
           "release_authors": [
             "Mode8fx"
+          ],
+          "release_tags": [
+            "v2.4",
+            "v2.32",
+            "v2.31",
+            "v2.3",
+            "v2.21",
+            "v2.2",
+            "v2.11",
+            "v2.1",
+            "v2.0-3DS",
+            "v2.01",
+            "v2.0",
+            "v1.1",
+            "v1.0",
+            "v0.9-beta",
+            "v0.8-alpha"
           ]
         }
       ],
@@ -11292,6 +15894,12 @@
           "repository_status": "public",
           "release_authors": [
             "emoldtmann"
+          ],
+          "release_tags": [
+            "v0.3.1",
+            "v0.3",
+            "0.2",
+            "0.1"
           ]
         }
       ],
@@ -11322,6 +15930,11 @@
           "repository_status": "public",
           "release_authors": [
             "doggywatty"
+          ],
+          "release_tags": [
+            "1.0.2",
+            "1.0.1",
+            "1.0.0"
           ]
         }
       ],
@@ -11344,6 +15957,11 @@
           "repository_status": "public",
           "release_authors": [
             "headshot2017"
+          ],
+          "release_tags": [
+            "v0.1.1b",
+            "v0.1.1a",
+            "v0.1.1"
           ]
         }
       ],
@@ -11366,6 +15984,9 @@
           "repository_status": "public",
           "release_authors": [
             "lantus"
+          ],
+          "release_tags": [
+            "1.00"
           ]
         },
         {
@@ -11387,6 +16008,9 @@
           "repository_status": "public",
           "release_authors": [
             "Thorhax"
+          ],
+          "release_tags": [
+            "v1.08-nx"
           ]
         },
         {
@@ -11400,6 +16024,17 @@
           "repository_status": "public",
           "release_authors": [
             "rsn8887"
+          ],
+          "release_tags": [
+            "1.08switchgit-vita/switch-rsn8887",
+            "1.07switchgit-vita/switch-rsn8887",
+            "1.06switchgit-vita/switch-rsn8887",
+            "1.05switchgit-vita/switch-rsn8887",
+            "1.05git-vita-rsn8887",
+            "1.04git-vita-rsn8887",
+            "1.03git-vita-rsn8887",
+            "1.0git-vita-rsn8887",
+            "1.01git-vita-rsn8887"
           ]
         }
       ],
@@ -11422,6 +16057,12 @@
           "repository_status": "public",
           "release_authors": [
             "Mode8fx"
+          ],
+          "release_tags": [
+            "v1.21",
+            "v1.2",
+            "v1.1",
+            "v1.0"
           ]
         }
       ],
@@ -11446,6 +16087,68 @@
           "repository_status": "public",
           "release_authors": [
             "AliceLR"
+          ],
+          "release_tags": [
+            "v2.93d",
+            "v2.93c",
+            "v2.93b",
+            "v2.93",
+            "v2.92f",
+            "v2.92e",
+            "v2.92d",
+            "v2.92c",
+            "v2.92b",
+            "v2.92",
+            "v2.91j",
+            "v2.91i",
+            "v2.91h",
+            "v2.91g",
+            "v2.91f",
+            "v2.91e",
+            "v2.91d",
+            "v2.91c",
+            "v2.91b",
+            "v2.91",
+            "v2.90d",
+            "v2.90c",
+            "v2.90b",
+            "v2.90",
+            "v2.84c",
+            "v2.84b",
+            "v2.84",
+            "v2.81h",
+            "v2.81g",
+            "v2.81f",
+            "v2.81e",
+            "v2.81d",
+            "v2.81",
+            "v2.80",
+            "v2.70",
+            "v2.69",
+            "v2.68",
+            "v2.65",
+            "v2.62",
+            "v2.61",
+            "v2.60",
+            "v2.51",
+            "v2.81c",
+            "v2.81b",
+            "v2.80h",
+            "v2.80g",
+            "v2.80f",
+            "v2.80e",
+            "v2.80d",
+            "v2.80c",
+            "v2.80b",
+            "v2.69c",
+            "v2.69b",
+            "v2.62b",
+            "v2.51s3.2",
+            "v2.51s3.1",
+            "v2.51s3",
+            "v2.51s2",
+            "v2.51s1",
+            "misc"
           ]
         }
       ],
@@ -11468,6 +16171,38 @@
           "repository_status": "public",
           "release_authors": [
             "RetroGamer02"
+          ],
+          "release_tags": [
+            "N64-V1.0.0-RC2",
+            "N64-V1.0.0-RC1",
+            "MultiSys-V1.0.4",
+            "PowerPC-Sys-V1.0.2",
+            "PowerPC-Sys-V1.0.1",
+            "PowerPC-Sys-V1.0",
+            "MultiSys-V1.0.3",
+            "MultiSys-V1.0.2",
+            "MultiSys-V1.0.1",
+            "MultiSys-V1.0.0",
+            "1.0.5",
+            "1.0.4",
+            "1.0.3",
+            "1.0.2",
+            "1.0.1",
+            "1.0",
+            "1.0RC1",
+            "0.7.2",
+            "0.7.1",
+            "0.7.0",
+            "0.6.7",
+            "0.6.6",
+            "0.6.4",
+            "0.6.3",
+            "0.6.2",
+            "0.6.1",
+            "0.6.0",
+            "0.5.3",
+            "0.5.2",
+            "0.5.1"
           ]
         }
       ],
@@ -11490,6 +16225,9 @@
           "repository_status": "public",
           "release_authors": [
             "darkxex"
+          ],
+          "release_tags": [
+            "1.0"
           ]
         }
       ],
@@ -11528,6 +16266,9 @@
           "repository_status": "public",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "nightly"
           ]
         },
         {
@@ -11541,6 +16282,9 @@
           "repository_status": "archived",
           "release_authors": [
             "github-actions[bot]"
+          ],
+          "release_tags": [
+            "bleeding-edge"
           ]
         }
       ],
@@ -11563,6 +16307,11 @@
           "repository_status": "public",
           "release_authors": [
             "p-sam"
+          ],
+          "release_tags": [
+            "v5.1-nx3",
+            "v5.1-nx2",
+            "v5.1-nx1"
           ]
         }
       ],
@@ -11593,6 +16342,15 @@
           "repository_status": "public",
           "release_authors": [
             "nicholemattera"
+          ],
+          "release_tags": [
+            "v2.3.6",
+            "v2.3.3",
+            "v2.3.2",
+            "v2.0.1",
+            "v2.0.0",
+            "v1.1.0",
+            "v1.0.0"
           ]
         }
       ],
@@ -11604,7 +16362,8 @@
       "version": "1.0.0",
       "state": "no_index_match",
       "candidates": [],
-      "publisher": "caspd3v"
+      "publisher": "caspd3v",
+      "title_id": "0100010100000000"
     },
     {
       "topic_id": "5970501",
@@ -11631,6 +16390,10 @@
           "repository_status": "public",
           "release_authors": [
             "capsterx"
+          ],
+          "release_tags": [
+            "v1.9.2-r2",
+            "v1.9.2-r1"
           ]
         }
       ],
@@ -14183,6 +18946,18 @@
     "ticohq/tico": {
       "status": "published release history",
       "tag": "0.8.2",
+      "prerelease": false,
+      "checked_date": "2026-12-21"
+    },
+    "snesrev/smw": {
+      "status": "published release history",
+      "tag": "v0.1",
+      "prerelease": false,
+      "checked_date": "2026-12-21"
+    },
+    "usineur/rvm_soniccd": {
+      "status": "published release history",
+      "tag": "0.7.5-nx2",
       "prerelease": false,
       "checked_date": "2026-12-21"
     }

@@ -7,6 +7,11 @@
 
 namespace catalog {
 
+struct GitHubPortCatalogAlias {
+    std::string version, tag;
+    bool exact = false;
+};
+
 struct GitHubPortSource {
     std::string repo;
     std::string marker;
@@ -15,6 +20,11 @@ struct GitHubPortSource {
     std::string formerRepo{}; // Authoritative GitHub redirect, if the repository moved.
     std::vector<std::string> releaseAuthors{};
     std::string publisherAlias{}; // Independently verified GitHub display name.
+    std::vector<std::string> releaseTags{};
+    std::vector<std::string> releaseAssetTitleIds{};
+    std::vector<std::string> verifiedCommitIds{};
+    std::vector<GitHubPortCatalogAlias> catalogAliases{};
+    bool catalogProjectMatch = false;
 };
 
 inline std::string githubPortRepoFromInput(std::string value) {
@@ -310,6 +320,25 @@ inline std::vector<GitHubPortSource> githubPortLedgerSources(const nlohmann::jso
             if (item.contains("release_authors") && item["release_authors"].is_array())
                 for (const auto& author : item["release_authors"])
                     if (author.is_string()) source.releaseAuthors.push_back(author.get<std::string>());
+            if (item.contains("release_tags") && item["release_tags"].is_array())
+                for (const auto& tag : item["release_tags"])
+                    if (tag.is_string()) source.releaseTags.push_back(tag.get<std::string>());
+            if (item.contains("release_asset_title_ids") && item["release_asset_title_ids"].is_array())
+                for (const auto& id : item["release_asset_title_ids"])
+                    if (id.is_string()) source.releaseAssetTitleIds.push_back(id.get<std::string>());
+            if (item.contains("catalog_commit_matches") && item["catalog_commit_matches"].is_array())
+                for (const auto& commit : item["catalog_commit_matches"]) {
+                    const auto id = githubPortSourceString(commit, "identifier");
+                    if (id.size() >= 7 && id.size() <= 40 && id.find_first_not_of("0123456789abcdefABCDEF") == std::string::npos)
+                        source.verifiedCommitIds.push_back(id);
+                }
+            if (item.contains("catalog_release_aliases") && item["catalog_release_aliases"].is_array())
+                for (const auto& alias : item["catalog_release_aliases"]) {
+                    const auto version = githubPortSourceString(alias, "version");
+                    const auto tag = githubPortSourceString(alias, "tag");
+                    if (!version.empty() && !tag.empty()) source.catalogAliases.push_back({version, tag, alias.value("exact", false)});
+                }
+            source.catalogProjectMatch = item.value("catalog_project_match", false);
             if (!source.marker.empty() && source.marker.front() == '/') source.marker = "sdmc:" + source.marker;
             if (source.marker.rfind("sdmc:/",0) != 0 || !githubPortSafeRelative(source.marker.substr(6))) source.marker.clear();
             if (!githubPortSafeRelative(source.asset) || source.asset.find('/') != std::string::npos) source.asset.clear();
@@ -471,6 +500,104 @@ inline bool githubPortReleaseMatchesInstalledNro(const nlohmann::json& release,
 inline bool githubPortTagMatches(const std::string& installed, const std::string& tag) {
     return !installed.empty() && (installed == tag ||
         (isComparablePortVersion(installed) && isComparablePortVersion(tag) && trimVersion(installed) == trimVersion(tag)));
+}
+
+// A published tag matching the catalog's exact version is additional project
+// identity evidence. Never compare unrelated numeric version prefixes.
+inline std::string githubPortUniqueVersionRepo(const std::vector<GitHubPortSource>& sources,
+                                               const std::string& version) {
+    if (version.empty()) return {};
+    std::string repo;
+    for (const auto& source : sources) {
+        const bool matches = std::any_of(source.releaseTags.begin(), source.releaseTags.end(), [&](const std::string& tag) {
+            return githubPortTagMatches(version, tag);
+        });
+        const bool alias = std::any_of(source.catalogAliases.begin(), source.catalogAliases.end(), [&](const GitHubPortCatalogAlias& item) {
+            return item.version == version;
+        });
+        if (!matches && !alias) continue;
+        if (!repo.empty() && githubPortLower(repo) != githubPortLower(source.repo)) return {};
+        repo = source.repo;
+    }
+    return repo;
+}
+
+// Audited, source-backed aliases only. A version family is repository evidence
+// but never substituted for an exact release tag during archive verification.
+inline std::string githubPortExactCatalogTag(const std::vector<GitHubPortSource>& sources,
+                                             const std::string& repo, const std::string& version) {
+    std::string tag;
+    for (const auto& source : sources) {
+        if (githubPortLower(source.repo) != githubPortLower(repo)) continue;
+        for (const auto& alias : source.catalogAliases) {
+            if (!alias.exact || alias.version != version) continue;
+            if (!tag.empty() && tag != alias.tag) return {};
+            tag = alias.tag;
+        }
+    }
+    return tag;
+}
+
+inline std::string githubPortUniqueCatalogProject(const std::vector<GitHubPortSource>& sources) {
+    std::string repo;
+    for (const auto& source : sources) {
+        if (!source.catalogProjectMatch) continue;
+        if (!repo.empty() && githubPortLower(repo) != githubPortLower(source.repo)) return {};
+        repo = source.repo;
+    }
+    return repo;
+}
+
+inline std::string githubPortUniqueTitleIdRepo(const std::vector<GitHubPortSource>& sources,
+                                               const std::string& titleId) {
+    if (titleId.size() != 16 || titleId.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos) return {};
+    const auto key = githubPortLower(titleId);
+    std::string repo;
+    for (const auto& source : sources) {
+        const bool matches = std::any_of(source.releaseAssetTitleIds.begin(), source.releaseAssetTitleIds.end(), [&](const std::string& id) {
+            return githubPortLower(id) == key;
+        });
+        if (!matches) continue;
+        if (!repo.empty() && githubPortLower(repo) != githubPortLower(source.repo)) return {};
+        repo = source.repo;
+    }
+    return repo;
+}
+
+inline std::string githubPortUniqueCommitRepo(const std::vector<GitHubPortSource>& sources,
+                                              const std::string& catalogIdentifierText) {
+    const auto text = githubPortLower(catalogIdentifierText);
+    std::string repo;
+    for (const auto& source : sources) {
+        bool matches = false;
+        for (const auto& id : source.verifiedCommitIds) {
+            auto pos = text.find(githubPortLower(id));
+            if (pos == std::string::npos) continue;
+            const auto end = pos + id.size();
+            if (pos && std::isalnum(static_cast<unsigned char>(text[pos - 1]))) continue;
+            if (end < text.size() && std::isalnum(static_cast<unsigned char>(text[end]))) continue;
+            matches = true;
+            break;
+        }
+        if (!matches) continue;
+        if (!repo.empty() && githubPortLower(repo) != githubPortLower(source.repo)) return {};
+        repo = source.repo;
+    }
+    return repo;
+}
+
+inline bool githubPortLedgerBundle(const nlohmann::json& root, const std::string& topic) {
+    if (!root.is_object() || !root.contains("entries") || !root["entries"].is_array()) return false;
+    for (const auto& entry : root["entries"])
+        if (githubPortSourceString(entry, "topic_id") == topic) return entry.value("publisher_bundle", false);
+    return false;
+}
+
+inline std::string githubPortLedgerTitleId(const nlohmann::json& root, const std::string& topic) {
+    if (!root.is_object() || !root.contains("entries") || !root["entries"].is_array()) return {};
+    for (const auto& entry : root["entries"])
+        if (githubPortSourceString(entry, "topic_id") == topic) return githubPortSourceString(entry, "title_id");
+    return {};
 }
 
 } // namespace catalog

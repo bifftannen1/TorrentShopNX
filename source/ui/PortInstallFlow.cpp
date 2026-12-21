@@ -453,7 +453,7 @@ void startGenericGitHubPortUpdate(const Game& game, const std::string& repo, con
         else *plan = catalog::prepareGitHubPortUpdate(port, repo, oldAsset, newAsset, scratch, tag, program,
             [progress](const std::string& stage) {
                 brls::sync([progress, stage]() { if (progress->stage && !progress->cancelled.load()) progress->stage->setText(stage); });
-            }, &progress->cancelled, game.publisher);
+            }, &progress->cancelled, game.publisher, game.title_id);
         if (progress->cancelled.load()) plan->ready = false;
         if (!plan->ready) cleanGitHubUpdate(*plan);
         brls::sync([plan, port, game, program, progress]() {

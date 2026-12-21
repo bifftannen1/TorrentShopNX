@@ -100,7 +100,7 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
                                                       const std::string& originalPath, const std::string& replacementPath,
                                                       const std::string& verifyPath, const std::string& explicitTag = {}, const std::string& selectedProgram = {},
                                                       const std::function<void(const std::string&)>& progress = {},
-                                                      const std::atomic<bool>* cancelFlag = nullptr, const std::string& publisher = {}) {
+                                                      const std::atomic<bool>* cancelFlag = nullptr, const std::string& publisher = {}, const std::string& titleId = {}) {
     GitHubPortPreparation plan;
     auto fail = [&](const std::string& error) { plan.error = error; return plan; };
     auto stage = [&](const std::string& text) { if (progress) progress(text); };
@@ -137,10 +137,17 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     const auto actualPublisher = publisher.empty() ? githubPortLedgerPublisher(ledgerData,port.topic_id) : publisher;
     preferred = githubPortCanonicalRepo(ledgerData, preferred);
     const auto publisherSources = githubPortPublisherSources(ledgerSources,actualPublisher);
+    const auto& scopedSources = publisherSources.empty() ? ledgerSources : publisherSources;
     if (preferred.empty()) {
         if (!plan.independentProgram) preferred = githubPortUniquePublisherRepo(ledgerSources,actualPublisher);
+        if (preferred.empty() && !plan.independentProgram && !githubPortLedgerBundle(ledgerData, port.topic_id)) {
+            preferred = githubPortUniqueTitleIdRepo(scopedSources, titleId.empty() ? githubPortLedgerTitleId(ledgerData,port.topic_id) : titleId);
+            if (preferred.empty()) preferred = githubPortUniqueCommitRepo(scopedSources,port.version + " " + port.title);
+            if (preferred.empty()) preferred = githubPortUniqueCatalogProject(scopedSources);
+            if (preferred.empty()) preferred = githubPortUniqueVersionRepo(scopedSources,port.version);
+        }
         if (preferred.empty()) {
-            const auto marker = githubPortFindSource(publisherSources,nros.front(),{});
+            const auto marker = githubPortFindSource(scopedSources,nros.front(),{});
             if (marker) preferred = marker->repo;
         }
     }
@@ -210,6 +217,10 @@ inline GitHubPortPreparation prepareGitHubPortUpdate(const installer::InstalledP
     const auto programTag = state == port.github_programs.end() ? std::string{} : state->second.tag;
     std::string installedTag = !explicitTag.empty() ? explicitTag : programTag;
     if (installedTag.empty() && !plan.independentProgram) installedTag = port.github_tag.empty() ? port.version : port.github_tag;
+    if (explicitTag.empty() && programTag.empty() && port.github_tag.empty() && !plan.independentProgram) {
+        const auto alias = githubPortExactCatalogTag(ledgerSources, plan.source.repo, port.version);
+        if (!alias.empty()) installedTag = alias;
+    }
     std::string embeddedTag;
     if (explicitTag.empty()) {
         std::ifstream in(plan.installedNro,std::ios::binary);

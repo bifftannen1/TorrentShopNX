@@ -1059,7 +1059,7 @@ void GameDetailView::updateGitHubPreview(const installer::InstalledPort& port, b
     const auto game = game_;
     const auto repo = port.github_repo;
     brls::async([this, alive, game, repo, installedVersion, key]() {
-        const auto result = catalog::checkGitHubPortPreview(game.topic_id, game.title, game.version, installedVersion, repo, game.publisher);
+        const auto result = catalog::checkGitHubPortPreview(game.topic_id, game.title, game.version, installedVersion, repo, game.publisher, game.title_id);
         brls::sync([this, alive, result, key]() {
             if (!alive || !*alive || githubPreviewKey_ != key) return;
             using State = catalog::GitHubPortPreview::State;
@@ -1071,6 +1071,9 @@ void GameDetailView::updateGitHubPreview(const installer::InstalledPort& port, b
                 case State::Same: heading = "Matches latest GitHub release"; color = style::stateOk(); break;
                 case State::Older: heading = "GitHub release is older"; break;
                 case State::Review: heading = "GitHub release needs review"; color = style::stateWarn(); break;
+                case State::MultipleProjects: heading = "Multiple GitHub projects"; color = style::textSecondary(); break;
+                case State::Published: heading = "GitHub release published"; color = style::textSecondary(); break;
+                case State::CachedRelease: heading = "Last checked GitHub release"; color = style::textSecondary(); break;
                 case State::Unavailable: heading = "GitHub release unavailable"; break;
                 case State::NoRelease: heading = "GitHub project identified"; break;
                 case State::BuildRequired: heading = "GitHub source build required"; color = style::stateWarn(); break;

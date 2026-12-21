@@ -18,6 +18,19 @@ int main(int argc, char** argv) {
     assert(githubPortUniquePublisherRepo(releaseAuthors, "ListedPublisher") == "DifferentOwner/project");
     const std::vector<GitHubPortSource> bundleSources{{"Author/game1", {}, {}, {}}, {"Author/game2", {}, {}, {}}};
     assert(githubPortUniquePublisherRepo(bundleSources, "Author").empty());
+    GitHubPortSource versionA{"authorA/project", {}, {}, {}};
+    GitHubPortSource versionB{"authorB/project", {}, {}, {}};
+    versionA.releaseTags = {"v0.2.2"};
+    versionB.releaseTags = {"v0.4", "v1.0"};
+    versionA.releaseAssetTitleIds = {"0100D52000560000"};
+    assert(githubPortUniqueVersionRepo({versionA, versionB}, "0.2.2") == versionA.repo);
+    assert(githubPortUniqueVersionRepo({versionA, versionB}, "0.2").empty());
+    assert(githubPortUniqueTitleIdRepo({versionA, versionB}, "0100d52000560000") == versionA.repo);
+    versionA.verifiedCommitIds = {"59f1ba2"};
+    assert(githubPortUniqueCommitRepo({versionA, versionB}, "test-1 59f1ba2") == versionA.repo);
+    assert(githubPortUniqueCommitRepo({versionA, versionB}, "test-1 59f1ba20").empty());
+    versionB.releaseTags.push_back("0.2.2");
+    assert(githubPortUniqueVersionRepo({versionA, versionB}, "0.2.2").empty());
     assert(!githubPortRepoName("owner/../repository"));
     assert(!githubPortRepoName("https://evil/repo"));
     assert(!githubPortSafeRelative("shaders/../game_root/file"));
@@ -130,6 +143,16 @@ int main(int argc, char** argv) {
             if (topic == "6928209") assert(preferred == "XDASCATX/DS2_switch");
             if (topic == "6919329") assert(preferred == "antoxa2584x/nfsc-sw");
             if (topic == "6918569") assert(preferred == "fildicio/jak-project-nx");
+            if (topic == "6926954") assert(githubPortUniqueVersionRepo(candidates, "0.2.2") == "tuancapoo/mgr-nx-deko");
+            if (topic == "6939455") {
+                assert(githubPortUniqueVersionRepo(candidates, "Beta 3.4") == "HDErick/BO2-Requiem-NX");
+                assert(githubPortExactCatalogTag(candidates, "HDErick/BO2-Requiem-NX", "Beta 3.4") == "0.3.4");
+            }
+            if (topic == "5989714") assert(githubPortUniqueCatalogProject(candidates) == "usineur/rvm_soniccd");
+            if (topic == "5770653") assert(githubPortUniqueCatalogProject(candidates) == "KranKRival/OpenJazzNX");
+            if (topic == "6928209") assert(githubPortUniqueTitleIdRepo(candidates, githubPortLedgerTitleId(ledger, topic)) == "XDASCATX/DS2_switch");
+            if (topic == "6919698") assert(githubPortUniqueCommitRepo(candidates, "test-1 59f1ba2") == "r4dius/outrun2-decomp");
+            if (topic == "6367428") assert(githubPortUniqueCommitRepo(candidates, "f989773") == "snesrev/smw");
         }
         assert(topics.size() == ledger.at("catalog_entries").get<size_t>());
         std::cout << "Ledger: " << topics.size() << " unique topics, " << matched << " with candidates, " << publisherMatched << " unique publisher-selected repositories\n";
