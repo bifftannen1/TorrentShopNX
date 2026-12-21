@@ -36,7 +36,7 @@ int main(int argc, char** argv) {
     assert(!githubPortCompare(oldRelease,newRelease).compatible());
     assert(githubPortTagMatches("1.0.1", "v1.0.1"));
     assert(!githubPortTagMatches("1.0.1", "v1.0.10"));
-    const GitHubPortSource source{"owner/repo", "sdmc:/switch/game/game.nro", "-switch.zip"};
+    const GitHubPortSource source{"owner/repo", "sdmc:/switch/game/game.nro", "-switch.zip", {}};
     nlohmann::json release = {{"assets", nlohmann::json::array({
         {{"name","game-switch.zip"},{"browser_download_url","https://github.com/owner/repo/releases/download/v2/game-switch.zip"},
          {"digest","sha256:" + std::string(64,'a')},{"size",uint64_t(100)}},
@@ -47,7 +47,22 @@ int main(int argc, char** argv) {
     auto duplicate = release["assets"][0];
     release["assets"].push_back(duplicate);
     assert(!githubPortReleaseAsset(release, source, "game.nro"));
-    if (argc == 2) {
+    if (argc == 3 && std::string(argv[1]) == "ledger") {
+        std::ifstream in(argv[2]);
+        const auto ledger = nlohmann::json::parse(in);
+        std::set<std::string> topics;
+        size_t matched = 0;
+        for (const auto& entry : ledger.at("entries")) {
+            const auto topic = entry.at("topic_id").get<std::string>();
+            assert(topics.insert(topic).second);
+            const auto candidates = githubPortLedgerSources(ledger, topic);
+            assert(candidates.size() == entry.at("candidates").size());
+            for (const auto& candidate : candidates) assert(githubPortRepoName(candidate.repo));
+            if (!candidates.empty()) ++matched;
+        }
+        assert(topics.size() == ledger.at("catalog_entries").get<size_t>());
+        std::cout << "Ledger: " << topics.size() << " unique topics, " << matched << " with candidates\n";
+    } else if (argc == 2) {
         std::ifstream in(argv[1]);
         const auto sources = githubPortSources(nlohmann::json::parse(in));
         size_t unique = 0;

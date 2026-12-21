@@ -104,6 +104,15 @@ bool InstalledPorts::load(const std::string& key, InstalledPort& out) const {
         out.release_hash = j["release_hash"].get<std::string>();
     if (j.contains("github_repo") && j["github_repo"].is_string()) out.github_repo = j["github_repo"].get<std::string>();
     if (j.contains("github_tag") && j["github_tag"].is_string()) out.github_tag = j["github_tag"].get<std::string>();
+    if (j.contains("github_programs") && j["github_programs"].is_object()) {
+        for (auto it = j["github_programs"].begin(); it != j["github_programs"].end(); ++it) {
+            if (!it.value().is_object()) continue;
+            const auto& value = it.value();
+            if (!value.contains("repo") || !value["repo"].is_string() || !value.contains("tag") || !value["tag"].is_string() ||
+                !value.contains("version") || !value["version"].is_string()) continue;
+            out.github_programs.emplace(it.key(), PortGitHubProgram{value["repo"].get<std::string>(),value["tag"].get<std::string>(),value["version"].get<std::string>()});
+        }
+    }
     out.installed_at = static_cast<std::time_t>(j.value("installed_at", 0LL));
     if (j.contains("files") && j["files"].is_array()) {
         for (const auto& f : j["files"]) {
@@ -208,6 +217,9 @@ size_t InstalledPorts::saveReplacing(const InstalledPort& port) {
     j["release_hash"] = fresh.release_hash;
     j["github_repo"] = fresh.github_repo;
     j["github_tag"] = fresh.github_tag;
+    j["github_programs"] = nlohmann::json::object();
+    for (const auto& [program, state] : fresh.github_programs)
+        j["github_programs"][program] = {{"repo",state.repo},{"tag",state.tag},{"version",state.version}};
     j["installed_at"] = static_cast<long long>(fresh.installed_at ? fresh.installed_at : std::time(nullptr));
     j["files"] = fresh.files;
     j["forwarders"] = fresh.forwarder_tids;
@@ -231,7 +243,7 @@ size_t InstalledPorts::saveReplacing(const InstalledPort& port) {
 }
 
 bool InstalledPorts::recordGitHubUpdate(const InstalledPort& before, const std::string& version,
-                                       const std::vector<std::string>& written, const std::string& repo, const std::string& tag) {
+                                       const std::vector<std::string>& written, const std::string& repo, const std::string& tag, const std::string& program, bool independentProgram) {
     const std::string path = manifestPath(before.key);
     std::ifstream in(path, std::ios::binary);
     if (!in) return false;
@@ -242,10 +254,21 @@ bool InstalledPorts::recordGitHubUpdate(const InstalledPort& before, const std::
     std::set<std::string> files(before.files.begin(), before.files.end());
     files.insert(written.begin(), written.end());
     j["files"] = files;
-    j["version"] = version;
     j["release_hash"] = "";
-    if (!repo.empty()) j["github_repo"] = repo;
-    if (!tag.empty()) j["github_tag"] = tag;
+    if (!program.empty()) {
+        if (!j.contains("github_programs") || !j["github_programs"].is_object()) j["github_programs"] = nlohmann::json::object();
+        const auto previous = before.github_programs.find(program);
+        if (previous != before.github_programs.end()) {
+            const auto state = j["github_programs"].find(program);
+            if (state == j["github_programs"].end() || !state->is_object() || state->value("tag", "") != previous->second.tag || state->value("repo", "") != previous->second.repo) return false;
+        } else if (j["github_programs"].contains(program)) return false;
+        j["github_programs"][program] = {{"repo",repo},{"tag",tag},{"version",version}};
+    }
+    if (!independentProgram) {
+        j["version"] = version;
+        if (!repo.empty()) j["github_repo"] = repo;
+        if (!tag.empty()) j["github_tag"] = tag;
+    }
     return util::atomicWriteFile(path, j.dump(1));
 }
 size_t removeFilesAndEmptyDirs(
@@ -430,3 +453,4 @@ bool InstalledPorts::uninstall(const std::string& key, size_t& removed_files, st
 }
 
 } // namespace installer
+

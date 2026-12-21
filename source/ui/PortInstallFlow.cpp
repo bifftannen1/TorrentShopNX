@@ -294,16 +294,17 @@ std::string githubPortReport(const catalog::GitHubPortPreparation& plan) {
     append("Removed release files", plan.diff.removed);
     append("Files requiring separate migration", plan.diff.unmapped);
     append("External installed assets needing compatibility review", plan.externalAssets);
+    append("Upstream discovery candidates", plan.candidateRepos);
     return result;
 }
 
-void startGenericGitHubPortUpdate(const Game& game, const std::string& repo = {}, const std::string& tag = {}) {
+void startGenericGitHubPortUpdate(const Game& game, const std::string& repo, const std::string& tag, const std::string& program) {
     installer::InstalledPort port;
     auto& registry = installer::InstalledPorts::instance();
     if (!registry.load(registry.keyFor(game.topic_id, game.title), port) ||
         ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1) || g_uninstallRunning.load() || g_probeRunning.load() || githubUpdateRunning.exchange(true)) return;
     brls::Application::notify("Comparing upstream GitHub releases...");
-    brls::async([port, repo, tag]() {
+    brls::async([game, port, repo, tag, program]() {
         std::error_code ec;
         std::filesystem::create_directories(TSNX_CACHE_TMP, ec);
         const auto oldAsset = std::string(TSNX_CACHE_TMP) + "/github-port-original.bin";
@@ -311,7 +312,7 @@ void startGenericGitHubPortUpdate(const Game& game, const std::string& repo = {}
         const auto scratch = std::string(TSNX_CACHE_TMP) + "/github-port-verify.nro";
         catalog::GitHubPortPreparation plan;
         if (ec) plan.error = "Cannot create temporary download directory";
-        else plan = catalog::prepareGitHubPortUpdate(port, repo, oldAsset, newAsset, scratch, tag);
+        else plan = catalog::prepareGitHubPortUpdate(port, repo, oldAsset, newAsset, scratch, tag, program);
         std::string report = githubPortReport(plan);
         if (plan.ready) {
             std::vector<std::string> written;
@@ -324,25 +325,60 @@ void startGenericGitHubPortUpdate(const Game& game, const std::string& repo = {}
         std::filesystem::remove(newAsset, ec);
         std::filesystem::remove(scratch, ec);
         githubUpdateRunning = false;
-        brls::sync([report]() { showMessage(report); });
+        const auto candidates = plan.candidateRepos;
+        brls::sync([report, game, program, candidates]() {
+            if (candidates.size() < 2) { showMessage(report); return; }
+            showMessage(report,"Choose upstream", [game,program,candidates]() {
+                auto chosen = std::make_shared<int>(-1);
+                auto* dropdown = new brls::Dropdown("Choose GitHub project", candidates,
+                    [chosen](int selected) { *chosen = selected; },0,
+                    [game,program,candidates,chosen](int) {
+                        if (*chosen < 0 || static_cast<size_t>(*chosen) >= candidates.size()) return;
+                        const auto repo = candidates[*chosen];
+                        brls::sync([game,program,repo]() { startGenericGitHubPortUpdate(game,repo,{},program); });
+                    });
+                brls::Application::pushActivity(new brls::Activity(dropdown));
+            });
+        });
     });
 }
 
-void showGenericGitHubPortOptions(const Game& game) {
+void showGenericGitHubPortProgram(const Game& game, const std::string& program) {
     auto* dialog = new brls::Dialog("Check the installed port against its original and latest GitHub releases? Compatible executable, shader and bundled asset updates are installed automatically. Unverified asset migrations are reported for review.");
     dialog->setCancelable(true);
-    dialog->addButton("Find upstream", [game]() { startGenericGitHubPortUpdate(game); });
-    dialog->addButton("Enter repository", [game]() {
+    dialog->addButton("Find upstream", [game, program]() { startGenericGitHubPortUpdate(game, {}, {}, program); });
+    dialog->addButton("Enter repository", [game, program]() {
         installer::InstalledPort port;
         installer::InstalledPorts::instance().load(installer::InstalledPorts::keyFor(game.topic_id, game.title), port);
-        const auto initialTag = port.github_tag.empty() ? port.version : port.github_tag;
-        openTextInput([game, initialTag](std::string repo) {
-            openTextInput([game, repo](std::string tag) { startGenericGitHubPortUpdate(game, repo, tag); },
+        const auto state = port.github_programs.find(program);
+        std::string initialTag = state == port.github_programs.end() ? std::string{} : state->second.tag;
+        if (initialTag.empty() && catalog::registeredGitHubPortNros(port).size() == 1) initialTag = port.github_tag.empty() ? port.version : port.github_tag;
+        if (initialTag.empty()) { std::ifstream in(program,std::ios::binary); if (in) initialTag = catalog::localNroVersion(in, ""); }
+        openTextInput([game, initialTag, program](std::string repo) {
+            openTextInput([game, repo, program](std::string tag) { startGenericGitHubPortUpdate(game, repo, tag, program); },
                 "Installed GitHub release tag", "Exact original tag, or leave unchanged to use the registered version", 100, initialTag);
         }, "GitHub repository", "owner/repository or https://github.com/owner/repository", 180);
     });
     dialog->addButton("Cancel", []() {});
     dialog->open();
+}
+}
+namespace {
+void showGenericGitHubPortOptions(const Game& game) {
+    installer::InstalledPort port;
+    if (!installer::InstalledPorts::instance().load(installer::InstalledPorts::keyFor(game.topic_id, game.title),port)) return;
+    const auto nros = catalog::registeredGitHubPortNros(port);
+    if (nros.empty()) { showMessage("No registered native executable"); return; }
+    if (nros.size() == 1) { showGenericGitHubPortProgram(game,nros.front()); return; }
+    auto chosen = std::make_shared<int>(-1);
+    auto* dropdown = new brls::Dropdown("Choose installed executable",nros,
+        [chosen](int selected) { *chosen = selected; },0,
+        [chosen,game,nros](int) {
+            if (*chosen < 0 || static_cast<size_t>(*chosen) >= nros.size()) return;
+            const auto program = nros[*chosen];
+            brls::sync([game,program]() { showGenericGitHubPortProgram(game,program); });
+        });
+    brls::Application::pushActivity(new brls::Activity(dropdown));
 }
 }
 bool hasGitHubPortUpdate(const Game& game) {
@@ -357,7 +393,7 @@ void startGitHubPortUpdate(const Game& game) {
     std::string target;
     const auto* recipe = findGitHubPort(game, port, target);
     if (githubUpdateRunning.load() || ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1)) return;
-    if (!recipe) { showGenericGitHubPortOptions(game); return; }
+    if (!recipe || catalog::registeredGitHubPortNros(port).size() != 1) { showGenericGitHubPortOptions(game); return; }
     auto* dialog = new brls::Dialog(std::string("Update from GitHub to ") + recipe->version +
         "? This replaces the executable and the reviewed shader/configuration files." +
         (*recipe->oldNroDigest ? std::string{} : " The original executable identity has not been verified by hash."));
@@ -789,3 +825,5 @@ void confirmPortUninstall(const Game& game, std::function<void(bool ok)> onFinis
 }
 
 } // namespace ui
+
+

@@ -9,11 +9,16 @@
 #include <ctime>
 #include <functional>
 #include <mutex>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
 
 namespace installer {
+
+struct PortGitHubProgram {
+    std::string repo, tag, version;
+};
 
 struct InstalledPort {
     std::string key;            // topic id, or a name derived from the title
@@ -30,6 +35,7 @@ struct InstalledPort {
     std::string release_hash;    // canonical BTIH of the installed torrent
     std::string github_repo;    // verified GitHub upstream, when updated
     std::string github_tag;     // exact release tag (may differ from display version)
+    std::map<std::string, PortGitHubProgram> github_programs; // executable path -> independently updated program
     std::time_t installed_at = 0;
     std::vector<std::string> files;          // absolute paths (sdmc:/...)
     std::vector<uint64_t> forwarder_tids;
@@ -72,7 +78,7 @@ public:
     // manifest that the new one does not list are deleted (stale files of the
     // previous version). Returns the number of removed stale files.
     size_t saveReplacing(const InstalledPort& port);
-    bool recordGitHubUpdate(const InstalledPort& before, const std::string& version, const std::vector<std::string>& written, const std::string& repo = {}, const std::string& tag = {});
+    bool recordGitHubUpdate(const InstalledPort& before, const std::string& version, const std::vector<std::string>& written, const std::string& repo = {}, const std::string& tag = {}, const std::string& program = {}, bool independentProgram = false);
 
     // Deletes the port's files, the folders left empty, its forwarders and the
     // manifest. `removed_files` counts deleted files.
@@ -101,3 +107,4 @@ size_t removeFilesAndEmptyDirs(
     bool* out_cancelled = nullptr);
 
 } // namespace installer
+
