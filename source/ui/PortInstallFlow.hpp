@@ -13,6 +13,8 @@ namespace ui {
 // builds the plan (recipe or heuristics), lets the user pick a version, shows
 // where the files will go and how much space is needed, then queues the install.
 void startPortInstallFlow(const Game& game);
+bool hasGitHubPortUpdate(const Game& game);
+void startGitHubPortUpdate(const Game& game);
 
 // True if the auto-installer has a manifest for this release.
 bool isPortInstalled(const Game& game);

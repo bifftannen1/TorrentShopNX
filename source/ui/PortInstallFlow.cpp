@@ -1,6 +1,10 @@
 #include "PortInstallFlow.hpp"
+#include "../catalog/github_port_apply.hpp"
+#include "../net/http_client.h"
+#include "../utils/app_paths.h"
 
 #include <borealis.hpp>
+#include <borealis/extern/nlohmann/json.hpp>
 
 #include <map>
 #include <memory>
@@ -250,6 +254,83 @@ void showMessage(const std::string& text, const std::string& actionLabel = "",
 
 } // namespace
 
+namespace {
+std::atomic<bool> githubUpdateRunning{false};
+const catalog::GitHubPortRecipe* findGitHubPort(const Game& game, installer::InstalledPort& port,
+                                                std::string& target) {
+    auto& registry = installer::InstalledPorts::instance();
+    if (!registry.load(registry.keyFor(game.topic_id, game.title), port)) return nullptr;
+    const catalog::GitHubPortRecipe* selected = nullptr;
+    for (const auto& file : port.files) {
+        auto recipe = catalog::githubPortRecipe(file, port.version);
+        if (!recipe) continue;
+        std::error_code ec;
+        if (file.rfind("sdmc:/switch/", 0) != 0 || file.find("/../") != std::string::npos ||
+            file.find(static_cast<char>(92)) != std::string::npos || !std::filesystem::is_regular_file(file, ec)) continue;
+        if (selected) return nullptr;
+        selected = recipe;
+        target = file.substr(0, file.find_last_of('/'));
+    }
+    return selected;
+}
+}
+
+bool hasGitHubPortUpdate(const Game& game) {
+    installer::InstalledPort port;
+    std::string target;
+    return findGitHubPort(game, port, target) != nullptr;
+}
+
+void startGitHubPortUpdate(const Game& game) {
+    installer::InstalledPort port;
+    std::string target;
+    const auto* recipe = findGitHubPort(game, port, target);
+    if (!recipe || githubUpdateRunning.load() || ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1)) return;
+    auto* dialog = new brls::Dialog(std::string("Update from GitHub to ") + recipe->version +
+        "? This replaces the executable and the reviewed shader/configuration files." +
+        (*recipe->oldNroDigest ? std::string{} : " The original executable identity has not been verified by hash."));
+    dialog->setCancelable(true);
+    dialog->addButton("Update", [port, target, recipe]() {
+        if (githubUpdateRunning.exchange(true)) return;
+        brls::Application::notify("Downloading GitHub port update...");
+        brls::async([port, target, recipe]() {
+            std::string error;
+            const std::string root = "https://github.com/" + std::string(recipe->repo) + "/releases/";
+            const std::string url = root + "download/" + recipe->tag + "/" + recipe->asset;
+            std::error_code ec;
+            std::filesystem::create_directories(TSNX_CACHE_TMP, ec);
+            const std::string download = std::string(TSNX_CACHE_TMP) + "/github-port-update.bin";
+            net::HttpClient http;
+            http.setMaxResponseBytes(2 * 1024 * 1024);
+            const auto response = http.httpGet("https://api.github.com/repos/" + std::string(recipe->repo) + "/releases/latest");
+            const auto release = nlohmann::json::parse(response.body, nullptr, false);
+            bool ok = response.status_code == 200 && release.is_object() && release.value("tag_name", "") == recipe->tag;
+            if (!ok) error = "Latest GitHub release has no reviewed update recipe or the release check failed";
+            if (ok && *recipe->oldNroDigest) {
+                std::string installedHash;
+                if (!util::hashFile(target + "/" + recipe->nro, &installedHash, nullptr) || installedHash != recipe->oldNroDigest) {
+                    ok = false;
+                    error = "Installed NRO differs from the reviewed upstream build";
+                }
+            }            if (ok && (ec || !http.downloadToFile(url, download, nullptr, 1800))) {
+                ok = false;
+                error = "GitHub download failed";
+            }
+            std::vector<std::string> written;
+            if (ok) ok = catalog::applyGitHubPortAsset(*recipe, download, target, written, error,
+                [&](const auto& paths) { return installer::InstalledPorts::instance().recordGitHubUpdate(port, recipe->version, paths); });
+            std::filesystem::remove(download, ec);
+            githubUpdateRunning = false;
+            brls::sync([ok, error]() {
+                auto* result = new brls::Dialog(ok ? "GitHub port update installed" : error);
+                result->addButton("OK", []() {});
+                result->open();
+            });
+        });
+    });
+    dialog->addButton("Cancel", []() {});
+    dialog->open();
+}
 void startPortInstallFlow(const Game& game) {
     if (ui::DownloadManager::instance().hasActiveDownload(game.topic_id, game.magnet, -1)) {
         brls::Application::notify("app/downloads/already_in_queue"_i18n);

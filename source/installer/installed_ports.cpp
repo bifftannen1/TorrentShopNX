@@ -1,4 +1,5 @@
 #include "installed_ports.h"
+#include "../utils/atomic_file.h"
 #include "shared_settings_ownership.hpp"
 
 #include "utils/app_paths.h"
@@ -225,6 +226,21 @@ size_t InstalledPorts::saveReplacing(const InstalledPort& port) {
     return removed;
 }
 
+bool InstalledPorts::recordGitHubUpdate(const InstalledPort& before, const std::string& version,
+                                       const std::vector<std::string>& written) {
+    const std::string path = manifestPath(before.key);
+    std::ifstream in(path, std::ios::binary);
+    if (!in) return false;
+    auto j = nlohmann::json::parse(in, nullptr, false);
+    in.close();
+    if (!j.is_object() || j.value("version", "") != before.version) return false;
+    std::set<std::string> files(before.files.begin(), before.files.end());
+    files.insert(written.begin(), written.end());
+    j["files"] = files;
+    j["version"] = version;
+    j["release_hash"] = "";
+    return util::atomicWriteFile(path, j.dump(1));
+}
 size_t removeFilesAndEmptyDirs(
     const std::vector<std::string>& paths,
     const std::function<void(UninstallStage stage, size_t done, size_t total, const std::string& item)>& on_progress,

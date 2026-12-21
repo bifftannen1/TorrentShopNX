@@ -777,6 +777,9 @@ void GameDetailView::onContentAvailable() {
                     ? "app/ports/review_update_btn"_i18n : "app/ports/update_btn"_i18n;
                 dialog->addButton(action, [game = game_]() { ui::startPortInstallFlow(game); });
             }
+            if (ui::hasGitHubPortUpdate(game_)) {
+                dialog->addButton("GitHub update", [game = game_]() { ui::startGitHubPortUpdate(game); });
+            }
             auto alive = alive_;
             dialog->addButton("app/ports/uninstall_btn"_i18n, [this, alive]() {
                 ui::confirmPortUninstall(game_, [this, alive](bool ok) {
